@@ -1,0 +1,2801 @@
+/* ==========================================================================
+   PROTON ICONS FOR FIREFOX (Replaces Nova SVGs with pure Proton graphics)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Toolbar & Navigation Buttons (Primary & Customization Palette)
+   -------------------------------------------------------------------------- */
+#back-button,
+#back-button .toolbarbutton-icon {
+  list-style-image: url("icons/back.svg") !important;
+}
+
+#forward-button,
+#forward-button .toolbarbutton-icon {
+  list-style-image: url("icons/forward.svg") !important;
+}
+
+#reload-button,
+#reload-button .toolbarbutton-icon,
+#reload-button .toolbarbutton-animatable-image {
+  list-style-image: url("icons/reload.svg") !important;
+}
+
+#stop-button,
+#stop-button .toolbarbutton-icon,
+#stop-button .toolbarbutton-animatable-image {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+#home-button,
+#home-button .toolbarbutton-icon {
+  list-style-image: url("icons/home.svg") !important;
+}
+
+#bookmarks-menu-button,
+#bookmarks-menu-button .toolbarbutton-icon {
+  list-style-image: url("icons/bookmark-star-on-tray.svg") !important;
+}
+
+#bookmarks-toolbar-button,
+#bookmarks-toolbar-placeholder {
+  list-style-image: url("icons/bookmarks-toolbar.svg") !important;
+}
+
+#history-panelmenu,
+#history-panelmenu .toolbarbutton-icon {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+#downloads-indicator-icon,
+#customization-palette #downloads-button,
+#wrapper-downloads-button > #downloads-button {
+  list-style-image: url("icons/downloads.svg") !important;
+}
+
+#save-page-button,
+#save-page-button .toolbarbutton-icon {
+  list-style-image: url("icons/save.svg") !important;
+}
+
+#open-file-button,
+#open-file-button .toolbarbutton-icon {
+  list-style-image: url("icons/open.svg") !important;
+}
+
+#screenshot-button,
+#screenshot-button .toolbarbutton-icon {
+  list-style-image: url("icons/screenshot.svg") !important;
+}
+
+#characterencoding-button,
+#characterencoding-button .toolbarbutton-icon {
+  list-style-image: url("icons/characterEncoding.svg") !important;
+}
+
+#send-tab-button,
+#send-tab-button .toolbarbutton-icon {
+  list-style-image: url("icons/send-tab.svg") !important;
+}
+
+#email-link-button,
+#email-link-button .toolbarbutton-icon {
+  list-style-image: url("icons/mail.svg") !important;
+}
+
+#logins-button,
+#logins-button .toolbarbutton-icon {
+  list-style-image: url("icons/login.svg") !important;
+}
+
+#share-tab-button,
+#share-tab-button .toolbarbutton-icon {
+  list-style-image: url("icons/share.svg") !important;
+}
+
+#sync-button,
+#sync-button .toolbarbutton-icon {
+  list-style-image: url("icons/synced-tabs.svg") !important;
+}
+
+#print-button,
+#print-button .toolbarbutton-icon {
+  list-style-image: url("icons/print.svg") !important;
+}
+
+#find-button,
+#find-button .toolbarbutton-icon {
+  list-style-image: url("icons/search-glass.svg") !important;
+}
+
+#new-window-button,
+#new-window-button .toolbarbutton-icon {
+  list-style-image: url("icons/window.svg") !important;
+}
+
+#privatebrowsing-button,
+#privatebrowsing-button .toolbarbutton-icon {
+  list-style-image: url("icons/privateBrowsing.svg") !important;
+}
+
+.private-browsing-indicator-icon {
+  list-style-image: url("icons/pbm-logo.svg") !important;
+}
+
+#fullscreen-button,
+#fullscreen-button .toolbarbutton-icon {
+  list-style-image: url("icons/fullscreen.svg") !important;
+}
+
+#developer-button,
+#developer-button .toolbarbutton-icon {
+  list-style-image: url("icons/developer.svg") !important;
+}
+
+#preferences-button,
+#preferences-button .toolbarbutton-icon,
+#appMenu-preferences-button,
+#appMenu-preferences-button .toolbarbutton-icon {
+  list-style-image: url("icons/settings.svg") !important;
+}
+
+#library-button,
+#library-button .toolbarbutton-icon {
+  list-style-image: url("icons/library.svg") !important;
+}
+
+#import-button,
+#import-button .toolbarbutton-icon {
+  list-style-image: url("icons/import.svg") !important;
+}
+
+:root[fxastatus="not_configured"] #fxa-toolbar-menu-button,
+:root[fxastatus="not_configured"] #fxa-toolbar-menu-button .toolbarbutton-icon {
+  list-style-image: url("icons/avatar-empty.svg") !important;
+}
+
+#mini-window-button,
+#mini-window-button .toolbarbutton-icon {
+  list-style-image: url("icons/mini-window.svg") !important;
+}
+
+#tab-groups-button,
+#tab-groups-button .toolbarbutton-icon {
+  list-style-image: url("icons/tab-groups.svg") !important;
+}
+
+#cut-button,
+#cut-button .toolbarbutton-icon {
+  list-style-image: url("icons/edit-cut.svg") !important;
+}
+
+#copy-button,
+#copy-button .toolbarbutton-icon {
+  list-style-image: url("icons/edit-copy.svg") !important;
+}
+
+#paste-button,
+#paste-button .toolbarbutton-icon {
+  list-style-image: url("icons/edit-paste.svg") !important;
+}
+
+#zoom-out-button,
+#zoom-out-button .toolbarbutton-icon {
+  list-style-image: url("icons/minus.svg") !important;
+}
+
+#zoom-in-button,
+#zoom-in-button .toolbarbutton-icon {
+  list-style-image: url("icons/plus.svg") !important;
+}
+
+#PlacesChevron,
+#PlacesChevron .toolbarbutton-icon,
+#nav-bar-overflow-button,
+#nav-bar-overflow-button .toolbarbutton-icon {
+  list-style-image: url("icons/chevron.svg") !important;
+}
+
+#unified-extensions-button,
+#unified-extensions-button .toolbarbutton-icon {
+  list-style-image: url("icons/extension.svg") !important;
+}
+
+#PanelUI-menu-button,
+#PanelUI-menu-button .toolbarbutton-icon {
+  list-style-image: url("icons/menu.svg") !important;
+}
+
+#panic-button,
+#panic-button .toolbarbutton-icon {
+  list-style-image: url("icons/forget.svg") !important;
+}
+
+#reset-pbm-toolbar-button,
+#reset-pbm-toolbar-button .toolbarbutton-icon,
+#fire-button,
+#fire-button .toolbarbutton-icon {
+  list-style-image: url("icons/flame.svg") !important;
+}
+
+#PanelUI-menu-button:is(
+  [badge-status="update-available"],
+  [badge-status="update-downloading"],
+  [badge-status="update-manual"],
+  [badge-status="update-other-instance"],
+  [badge-status="update-restart"],
+  [badge-status="update-unsupported"],
+  [badge-status="addon-alert"],
+  [badge-status="fxa-needs-authentication"]
+),
+#PanelUI-menu-button:is(
+  [badge-status="update-available"],
+  [badge-status="update-downloading"],
+  [badge-status="update-manual"],
+  [badge-status="update-other-instance"],
+  [badge-status="update-restart"],
+  [badge-status="update-unsupported"],
+  [badge-status="addon-alert"],
+  [badge-status="fxa-needs-authentication"]
+) .toolbarbutton-icon {
+  list-style-image: url("icons/menu-badged.svg") !important;
+}
+
+#PanelUI-menu-button:is(
+  [badge-status="update-available"],
+  [badge-status="update-downloading"],
+  [badge-status="update-manual"],
+  [badge-status="update-other-instance"],
+  [badge-status="update-restart"]
+) > .toolbarbutton-badge-stack > .toolbarbutton-badge,
+#downloads-button:is([attention="info"], [attention="severe"]) > .toolbarbutton-badge-stack > .toolbarbutton-badge,
+#smartwindow-monitor-button[monitor-attention] > .toolbarbutton-badge-stack > .toolbarbutton-badge {
+  background-image: url("icons/notification-fill-12.svg") !important;
+}
+
+#mini-window-close-button,
+#mini-window-close-button .toolbarbutton-icon,
+#smartwindow-ask-button-inner[aria-expanded="true"],
+#smartwindow-ask-button-inner[aria-expanded="true"] .toolbarbutton-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+#mini-window-audio-button[soundplaying],
+#mini-window-audio-button[soundplaying] .toolbarbutton-icon {
+  list-style-image: url("icons/audio.svg") !important;
+}
+
+#mini-window-audio-button[muted],
+#mini-window-audio-button[muted] .toolbarbutton-icon {
+  list-style-image: url("icons/audio-muted.svg") !important;
+}
+
+#ipprotection-button:is([overflowedItem="true"], [cui-areatype="panel"]).ipprotection-network-error {
+  list-style-image: url("icons/info-filled.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Sidebar Toggle Button (All States: Collapsed, Expanded, RTL/PositionEnd)
+   -------------------------------------------------------------------------- */
+#sidebar-button,
+#sidebar-button .toolbarbutton-icon,
+#sidebar-button > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  list-style-image: url("icons/sidebar-collapsed.svg") !important;
+}
+
+#sidebar-button[expanded],
+#sidebar-button[expanded] .toolbarbutton-icon,
+#sidebar-button[expanded] > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  list-style-image: url("icons/sidebar-expanded.svg") !important;
+}
+
+#sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend],
+#sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend] .toolbarbutton-icon,
+#sidebar-button:-moz-locale-dir(ltr)[sidebar-positionend] > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+#sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend]),
+#sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend]) .toolbarbutton-icon,
+#sidebar-button:-moz-locale-dir(rtl):not([sidebar-positionend]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  list-style-image: url("icons/sidebar-collapsed-right.svg") !important;
+}
+
+#sidebar-button[expanded]:-moz-locale-dir(ltr)[sidebar-positionend],
+#sidebar-button[expanded]:-moz-locale-dir(ltr)[sidebar-positionend] .toolbarbutton-icon,
+#sidebar-button[expanded]:-moz-locale-dir(ltr)[sidebar-positionend] > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+#sidebar-button[expanded]:-moz-locale-dir(rtl):not([sidebar-positionend]),
+#sidebar-button[expanded]:-moz-locale-dir(rtl):not([sidebar-positionend]) .toolbarbutton-icon,
+#sidebar-button[expanded]:-moz-locale-dir(rtl):not([sidebar-positionend]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+  list-style-image: url("icons/sidebar-expanded-right.svg") !important;
+}
+
+@media -moz-pref("sidebar.revamp") {
+  @media -moz-pref("sidebar.verticalTabs") {
+    #sidebar-button:hover,
+    #sidebar-button:hover .toolbarbutton-icon,
+    #sidebar-button:hover > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+      list-style-image: url("icons/sidebar-expanded.svg") !important;
+    }
+
+    #sidebar-button:hover:-moz-locale-dir(ltr)[sidebar-positionend],
+    #sidebar-button:hover:-moz-locale-dir(ltr)[sidebar-positionend] .toolbarbutton-icon,
+    #sidebar-button:hover:-moz-locale-dir(ltr)[sidebar-positionend] > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+    #sidebar-button:hover:-moz-locale-dir(rtl):not([sidebar-positionend]),
+    #sidebar-button:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) .toolbarbutton-icon,
+    #sidebar-button:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+      list-style-image: url("icons/sidebar-expanded-right.svg") !important;
+    }
+  }
+
+  #sidebar-button[expanded]:hover,
+  #sidebar-button[expanded]:hover .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+    list-style-image: url("icons/sidebar-collapsed.svg") !important;
+  }
+
+  #sidebar-button[expanded]:hover:-moz-locale-dir(ltr)[sidebar-positionend],
+  #sidebar-button[expanded]:hover:-moz-locale-dir(ltr)[sidebar-positionend] .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover:-moz-locale-dir(ltr)[sidebar-positionend] > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover:-moz-locale-dir(rtl):not([sidebar-positionend]),
+  #sidebar-button[expanded]:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) .toolbarbutton-icon,
+  #sidebar-button[expanded]:hover:-moz-locale-dir(rtl):not([sidebar-positionend]) > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+    list-style-image: url("icons/sidebar-collapsed-right.svg") !important;
+  }
+}
+
+#sidebar-reverse-button,
+#sidebar-reverse-button .toolbarbutton-icon {
+  list-style-image: url("icons/sidebar-expanded.svg") !important;
+}
+
+#sidebar-switcher-arrow {
+  list-style-image: url("icons/arrow-down-12.svg") !important;
+}
+
+#sidebar-box[sidebarcommand="viewBookmarksSidebar"] > #sidebar-header > #sidebar-switcher-target > #sidebar-icon {
+  list-style-image: url("icons/bookmark.svg") !important;
+}
+
+#sidebar-box[sidebarcommand="viewHistorySidebar"] > #sidebar-header > #sidebar-switcher-target > #sidebar-icon {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+#sidebar-box[sidebarcommand="viewTabsSidebar"] > #sidebar-header > #sidebar-switcher-target > #sidebar-icon {
+  list-style-image: url("icons/synced-tabs.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Tabs & Tab Strip
+   -------------------------------------------------------------------------- */
+#tabs-newtab-button,
+#TabsToolbar #new-tab-button,
+#tabs-newtab-button .toolbarbutton-icon,
+#TabsToolbar #new-tab-button .toolbarbutton-icon,
+#vertical-tabs-newtab-button,
+#vertical-tabs-newtab-button .toolbarbutton-icon {
+  list-style-image: url("icons/plus.svg") !important;
+}
+
+.tabbrowser-tab .tab-close-button,
+.all-tabs-close-button {
+  list-style-image: url("icons/close-12.svg") !important;
+}
+
+/* close-icon.css (doorhanger, #sidebar-close, #UITourTooltipClose); tab, all-tabs
+   and findbar close buttons keep their dedicated rules */
+.close-icon:not(.tab-close-button, .all-tabs-close-button, .findbar-closebutton),
+.close-icon:not(.tab-close-button, .all-tabs-close-button, .findbar-closebutton) > .toolbarbutton-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+/* tree.css twisties (Library, page info) */
+treechildren::-moz-tree-twisty {
+  list-style-image: url("icons/arrow-right-12.svg") !important;
+}
+
+treechildren:-moz-locale-dir(rtl)::-moz-tree-twisty(closed) {
+  list-style-image: url("icons/arrow-left-12.svg") !important;
+}
+
+treechildren::-moz-tree-twisty(open) {
+  list-style-image: url("icons/arrow-down-12.svg") !important;
+}
+
+/* Edit bookmark panel / dialog folder & tags expanders */
+:is(#editBookmarkPanel, #bookmarkpropertiesdialog) .expander-up {
+  list-style-image: url("icons/arrow-up.svg") !important;
+}
+
+:is(#editBookmarkPanel, #bookmarkpropertiesdialog) .expander-down {
+  list-style-image: url("icons/arrow-down.svg") !important;
+}
+
+/* menulist.css dropmarker (shadow DOM, non-native menulists only) */
+menulist:not([native]) {
+  --proton-menulist-dropmarker: true;
+}
+
+@container style(--proton-menulist-dropmarker: true) {
+  dropmarker {
+    content: url("icons/arrow-down-12.svg") !important;
+  }
+}
+
+/* Legacy searchbar history entries */
+.search-panel-tree > .autocomplete-richlistitem[originaltype="fromhistory"] > .ac-type-icon {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+/* Translations panel */
+.translations-panel-error-icon {
+  list-style-image: url("icons/error.svg") !important;
+}
+
+
+#alltabs-button,
+#alltabs-button .toolbarbutton-icon {
+  list-style-image: url("icons/search-tabs.svg") !important;
+}
+
+#firefox-view-button,
+#firefox-view-button .toolbarbutton-icon {
+  list-style-image: url("icons/firefox-view.svg") !important;
+}
+
+.tab-icon-image:not([src]),
+.tab-icon-image:-moz-broken {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+.all-tabs-button:not([image]),
+.PanelUI-tabitem-container > toolbarbutton[itemtype="tab"]:not([image]),
+#PanelUI-historyItems > toolbarbutton:not([image]) {
+  list-style-image: url("icons/defaultFavicon.svg") !important;
+}
+
+/* Propagate tab audio state into <moz-button> Shadow DOM because USER_SHEET ignores ::part() */
+#tabbrowser-tabs[orient="horizontal"] .tab-audio-button:not([pinned]):not([crashed])[soundplaying],
+:root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient="vertical"][expanded] .tab-audio-button:not([pinned]):not([crashed])[soundplaying] {
+  --proton-tab-audio-state: playing;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tab-audio-button:not([pinned]):not([crashed])[muted],
+:root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient="vertical"][expanded] .tab-audio-button:not([pinned]):not([crashed])[muted] {
+  --proton-tab-audio-state: muted;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tab-audio-button:not([pinned]):not([crashed])[activemedia-blocked],
+:root:not([sidebar-expand-on-hover]) #tabbrowser-tabs[orient="vertical"][expanded] .tab-audio-button:not([pinned]):not([crashed])[activemedia-blocked] {
+  --proton-tab-audio-state: blocked;
+}
+
+@container style(--proton-tab-audio-state: playing) {
+  .button-background[part="button"] {
+    background-image: url("icons/tab-audio-playing-small.svg") !important;
+  }
+}
+
+@container style(--proton-tab-audio-state: muted) {
+  .button-background[part="button"] {
+    background-image: url("icons/tab-audio-muted-small.svg") !important;
+  }
+}
+
+@container style(--proton-tab-audio-state: blocked) {
+  .button-background[part="button"] {
+    background-image: url("icons/tab-audio-blocked-circle-12.svg") !important;
+  }
+}
+
+.tab-icon-overlay:not([crashed])[soundplaying] {
+  list-style-image: url("icons/tab-audio-playing-small.svg") !important;
+}
+
+.tab-icon-overlay:not([crashed])[muted] {
+  list-style-image: url("icons/tab-audio-muted-small.svg") !important;
+}
+
+.tab-icon-overlay:not([crashed])[activemedia-blocked] {
+  list-style-image: url("icons/tab-audio-blocked-small.svg") !important;
+}
+
+#tabbrowser-tabs[hiddensoundplaying] ~ #alltabs-button > .toolbarbutton-badge-stack > .toolbarbutton-badge {
+  background-image: url("icons/tab-audio-playing-small.svg") !important;
+}
+
+.all-tabs-mute-button[soundplaying] {
+  list-style-image: url("icons/audio.svg") !important;
+}
+
+.all-tabs-mute-button[muted] {
+  list-style-image: url("icons/audio-muted.svg") !important;
+}
+
+.tab-note-icon-overlay,
+.tab-note-icon {
+  list-style-image: url("icons/tab-notes-12.svg") !important;
+}
+
+.tab-preview-add-note {
+  list-style-image: url("icons/tab-notes.svg") !important;
+}
+
+#pinned-drop-indicator-icon {
+  content: url("icons/pin.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Address Bar, Search Bar & UrlbarView Results
+   -------------------------------------------------------------------------- */
+#star-button,
+#pageAction-panel-bookmark {
+  list-style-image: url("icons/bookmark-hollow.svg") !important;
+}
+
+#star-button[starred],
+#pageAction-panel-bookmark[starred] {
+  list-style-image: url("icons/bookmark.svg") !important;
+}
+
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root:is([theme-in-app], :not([lwtheme])) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
+    list-style-image: url("icons/bookmark-starred.svg") !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:is([theme-in-app], :not([lwtheme])) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
+      list-style-image: url("icons/bookmark-starred-dark.svg") !important;
+    }
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
+    list-style-image: url("icons/bookmark-starred-dark.svg") !important;
+  }
+
+  @media -moz-pref("browser.theme.dark-private-windows") {
+    :root:is([theme-in-app], :not([lwtheme]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
+      list-style-image: url("icons/bookmark-starred-dark.svg") !important;
+    }
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not([privatebrowsingmode]):is([lwt-toolbar="light"], [lwtheme-brighttext="false"]) :is(#star-button[starred], #pageAction-panel-bookmark[starred]) {
+    list-style-image: url("icons/bookmark-starred.svg") !important;
+  }
+}
+
+#pageActionButton,
+#pageActionButton .toolbarbutton-icon {
+  list-style-image: url("icons/more.svg") !important;
+}
+
+#urlbar-search-mode-indicator-close,
+.searchmode-switcher-close {
+  background-image: url("icons/close.svg") !important;
+}
+
+/* urlbar.css uses content for .urlbar-go-button and list-style-image for .search-go-button */
+.urlbar-go-button {
+  content: url("icons/forward.svg") !important;
+}
+
+.search-go-button {
+  list-style-image: url("icons/forward.svg") !important;
+}
+
+.searchbar-engine-image {
+  list-style-image: url("icons/defaultFavicon.svg") !important;
+}
+
+#urlbar-revert-button {
+  list-style-image: url("icons/urlbar-revert.svg") !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  #urlbar-revert-button {
+    list-style-image: url("icons/urlbar-revert-dark.svg") !important;
+  }
+}
+
+:root:is([lwt-toolbar="dark"], [lwtheme-brighttext]) #urlbar-revert-button {
+  list-style-image: url("icons/urlbar-revert-dark.svg") !important;
+}
+
+/* Private windows are dark only when Firefox makes them dark
+   (LightweightThemeConsumer.sys.mjs shouldMakePrivateWindowDark: temporary
+   PBM, browser.theme.dark-private-windows, theme with a dark variant) */
+@media -moz-pref("browser.theme.dark-private-windows") {
+  :root[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) #urlbar-revert-button {
+    list-style-image: url("icons/urlbar-revert-dark.svg") !important;
+  }
+}
+
+:root:not([privatebrowsingmode]):is([lwt-toolbar="light"], [lwtheme-brighttext="false"]) #urlbar-revert-button {
+  list-style-image: url("icons/urlbar-revert.svg") !important;
+}
+
+.search-setting-button > .button-box > .button-icon {
+  list-style-image: url("icons/settings.svg") !important;
+}
+
+.searchbar-search-icon {
+  list-style-image: url("icons/search-glass.svg") !important;
+}
+
+.searchbar-search-button:hover:not([addengines="true"]) > .searchbar-search-icon-overlay {
+  list-style-image: url("icons/arrow-down-12.svg") !important;
+}
+
+#PopupAutoComplete .ac-site-icon[src="chrome://browser/content/asrouter/assets/glyph-mail-mask-16.svg"] {
+  list-style-image: url("icons/glyph-mail-mask-16.svg") !important;
+}
+
+/* urlbar.css uses content for .searchmode-switcher-dropmarker */
+.searchmode-switcher-dropmarker {
+  content: url("icons/arrow-down-12.svg") !important;
+}
+
+/* UrlbarView sources, one-offs & result menu */
+.urlbarView-row[source="bookmarks"] > .urlbarView-row-inner > .urlbarView-favicon,
+#urlbar-engine-one-off-item-bookmarks {
+  list-style-image: url("icons/bookmark.svg") !important;
+}
+
+.urlbarView-row[source="tabs"] > .urlbarView-row-inner > .urlbarView-favicon,
+#urlbar-engine-one-off-item-tabs {
+  list-style-image: url("icons/tab.svg") !important;
+}
+
+.urlbarView-row[source="history"] > .urlbarView-row-inner > .urlbarView-favicon,
+#urlbar-engine-one-off-item-history {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+.urlbarView-row[source="actions"] > .urlbarView-row-inner > .urlbarView-favicon,
+#urlbar-engine-one-off-item-actions {
+  list-style-image: url("icons/lightning-bolt.svg") !important;
+}
+
+.urlbarView-button-result-menu {
+  background-image: url("icons/more.svg") !important;
+}
+
+#picture-in-picture-button-icon {
+  list-style-image: url("icons/picture-in-picture-open.svg") !important;
+}
+
+#picture-in-picture-button[pipactive] > #picture-in-picture-button-icon,
+#document-pip-return-to-opener-button {
+  list-style-image: url("icons/picture-in-picture-closed.svg") !important;
+}
+
+#reader-mode-button > .urlbar-icon {
+  list-style-image: url("icons/reader-mode.svg") !important;
+}
+
+#split-view-button[data-active-index="0"] > #split-view-button-icon,
+#split-view-button:dir(rtl)[data-active-index="1"] > #split-view-button-icon {
+  list-style-image: url("icons/split-view-left-16.svg") !important;
+}
+
+#split-view-button[data-active-index="1"] > #split-view-button-icon,
+#split-view-button:dir(rtl)[data-active-index="0"] > #split-view-button-icon {
+  list-style-image: url("icons/split-view-right-16.svg") !important;
+}
+
+#taskbar-tabs-button > .urlbar-icon {
+  list-style-image: url("icons/taskbar-tabs-add-tab.svg") !important;
+}
+
+:root[taskbartab] #taskbar-tabs-button > .urlbar-icon {
+  list-style-image: url("icons/taskbar-tabs-move-tab.svg") !important;
+}
+
+#taskbar-tabs-audio[soundplaying] {
+  list-style-image: url("icons/audio.svg") !important;
+}
+
+#taskbar-tabs-audio[muted] {
+  list-style-image: url("icons/audio-muted.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="baseball"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-baseball.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="basketball"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-basketball.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="cricket"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-cricket.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="football"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-american-football.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="golf"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-golf.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="hockey"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-hockey.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="racing"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-racing.svg") !important;
+}
+
+.urlbarView-realtime-item[sport-category="soccer"] > .urlbarView-realtime-image-container:not([has-team-icon]) {
+  background-image: url("icons/sports-soccer.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Findbar
+   -------------------------------------------------------------------------- */
+.findbar-find-previous {
+  list-style-image: url("icons/arrow-up.svg") !important;
+}
+
+.findbar-find-next {
+  list-style-image: url("icons/arrow-down.svg") !important;
+}
+
+.findbar-closebutton {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Menus, Popups & Context Menus
+   -------------------------------------------------------------------------- */
+toolbarbutton.subviewbutton[checked]:not([checked="false"], [image], [type="radio"]) {
+  list-style-image: url("icons/check.svg") !important;
+}
+
+#menu_newProfile > .menu-icon {
+  content: url("icons/plus.svg") !important;
+}
+
+.unified-nav-back[_moz-menuactive]:-moz-locale-dir(ltr) > .menu-icon,
+.unified-nav-forward[_moz-menuactive]:-moz-locale-dir(rtl) > .menu-icon {
+  content: url("icons/back.svg") !important;
+}
+
+.unified-nav-forward[_moz-menuactive]:-moz-locale-dir(ltr) > .menu-icon,
+.unified-nav-back[_moz-menuactive]:-moz-locale-dir(rtl) > .menu-icon {
+  content: url("icons/forward.svg") !important;
+}
+
+menupopup > menu::after {
+  background-image: url("icons/arrow-right.svg") !important;
+}
+
+menupopup > menu:-moz-locale-dir(rtl)::after {
+  background-image: url("icons/arrow-left.svg") !important;
+}
+
+.PanelUI-subView .subviewbutton-nav::after,
+.widget-overflow-list .subviewbutton-nav::after,
+#protections-popup-mainView .subviewbutton-nav:not(.notFound)::after,
+.tab-preview-add-note.subviewbutton-nav::after {
+  content: url("icons/arrow-right.svg") !important;
+  fill: currentColor !important;
+}
+
+.PanelUI-subView .subviewbutton-nav:-moz-locale-dir(rtl)::after,
+.widget-overflow-list .subviewbutton-nav:-moz-locale-dir(rtl)::after,
+#protections-popup-mainView .subviewbutton-nav:not(.notFound):-moz-locale-dir(rtl)::after,
+.tab-preview-add-note.subviewbutton-nav:-moz-locale-dir(rtl)::after {
+  content: url("icons/arrow-left.svg") !important;
+  fill: currentColor !important;
+}
+
+.PanelUI-subView .subviewbutton-nav-down::after {
+  content: url("icons/arrow-down.svg") !important;
+  fill: currentColor !important;
+}
+
+.subviewbutton-back {
+  list-style-image: url("icons/arrow-left.svg") !important;
+}
+
+.subviewbutton-back:-moz-locale-dir(rtl) {
+  list-style-image: url("icons/arrow-right.svg") !important;
+}
+
+.toolbarbutton-combined-buttons-dropmarker {
+  list-style-image: url("icons/arrow-down-12.svg") !important;
+}
+
+/* Bookmark items: override consuming properties directly (avoid relative custom properties) */
+toolbarbutton.bookmark-item:not([image]) {
+  list-style-image: url("icons/defaultFavicon.svg") !important;
+}
+
+toolbarbutton.bookmark-item:is([container], [hostContainer]) {
+  list-style-image: url("icons/folder.svg") !important;
+}
+
+toolbarbutton.bookmark-item[query] {
+  list-style-image: url("icons/folder-smart.svg") !important;
+}
+
+toolbarbutton.bookmark-item[tagContainer] {
+  list-style-image: url("icons/tag.svg") !important;
+}
+
+toolbarbutton.bookmark-item[dayContainer] {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+menuitem.bookmark-item:not([image]) > .menu-icon:not([srcset]) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+menu.bookmark-item:is([container], [hostContainer]) > .menu-icon:not([srcset]) {
+  content: url("icons/folder.svg") !important;
+}
+
+menu.bookmark-item[query] > .menu-icon:not([srcset]) {
+  content: url("icons/folder-smart.svg") !important;
+}
+
+menu.bookmark-item[tagContainer] > .menu-icon:not([srcset]) {
+  content: url("icons/tag.svg") !important;
+}
+
+menu.bookmark-item[dayContainer] > .menu-icon:not([srcset]) {
+  content: url("icons/history.svg") !important;
+}
+
+/* Bookmark about: fallback via page-icon: (excludes home, newtab, privatebrowsing and web favicons) */
+:is(toolbarbutton, menuitem).bookmark-item[image^="page-icon:about:"]:not(
+  [image^="page-icon:about:home"],
+  [image^="page-icon:about:newtab"],
+  [image^="page-icon:about:privatebrowsing"]
+) > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+/* Chrome button/menuitem items with explicit chrome:// SVG [image] attributes */
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/defaultFavicon.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/settings.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/settings.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://mozapps/skin/extensions/extension.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/extension.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/info.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/info.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/info-filled.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/info-filled.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/warning.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/warning.svg") !important;
+}
+
+:is(toolbarbutton, menuitem, menu)[image="chrome://global/skin/icons/blocked.svg"] > :is(.toolbarbutton-icon, .menu-icon) {
+  content: url("icons/blocked.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Places Sidebar Tree Icons (bookmarksSidebar.xhtml / historySidebar.xhtml)
+   -------------------------------------------------------------------------- */
+treechildren::-moz-tree-image(title) {
+  list-style-image: url("icons/defaultFavicon.svg") !important;
+}
+
+treechildren::-moz-tree-image(title, container),
+treechildren::-moz-tree-image(title, open) {
+  list-style-image: url("icons/folder.svg") !important;
+}
+
+treechildren::-moz-tree-image(title, separator) {
+  list-style-image: none !important;
+}
+
+treechildren::-moz-tree-image(container, queryFolder_toolbar_____) {
+  list-style-image: url("chrome://browser/skin/places/bookmarksToolbar.svg") !important;
+}
+
+treechildren::-moz-tree-image(container, queryFolder_menu________) {
+  list-style-image: url("chrome://browser/skin/places/bookmarksMenu.svg") !important;
+}
+
+treechildren::-moz-tree-image(query) {
+  list-style-image: url("icons/folder-smart.svg") !important;
+}
+
+treechildren::-moz-tree-image(query, OrganizerQuery_allbms_____v) {
+  list-style-image: url("icons/bookmark.svg") !important;
+}
+
+treechildren::-moz-tree-image(query, OrganizerQuery_downloads__v) {
+  list-style-image: url("icons/downloads.svg") !important;
+}
+
+treechildren::-moz-tree-image(title, query, tagContainer),
+treechildren::-moz-tree-image(query, OrganizerQuery_tags_______v) {
+  list-style-image: url("icons/tag.svg") !important;
+}
+
+treechildren::-moz-tree-image(title, query, dayContainer),
+treechildren::-moz-tree-image(query, OrganizerQuery_history____v) {
+  list-style-image: url("icons/history.svg") !important;
+}
+
+treechildren::-moz-tree-image(title, query, hostContainer),
+treechildren::-moz-tree-image(title, query, folder) {
+  list-style-image: url("icons/folder.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Picture-in-Picture Floating Player (player.xhtml)
+   -------------------------------------------------------------------------- */
+:root[windowtype="Toolkit:PictureInPicture"] #close {
+  background-image: url("icons/close.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #unpip {
+  background-image: url("icons/picture-in-picture-closed.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] body:not(:fullscreen) #fullscreen {
+  background-image: url("icons/picture-in-picture-enter-fullscreen-button.svg") !important;
+  background-size: contain !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] body:fullscreen #fullscreen {
+  background-image: url("icons/picture-in-picture-exit-fullscreen-button.svg") !important;
+  background-size: contain !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #controls.playing #playpause {
+  background-image: url("icons/pause-fill.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #controls:not(.playing) #playpause {
+  background-image: url("icons/play-fill.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #controls.muted #audio {
+  background-image: url("icons/audio-muted.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #controls:not(.muted) #audio {
+  background-image: url("icons/audio.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #playbackRate {
+  background-image: url("icons/playback-speed-button.svg") !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] #closed-caption {
+  background-image: url("icons/closed-caption-settings-button.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. Identity Block, Tracking Protection & Control Center
+   -------------------------------------------------------------------------- */
+#urlbar:not([actiontype="extension"]) > .urlbar-input-container > #identity-box[pageproxystate="valid"]:not(.chromeUI):not(.extensionPage) #identity-icon {
+  list-style-image: url("icons/info.svg") !important;
+}
+
+#identity-box[pageproxystate="valid"].localResource #identity-icon {
+  list-style-image: url("icons/page-portrait.svg") !important;
+}
+
+#identity-box[pageproxystate="valid"]:is(.verifiedDomain, .mixedActiveBlocked) #identity-icon {
+  list-style-image: url("icons/security.svg") !important;
+}
+
+#identity-box[pageproxystate="valid"]:is(.weakCipher, .mixedDisplayContent, .mixedDisplayContentLoadedActiveBlocked, .certUserOverridden, .certErrorPage) #identity-icon {
+  list-style-image: url("icons/security-warning.svg") !important;
+}
+
+#identity-box[pageproxystate="valid"]:is(.notSecure, .mixedActiveContent, .httpsOnlyErrorPage) #identity-icon {
+  list-style-image: url("icons/security-broken.svg") !important;
+}
+
+#permissions-granted-icon {
+  list-style-image: url("icons/permissions.svg") !important;
+}
+
+.urlbar-input-container[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box:not([active]):not([hasException]) {
+  list-style-image: url("icons/tracking-protection.svg") !important;
+}
+
+.urlbar-input-container[pageproxystate="valid"] > #tracking-protection-icon-container > #tracking-protection-icon-box[hasException] {
+  list-style-image: url("icons/tracking-protection-disabled.svg") !important;
+}
+
+#trust-icon-container:where(.insecure) {
+  list-style-image: url("icons/trust-icon-insecure.svg") !important;
+}
+
+#trust-icon-container.secure {
+  list-style-image: url("icons/trust-icon-active.svg") !important;
+}
+
+#trust-icon-container:is(.scanning, .breached) {
+  list-style-image: url("icons/tracking-protection.svg") !important;
+}
+
+#trust-icon-container.breached::after {
+  background-image: url("icons/trust-icon-warning.svg") !important;
+}
+
+#trust-icon-container.inactive:not(.insecure) {
+  list-style-image: url("icons/trust-icon-disabled.svg") !important;
+}
+
+#trust-icon-container.warning {
+  list-style-image: url("icons/trust-icon-warning.svg") !important;
+}
+
+#trust-icon-container.file {
+  list-style-image: url("icons/page-portrait.svg") !important;
+}
+
+.site-information-popup:not([connection="chrome"]):not([connection^="secure"][customroot]):not([connection^="secure"][tlskeylogging]):not([mixedcontent~="active-loaded"][isbroken]) .identity-popup-security-connection {
+  list-style-image: url("icons/security-broken.svg") !important;
+}
+
+.site-information-popup[connection="file"] .identity-popup-security-connection {
+  list-style-image: url("icons/page-portrait.svg") !important;
+}
+
+.site-information-popup:is([connection="associated"], [connection="net-error-page"]) .identity-popup-security-connection {
+  list-style-image: url("icons/info.svg") !important;
+}
+
+.site-information-popup[connection^="secure"]:not([customroot]):not([tlskeylogging]) .identity-popup-security-connection {
+  list-style-image: url("icons/security.svg") !important;
+}
+
+.site-information-popup:is([ciphers="weak"], [mixedcontent~="passive-loaded"][isbroken], [connection="secure-cert-user-overridden"], [connection="cert-error-page"]) .identity-popup-security-connection {
+  list-style-image: url("icons/security-warning.svg") !important;
+}
+
+#trustpanel-popup:not([connection^="secure"][customroot]):not([connection^="secure"][tlskeylogging]) :is(#trustpanel-connection-icon, #trustpanel-siteinfo-icon) {
+  list-style-image: url("icons/security-broken.svg") !important;
+}
+
+#trustpanel-popup:is([connection^="secure"], [connection="extension"], [connection="chrome"], [connection="file"]):not([connection="secure-cert-user-overridden"]):not([customroot]):not([tlskeylogging]) :is(#trustpanel-connection-icon, #trustpanel-siteinfo-icon) {
+  list-style-image: url("icons/security.svg") !important;
+}
+
+#trustpanel-popup[connection="net-error-page"] :is(#trustpanel-connection-icon, #trustpanel-siteinfo-icon) {
+  list-style-image: url("icons/info.svg") !important;
+}
+
+#trustpanel-insecure-section .trustpanel-header {
+  background-image: url("icons/security-broken.svg") !important;
+}
+
+.trackers-icon {
+  list-style-image: url("icons/canvas.svg") !important;
+}
+
+.socialblock-icon {
+  list-style-image: url("icons/thumb-down.svg") !important;
+}
+
+.thirdpartycookies-icon {
+  list-style-image: url("icons/3rdpartycookies.svg") !important;
+}
+
+.cryptominers-icon {
+  list-style-image: url("icons/cryptominers.svg") !important;
+}
+
+.fingerprinters-icon {
+  list-style-image: url("icons/fingerprint.svg") !important;
+}
+
+.protections-popup-shim-allow-hint-icon,
+.protections-popup-list-host-shim-allow-indicator {
+  background-image: url("icons/info-filled.svg") !important;
+}
+
+.pointerlockfswarning[data-identity="verifiedDomain"]::before {
+  background-image: url("icons/security.svg") !important;
+}
+
+.pointerlockfswarning[data-identity="unknownIdentity"]::before {
+  background-image: url("icons/security-broken.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Permissions, Popup Notifications & WebRTC Indicators
+   -------------------------------------------------------------------------- */
+#default-notification-icon,
+.notification-anchor-icon:not(.geo-icon, .loopback-network-icon, .local-network-icon, .xr-icon, .autoplay-media-icon, .install-icon, .indexedDB-icon, .desktop-notification-icon, .camera-icon, .microphone-icon, .screen-icon, .speaker-icon, .service-icon, .drm-icon, .persistent-storage-icon, #canvas-notification-icon, #password-notification-icon, #webauthn-notification-icon, #identity-credential-notification-icon, #credential-chooser-notification-icon) {
+  list-style-image: url("icons/info-filled.svg") !important;
+}
+
+#password-notification-icon,
+#identity-credential-notification-icon,
+#credential-chooser-notification-icon {
+  list-style-image: url("icons/login.svg") !important;
+}
+
+/* Save card doorhanger (formautofill.css) */
+#autofill-credit-card-notification popupnotificationcontent > .desc-message-box > image {
+  list-style-image: url("icons/icon-credit-card-generic.svg") !important;
+}
+
+.focus-tab-by-prompt-icon {
+  list-style-image: url("icons/info.svg") !important;
+}
+
+.storage-access-icon,
+.persist-data-on-shutdown-icon {
+  list-style-image: url("icons/3rdpartycookies.svg") !important;
+}
+
+.persistent-storage-icon,
+.indexedDB-icon {
+  list-style-image: url("icons/persistent-storage.svg") !important;
+}
+
+.persistent-storage-icon.blocked-permission-icon {
+  list-style-image: url("icons/persistent-storage-blocked.svg") !important;
+}
+
+.desktop-notification-icon {
+  list-style-image: url("icons/desktop-notification.svg") !important;
+}
+
+.desktop-notification-icon.blocked-permission-icon {
+  list-style-image: url("icons/desktop-notification-blocked.svg") !important;
+}
+
+.geo-icon,
+#geo-sharing-icon[sharing] {
+  list-style-image: url("icons/geo.svg") !important;
+}
+
+.geo-icon.blocked-permission-icon {
+  list-style-image: url("icons/geo-blocked.svg") !important;
+}
+
+.loopback-network-icon {
+  list-style-image: url("icons/local-host.svg") !important;
+}
+
+.loopback-network-icon.blocked-permission-icon {
+  list-style-image: url("icons/local-host-blocked.svg") !important;
+}
+
+.local-network-icon {
+  list-style-image: url("icons/local-network.svg") !important;
+}
+
+.local-network-icon.blocked-permission-icon {
+  list-style-image: url("icons/local-network-blocked.svg") !important;
+}
+
+.open-protocol-handler-icon,
+.register-protocol-handler-icon {
+  list-style-image: url("icons/open-in-new.svg") !important;
+}
+
+.xr-icon {
+  list-style-image: url("icons/xr.svg") !important;
+}
+
+.xr-icon.blocked-permission-icon {
+  list-style-image: url("icons/xr-blocked.svg") !important;
+}
+
+.autoplay-media-icon {
+  list-style-image: url("icons/autoplay-media.svg") !important;
+}
+
+.autoplay-media-icon.blocked-permission-icon {
+  list-style-image: url("icons/autoplay-media-blocked.svg") !important;
+}
+
+.camera-icon,
+.camera-icon.in-use,
+#webrtc-sharing-icon[sharing="camera"],
+#webRTC-selectCamera-icon,
+.tab-sharing-icon-overlay[sharing="camera"] {
+  list-style-image: url("icons/camera.svg") !important;
+}
+
+.camera-icon.blocked-permission-icon {
+  list-style-image: url("icons/camera-blocked.svg") !important;
+}
+
+#camera-mute-toggle {
+  background-image: url("icons/camera.svg") !important;
+}
+
+#camera-mute-toggle:checked {
+  background-image: url("icons/camera-blocked.svg") !important;
+}
+
+#webRTC-sharingCamera-menu > .menu-icon {
+  content: url("icons/camera.svg") !important;
+}
+
+.microphone-icon,
+.microphone-icon.in-use,
+.microphone-icon.popup-notification-icon,
+#webrtc-sharing-icon[sharing="microphone"],
+#webRTC-selectMicrophone-icon,
+.tab-sharing-icon-overlay[sharing="microphone"] {
+  list-style-image: url("icons/microphone.svg") !important;
+}
+
+.microphone-icon.blocked-permission-icon {
+  list-style-image: url("icons/microphone-blocked.svg") !important;
+}
+
+#microphone-mute-toggle {
+  background-image: url("icons/microphone.svg") !important;
+}
+
+#microphone-mute-toggle:checked {
+  background-image: url("icons/microphone-blocked.svg") !important;
+}
+
+#webRTC-sharingMicrophone-menu > .menu-icon {
+  content: url("icons/microphone.svg") !important;
+}
+
+.screen-icon.blocked-permission-icon {
+  list-style-image: url("icons/screen-blocked.svg") !important;
+}
+
+.midi-icon {
+  list-style-image: url("icons/midi.svg") !important;
+}
+
+.serial-icon,
+#serial-sharing-icon[sharing] {
+  list-style-image: url("icons/serial.svg") !important;
+}
+
+#canvas-notification-icon,
+.canvas-icon {
+  list-style-image: url("icons/canvas.svg") !important;
+}
+
+.canvas-icon.blocked-permission-icon {
+  list-style-image: url("icons/canvas-blocked.svg") !important;
+}
+
+#webauthn-notification-icon,
+.popup-notification-icon[popupid^="webauthn-prompt-"] {
+  list-style-image: url("icons/fingerprint.svg") !important;
+}
+
+.popup-icon {
+  list-style-image: url("icons/popup.svg") !important;
+}
+
+.permission-popup-permission-remove-button > .button-box > .button-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+.ac-dropmarker {
+  content: url("icons/arrow-down-12.svg") !important;
+}
+
+.popup-notification-icon:is([popupid="update-available"], [popupid="update-manual"], [popupid="update-other-instance"], [popupid="update-restart"]) {
+  background-image: url("icons/update-badge.svg") !important;
+}
+
+.popup-notification-icon[popupid="update-unsupported"] {
+  background-image: url("icons/warning.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. AppMenu, PanelUI, FxA, Downloads, Share & Migration
+   -------------------------------------------------------------------------- */
+#appMenu-zoomEnlarge-button2 {
+  list-style-image: url("icons/add-circle-fill.svg") !important;
+}
+
+#appMenu-zoomReduce-button2 {
+  list-style-image: url("icons/subtract-circle-fill.svg") !important;
+}
+
+#appMenu-fullscreen-button2[checked] {
+  list-style-image: url("icons/fullscreen-exit.svg") !important;
+}
+
+.panel-banner-item:is([notificationid="update-available"], [notificationid="update-downloading"], [notificationid="update-manual"], [notificationid="update-other-instance"], [notificationid="update-restart"]) > .toolbarbutton-icon {
+  background-image: url("icons/update-badge.svg") !important;
+}
+
+.panel-banner-item[notificationid="update-unsupported"] > .toolbarbutton-icon,
+#appMenu-update-banner:is([notificationid="update-manual"], [notificationid="update-unsupported"]) > .toolbarbutton-icon {
+  background-image: url("icons/warning.svg") !important;
+}
+
+.addon-banner-item::after {
+  background-image: url("icons/warning.svg") !important;
+}
+
+.panel-info-button > image {
+  list-style-image: url("icons/info.svg") !important;
+}
+
+#confirmation-hint[data-message-id="loginRemoved"] #confirmation-hint-checkmark-image {
+  background-image: url("icons/delete.svg") !important;
+}
+
+#appMenu-fxa-status2[fxastatus="login-failed"] #appMenu-fxa-label2::after {
+  content: url("icons/warning.svg") !important;
+}
+
+#appMenu-fxa-status2[fxastatus="unverified"] #appMenu-fxa-label2::after {
+  content: url("icons/info-filled.svg") !important;
+}
+
+.syncNowBtn,
+.fxa-menu-sync-status-icon,
+:is(.sendToDevice-device, .PanelUI-fxa-menu-device-entry).signintosync {
+  list-style-image: url("icons/sync.svg") !important;
+}
+
+/* Keep signed-in Mozilla account profile photo intact; only theme signed-out cutout circle and signed-in fallback avatar */
+:root[fxastatus="not_configured"][fxa-avatar-icon-variant$="-circle"] #fxa-toolbar-menu-button:not([showing-callout]) .avatar-container::after {
+  background-image: url("icons/circle.svg") !important;
+}
+
+:root:not([fxastatus="not_configured"]):not([style*="--avatar-image-url"]) :is(#fxa-avatar-image, #fxa-menu-account-fxa-avatar, .fxa-menu-manage-account-avatar) {
+  list-style-image: url("icons/avatar.svg") !important;
+}
+
+:is(.sendToDevice-device, .PanelUI-fxa-menu-device-entry)[clientType="desktop"] {
+  list-style-image: url("icons/device-desktop.svg") !important;
+}
+
+:is(.sendToDevice-device, .PanelUI-fxa-menu-device-entry)[clientType="phone"],
+#PanelUI-fxa-menu-get-firefox-mobile,
+#share-panel-send-to-device {
+  list-style-image: url("icons/device-phone.svg") !important;
+}
+
+:is(.sendToDevice-device, .PanelUI-fxa-menu-device-entry)[clientType="vr"] {
+  list-style-image: url("icons/device-vr.svg") !important;
+}
+
+#share-panel-device-help {
+  list-style-image: url("icons/help.svg") !important;
+}
+
+.subviewbutton[type="open-to-new"]::after {
+  content: url("icons/open-in-new.svg") !important;
+}
+
+.report-broken-site-view textarea:invalid + .invalid-message {
+  background-image: url("icons/error.svg") !important;
+}
+
+.report-broken-site-view.sent-view > .panel-header > .checkmark-icon {
+  list-style-image: url("icons/check-filled.svg") !important;
+}
+
+#report-broken-site-panel-preview-items details > summary {
+  background-image: url("icons/arrow-down.svg") !important;
+}
+
+#report-broken-site-panel-preview-items details[open] > summary {
+  background-image: url("icons/arrow-up.svg") !important;
+}
+
+#downloadsPanel-blockedSubview:is([verdict="Insecure"], [verdict="Malware"]) .downloadsPanel-blockedSubview-image,
+#downloadsListBox > richlistitem:is([verdict="Insecure"], [verdict="Malware"]) .downloadBlockedBadge {
+  background-image: url("icons/error.svg") !important;
+}
+
+#downloadsPanel-blockedSubview[verdict="Uncommon"] .downloadsPanel-blockedSubview-image,
+#downloadsListBox > richlistitem[verdict="Uncommon"] .downloadBlockedBadge {
+  background-image: url("icons/info-filled.svg") !important;
+}
+
+#downloadsPanel-blockedSubview:is([verdict="PotentiallyUnwanted"], [verdict="DownloadSpam"]) .downloadsPanel-blockedSubview-image,
+#downloadsListBox > richlistitem:is([verdict="PotentiallyUnwanted"], [verdict="DownloadSpam"]) .downloadBlockedBadge {
+  background-image: url("icons/warning.svg") !important;
+}
+
+.downloadIconCancel > .button-box > .button-icon {
+  list-style-image: url("icons/close.svg") !important;
+}
+
+.downloadIconShow > .button-box > .button-icon {
+  list-style-image: url("icons/folder.svg") !important;
+}
+
+@media (-moz-platform: macos) {
+  .downloadIconShow > .button-box > .button-icon {
+    list-style-image: url("icons/search-glass.svg") !important;
+  }
+}
+
+.downloadIconRetry > .button-box > .button-icon {
+  list-style-image: url("icons/reload.svg") !important;
+}
+
+.downloadIconSubviewArrow > .button-box > .button-icon {
+  list-style-image: url("icons/arrow-left.svg") !important;
+}
+
+.downloadIconSubviewArrow > .button-box > .button-icon:-moz-locale-dir(ltr) {
+  list-style-image: url("icons/arrow-right.svg") !important;
+}
+
+.site-container-editor .site-container-error::before {
+  content: url("icons/error.svg") !important;
+}
+
+/* Autonomous selectors match inside migration-wizard Shadow DOM */
+.migrator-icon:is(:not([style*="content"]), [style*="chrome://global/skin/icons/defaultFavicon.svg"]) {
+  content: url("icons/defaultFavicon.svg") !important;
+}
+
+.progress-icon:is([state="success"], [state="info"]) {
+  content: url("icons/success.svg") !important;
+}
+
+.progress-icon[state="warning"] {
+  content: url("icons/warning.svg") !important;
+}
+
+.error-icon {
+  content: url("icons/error.svg") !important;
+}
+
+.page-portrait-icon {
+  content: url("icons/page-portrait.svg") !important;
+}
+
+#ai-window-switch-classic::after,
+#ai-window-switch-ai::after {
+  content: url("icons/check.svg") !important;
+}
+
+.copy-action-confirmation-icon {
+  background-image: url("icons/check.svg") !important;
+}
+
+.more-actions-notice-chevron {
+  mask-image: url("icons/arrow-right-12.svg") !important;
+}
+
+.selection-callout-more-link::after {
+  mask-image: url("icons/more.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. Containers (Direct Consumers, Avoiding Custom Property URL Resolution)
+   -------------------------------------------------------------------------- */
+.identity-icon-fence:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-fence > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-fence > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-fence::before {
+  background-image: url("icons/fence.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-fence > .menu-icon {
+  content: url("icons/fence.svg") !important;
+}
+
+.identity-icon-fingerprint:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-fingerprint > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-fingerprint > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-fingerprint::before {
+  background-image: url("icons/usercontext-fingerprint.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-fingerprint > .menu-icon {
+  content: url("icons/usercontext-fingerprint.svg") !important;
+}
+
+.identity-icon-briefcase:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-briefcase > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-briefcase > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-briefcase::before {
+  background-image: url("icons/briefcase.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-briefcase > .menu-icon {
+  content: url("icons/briefcase.svg") !important;
+}
+
+.identity-icon-dollar:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-dollar > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-dollar > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-dollar::before {
+  background-image: url("icons/dollar.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-dollar > .menu-icon {
+  content: url("icons/dollar.svg") !important;
+}
+
+.identity-icon-cart:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-cart > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-cart > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-cart::before {
+  background-image: url("icons/cart.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-cart > .menu-icon {
+  content: url("icons/cart.svg") !important;
+}
+
+.identity-icon-circle:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-circle > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-circle > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-circle::before {
+  background-image: url("icons/circle.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-circle > .menu-icon {
+  content: url("icons/circle.svg") !important;
+}
+
+.identity-icon-vacation:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-vacation > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-vacation > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-vacation::before {
+  background-image: url("icons/vacation.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-vacation > .menu-icon {
+  content: url("icons/vacation.svg") !important;
+}
+
+.identity-icon-gift:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-gift > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-gift > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-gift::before {
+  background-image: url("icons/gift.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-gift > .menu-icon {
+  content: url("icons/gift.svg") !important;
+}
+
+.identity-icon-food:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-food > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-food > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-food::before {
+  background-image: url("icons/food.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-food > .menu-icon {
+  content: url("icons/food.svg") !important;
+}
+
+.identity-icon-fruit:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-fruit > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-fruit > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-fruit::before {
+  background-image: url("icons/fruit.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-fruit > .menu-icon {
+  content: url("icons/fruit.svg") !important;
+}
+
+.identity-icon-pet:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-pet > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-pet > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-pet::before {
+  background-image: url("icons/pet.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-pet > .menu-icon {
+  content: url("icons/pet.svg") !important;
+}
+
+.identity-icon-tree:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-tree > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-tree > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-tree::before {
+  background-image: url("icons/tree.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-tree > .menu-icon {
+  content: url("icons/tree.svg") !important;
+}
+
+.identity-icon-chill:is(.userContext-icon:not(.color-swatches *), #userContext-indicator),
+.tab-preview-container-indicator.identity-icon-chill > .tab-preview-container-icon,
+.subviewbutton[usercontextid].identity-icon-chill > .toolbarbutton-icon,
+.all-tabs-container-indicator.identity-icon-chill::before {
+  background-image: url("icons/chill.svg") !important;
+}
+
+.menuitem-iconic[data-usercontextid].identity-icon-chill > .menu-icon {
+  content: url("icons/chill.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. Places Organizer, SyncedTabs Sidebar & Form Autofill
+   -------------------------------------------------------------------------- */
+#viewMenu > .menu-icon {
+  content: url("icons/sort.svg") !important;
+}
+
+#maintenanceButton > .menu-icon {
+  content: url("icons/arrows-updown.svg") !important;
+}
+
+.item.client.closed .item-twisty-container:dir(rtl) {
+  background-image: url("icons/arrow-left-12.svg") !important;
+}
+
+.item.client[clientType="phone"] > .item-title-container > .item-icon-container {
+  background-image: url("icons/device-phone.svg") !important;
+}
+
+.item.client[clientType="desktop"] > .item-title-container > .item-icon-container {
+  background-image: url("icons/device-desktop.svg") !important;
+}
+
+.item.client[clientType="vr"] > .item-title-container > .item-icon-container {
+  background-image: url("icons/device-vr.svg") !important;
+}
+
+/* Preserve real site favicons injected inline by Synced Tabs JS */
+.item.tab > .item-title-container > .item-icon-container:not([style*="background-image"]) {
+  background-image: url("icons/defaultFavicon.svg") !important;
+}
+
+.address-capture-img-address {
+  list-style-image: url("icons/icon-capture-address-fields.svg") !important;
+}
+
+.address-capture-img-email {
+  list-style-image: url("icons/icon-capture-email-fields.svg") !important;
+}
+
+/* --------------------------------------------------------------------------
+   14. Chrome Sidebars & Lit Web Components (sidebar/*, megalist/*, genai/*, browser.xhtml)
+   -------------------------------------------------------------------------- */
+@-moz-document
+  url-prefix("chrome://browser/content/sidebar/"),
+  url-prefix("chrome://browser/content/browser.xhtml"),
+  url-prefix("chrome://global/content/megalist/"),
+  url-prefix("chrome://browser/content/genai/") {
+  img[src="chrome://browser/skin/controlcenter/3rdpartycookies.svg"] {
+    content: url("icons/3rdpartycookies.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/add-circle-fill.svg"] {
+    content: url("icons/add-circle-fill.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-counterclockwise-16.svg"] {
+    content: url("icons/arrow-counterclockwise-16.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-down-12.svg"] {
+    content: url("icons/arrow-down-12.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-down.svg"] {
+    content: url("icons/arrow-down.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-left-12.svg"] {
+    content: url("icons/arrow-left-12.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-left.svg"] {
+    content: url("icons/arrow-left.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-right-12.svg"] {
+    content: url("icons/arrow-right-12.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-right.svg"] {
+    content: url("icons/arrow-right.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-up-12.svg"] {
+    content: url("icons/arrow-up-12.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrow-up.svg"] {
+    content: url("icons/arrow-up.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/arrows-updown.svg"] {
+    content: url("icons/arrows-updown.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/audio-muted.svg"],
+
+  img[src="resource://content-accessible/media/audio-muted.svg"] {
+    content: url("icons/audio-muted.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/audio.svg"],
+
+  img[src="resource://content-accessible/media/audio.svg"] {
+    content: url("icons/audio.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/autoplay-media-blocked.svg"] {
+    content: url("icons/autoplay-media-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/autoplay-media.svg"] {
+    content: url("icons/autoplay-media.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/fxa/avatar.svg"] {
+    content: url("icons/avatar.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/fxa/avatar-empty.svg"] {
+    content: url("icons/avatar-empty.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/back.svg"] {
+    content: url("icons/back.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/blocked.svg"] {
+    content: url("icons/blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/bookmark-hollow.svg"] {
+    content: url("icons/bookmark-hollow.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/bookmark-star-on-tray.svg"] {
+    content: url("icons/bookmark-star-on-tray.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/bookmark.svg"] {
+    content: url("icons/bookmark.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/briefcase.svg"] {
+    content: url("icons/briefcase.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/camera-blocked.svg"] {
+    content: url("icons/camera-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/camera.svg"] {
+    content: url("icons/camera.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/canvas-blocked.svg"] {
+    content: url("icons/canvas-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/canvas.svg"] {
+    content: url("icons/canvas.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/cart.svg"] {
+    content: url("icons/cart.svg") !important;
+  }
+
+  img[src="chrome://mozapps/skin/extensions/category-extensions.svg"] {
+    content: url("icons/category-extensions.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/check-filled.svg"] {
+    content: url("icons/check-filled.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/check.svg"] {
+    content: url("icons/check.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/chevron.svg"] {
+    content: url("icons/chevron.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/chill.svg"] {
+    content: url("icons/chill.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/fxa/circle.svg"],
+  img[src="resource://usercontext-content/circle.svg"] {
+    content: url("icons/circle.svg") !important;
+  }
+
+  img[src="resource://content-accessible/close-12.svg"] {
+    content: url("icons/close-12.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/close.svg"] {
+    content: url("icons/close.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/closed-caption-settings-button.svg"] {
+    content: url("icons/closed-caption-settings-button.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/controlcenter/cryptominers.svg"] {
+    content: url("icons/cryptominers.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/defaultFavicon.svg"] {
+    content: url("icons/defaultFavicon.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/delete.svg"] {
+    content: url("icons/delete.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/desktop-notification-blocked.svg"] {
+    content: url("icons/desktop-notification-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/desktop-notification.svg"] {
+    content: url("icons/desktop-notification.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/device-desktop.svg"] {
+    content: url("icons/device-desktop.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/device-phone.svg"] {
+    content: url("icons/device-phone.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/device-vr.svg"] {
+    content: url("icons/device-vr.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/dollar.svg"] {
+    content: url("icons/dollar.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/downloads/downloads.svg"] {
+    content: url("icons/downloads.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/edit-copy.svg"] {
+    content: url("icons/edit-copy.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/edit-outline.svg"] {
+    content: url("icons/edit-outline.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/error.svg"] {
+    content: url("icons/error.svg") !important;
+  }
+
+  img[src="chrome://mozapps/skin/extensions/extension.svg"] {
+    content: url("icons/extension.svg") !important;
+  }
+
+  img[src="chrome://mozapps/skin/extensions/extensionGeneric.svg"] {
+    content: url("icons/extensionGeneric.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/eye-slash.svg"] {
+    content: url("icons/eye-slash.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/eye.svg"] {
+    content: url("icons/eye.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/fence.svg"] {
+    content: url("icons/fence.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/fingerprint.svg"] {
+    content: url("icons/fingerprint.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/fingerprint.svg"] {
+    content: url("icons/usercontext-fingerprint.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/firefox-view.svg"] {
+    content: url("icons/firefox-view.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/flame.svg"] {
+    content: url("icons/flame.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/places/folder-smart.svg"] {
+    content: url("icons/folder-smart.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/folder.svg"] {
+    content: url("icons/folder.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/food.svg"] {
+    content: url("icons/food.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/forget.svg"] {
+    content: url("icons/forget.svg") !important;
+  }
+
+  img[src="chrome://formautofill/content/formfill-anchor.svg"] {
+    content: url("icons/formfill-anchor.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/forward.svg"] {
+    content: url("icons/forward.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/fruit.svg"] {
+    content: url("icons/fruit.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/fullscreen-exit.svg"] {
+    content: url("icons/fullscreen-exit.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/fullscreen.svg"] {
+    content: url("icons/fullscreen.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/geo-blocked.svg"] {
+    content: url("icons/geo-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/geo.svg"] {
+    content: url("icons/geo.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/gift.svg"] {
+    content: url("icons/gift.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/help.svg"] {
+    content: url("icons/help.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/highlights.svg"] {
+    content: url("icons/highlights.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/history.svg"] {
+    content: url("icons/history.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/home.svg"] {
+    content: url("icons/home.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/formautofill/icon-capture-address-fields.svg"] {
+    content: url("icons/icon-capture-address-fields.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/formautofill/icon-capture-email-fields.svg"] {
+    content: url("icons/icon-capture-email-fields.svg") !important;
+  }
+
+  img[src="chrome://formautofill/content/icon-credit-card-generic.svg"] {
+    content: url("icons/icon-credit-card-generic.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/import.svg"] {
+    content: url("icons/import.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/info-filled.svg"] {
+    content: url("icons/info-filled.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/info.svg"] {
+    content: url("icons/info.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/library.svg"] {
+    content: url("icons/library.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/lightbulb.svg"] {
+    content: url("icons/lightbulb.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/lightning-bolt.svg"] {
+    content: url("icons/lightning-bolt.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/local-host-blocked.svg"] {
+    content: url("icons/local-host-blocked.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/local-host.svg"] {
+    content: url("icons/local-host.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/local-network-blocked.svg"] {
+    content: url("icons/local-network-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/local-network.svg"] {
+    content: url("icons/local-network.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/login.svg"] {
+    content: url("icons/login.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/menu-badged.svg"] {
+    content: url("icons/menu-badged.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/menu.svg"] {
+    content: url("icons/menu.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/microphone-blocked.svg"] {
+    content: url("icons/microphone-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/microphone.svg"] {
+    content: url("icons/microphone.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/midi.svg"] {
+    content: url("icons/midi.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/minus.svg"] {
+    content: url("icons/minus.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/more.svg"] {
+    content: url("icons/more.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/move-16.svg"] {
+    content: url("icons/move-16.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-fill-12.svg"] {
+    content: url("icons/notification-fill-12.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/open-in-new.svg"] {
+    content: url("icons/open-in-new.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/page-landscape.svg"] {
+    content: url("icons/page-landscape.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/page-portrait.svg"] {
+    content: url("icons/page-portrait.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/pause-fill.svg"],
+
+  img[src="resource://content-accessible/media/pause-fill.svg"] {
+    content: url("icons/pause-fill.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/payment-methods-16.svg"] {
+    content: url("icons/payment-methods-16.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/permissions.svg"] {
+    content: url("icons/permissions.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/persistent-storage-blocked.svg"] {
+    content: url("icons/persistent-storage-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/persistent-storage.svg"] {
+    content: url("icons/persistent-storage.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/pet.svg"] {
+    content: url("icons/pet.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/picture-in-picture-closed.svg"] {
+    content: url("icons/picture-in-picture-closed.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/picture-in-picture-enter-fullscreen-button.svg"] {
+    content: url("icons/picture-in-picture-enter-fullscreen-button.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/picture-in-picture-exit-fullscreen-button.svg"] {
+    content: url("icons/picture-in-picture-exit-fullscreen-button.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/picture-in-picture-open.svg"],
+
+  img[src="resource://content-accessible/media/picture-in-picture-open.svg"] {
+    content: url("icons/picture-in-picture-open.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/pin.svg"] {
+    content: url("icons/pin.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/play-fill.svg"],
+
+  img[src="resource://content-accessible/media/play-fill.svg"] {
+    content: url("icons/play-fill.svg") !important;
+  }
+
+  img[src="chrome://global/skin/media/playback-speed-button.svg"] {
+    content: url("icons/playback-speed-button.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/plugin.svg"] {
+    content: url("icons/plugin.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/plus.svg"] {
+    content: url("icons/plus.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/popup.svg"] {
+    content: url("icons/popup.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/print.svg"] {
+    content: url("icons/print.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/privateBrowsing.svg"] {
+    content: url("icons/privateBrowsing.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/reader-mode.svg"] {
+    content: url("icons/reader-mode.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/reload.svg"] {
+    content: url("icons/reload.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/save.svg"] {
+    content: url("icons/save.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/screen-blocked.svg"] {
+    content: url("icons/screen-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/screen.svg"] {
+    content: url("icons/screen.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/search-glass.svg"] {
+    content: url("icons/search-glass.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/search-textbox.svg"] {
+    content: url("icons/search-textbox.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/security-broken.svg"] {
+    content: url("icons/security-broken.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/security-warning.svg"] {
+    content: url("icons/security-warning.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/security.svg"] {
+    content: url("icons/security.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/serial.svg"] {
+    content: url("icons/serial.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/settings.svg"] {
+    content: url("icons/settings.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/share.svg"] {
+    content: url("icons/share.svg") !important;
+  }
+
+  img[src="chrome://browser/content/ipprotection/assets/shield-vpn-exceptions.svg"] {
+    content: url("icons/shield-vpn-exceptions.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/sidebar-collapsed-right.svg"] {
+    content: url("icons/sidebar-collapsed-right.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/sidebar-collapsed.svg"] {
+    content: url("icons/sidebar-collapsed.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/sidebar-expanded-right.svg"] {
+    content: url("icons/sidebar-expanded-right.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/sidebar-expanded.svg"] {
+    content: url("icons/sidebar-expanded.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/sort.svg"] {
+    content: url("icons/sort.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/split-view-left-16.svg"] {
+    content: url("icons/split-view-left-16.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/split-view-right-16.svg"] {
+    content: url("icons/split-view-right-16.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-american-football.svg"] {
+    content: url("icons/sports-american-football.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-baseball.svg"] {
+    content: url("icons/sports-baseball.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-basketball.svg"] {
+    content: url("icons/sports-basketball.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-cricket.svg"] {
+    content: url("icons/sports-cricket.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-golf.svg"] {
+    content: url("icons/sports-golf.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-hockey.svg"] {
+    content: url("icons/sports-hockey.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-racing.svg"] {
+    content: url("icons/sports-racing.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/urlbar/sports-soccer.svg"] {
+    content: url("icons/sports-soccer.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/subtract-circle-fill.svg"] {
+    content: url("icons/subtract-circle-fill.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/migration/success.svg"] {
+    content: url("icons/success.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/swap-horizontal-20.svg"] {
+    content: url("icons/swap-horizontal-20.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/sync.svg"] {
+    content: url("icons/sync.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/synced-tabs.svg"] {
+    content: url("icons/synced-tabs.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tabbrowser/tab-audio-blocked-circle-12.svg"] {
+    content: url("icons/tab-audio-blocked-circle-12.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tabbrowser/tab-audio-blocked-small.svg"] {
+    content: url("icons/tab-audio-blocked-small.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tabbrowser/tab-audio-muted-small.svg"] {
+    content: url("icons/tab-audio-muted-small.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tabbrowser/tab-audio-playing-small.svg"] {
+    content: url("icons/tab-audio-playing-small.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tabbrowser/tab-group-chicklet.svg"] {
+    content: url("icons/tab-group-chicklet.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tabbrowser/tab-groups.svg"] {
+    content: url("icons/tab-groups.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/tab-notes-12.svg"] {
+    content: url("icons/tab-notes-12.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/tab-notes.svg"] {
+    content: url("icons/tab-notes.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tab.svg"] {
+    content: url("icons/tab.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tabs.svg"] {
+    content: url("icons/tabs.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/places/tag.svg"] {
+    content: url("icons/tag.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/taskbar-tabs-add-tab.svg"] {
+    content: url("icons/taskbar-tabs-add-tab.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/taskbar-tabs-move-tab.svg"] {
+    content: url("icons/taskbar-tabs-move-tab.svg") !important;
+  }
+
+  img[src="chrome://mozapps/skin/extensions/category-themes.svg"] {
+    content: url("icons/themeGeneric.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/thumb-down.svg"] {
+    content: url("icons/thumb-down.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/thumbs-down-20.svg"] {
+    content: url("icons/thumbs-down-20.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/thumbs-up-20.svg"] {
+    content: url("icons/thumbs-up-20.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tracking-protection-disabled.svg"] {
+    content: url("icons/tracking-protection-disabled.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/tracking-protection.svg"] {
+    content: url("icons/tracking-protection.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/tree.svg"] {
+    content: url("icons/tree.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/trending.svg"] {
+    content: url("icons/trending.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/trust-icon-active.svg"] {
+    content: url("icons/trust-icon-active.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/trust-icon-disabled.svg"] {
+    content: url("icons/trust-icon-disabled.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/trust-icon-insecure.svg"] {
+    content: url("icons/trust-icon-insecure.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/trust-icon-warning.svg"] {
+    content: url("icons/trust-icon-warning.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/update-badge.svg"] {
+    content: url("icons/update-badge.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/update-icon.svg"] {
+    content: url("icons/update-icon.svg") !important;
+  }
+
+  img[src="resource://usercontext-content/vacation.svg"] {
+    content: url("icons/vacation.svg") !important;
+  }
+
+  img[src="chrome://global/skin/icons/warning.svg"] {
+    content: url("icons/warning.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/window.svg"] {
+    content: url("icons/window.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/xr-blocked.svg"] {
+    content: url("icons/xr-blocked.svg") !important;
+  }
+
+  img[src="chrome://browser/skin/notification-icons/xr.svg"] {
+    content: url("icons/xr.svg") !important;
+  }
+}
+
+@-moz-document
+  url-prefix("chrome://browser/content/sidebar/"),
+  url-prefix("chrome://global/content/megalist/"),
+  url-prefix("chrome://browser/content/genai/") {
+  #input[type="search"].with-icon {
+    background-image: url("icons/search-textbox.svg") !important;
+  }
+
+  .handle {
+    background-image: url("icons/move-16.svg") !important;
+  }
+
+  moz-card:not(.nested-card) {
+    --proton-card-nested: false;
+  }
+
+  .nested-card {
+    --proton-card-nested: true;
+  }
+
+  @container style(--proton-card-nested: true) {
+    .chevron-icon {
+      background-image: url("icons/arrow-right.svg") !important;
+    }
+
+    details[open] .chevron-icon {
+      background-image: url("icons/arrow-down.svg") !important;
+    }
+  }
+
+  .fxview-tab-row-main.muted .fxview-tab-row-favicon::after {
+    background-image: url("icons/audio-muted.svg") !important;
+  }
+
+  .fxview-tab-row-main.soundplaying .fxview-tab-row-favicon::after {
+    background-image: url("icons/tab-audio-playing-small.svg") !important;
+  }
+
+  .fxview-tab-row-main.activemedia-blocked .fxview-tab-row-favicon::after {
+    background-image: url("icons/tab-audio-blocked-small.svg") !important;
+  }
+
+  panel-item[type="checkbox"][checked] {
+    --proton-panel-item-icon: checked;
+  }
+
+  @container style(--proton-panel-item-icon: checked) {
+    button[part="button"] {
+      background-image: url("icons/check.svg") !important;
+    }
+  }
+
+  .submenu-icon {
+    background-image: url("icons/arrow-right.svg") !important;
+  }
+
+  .submenu-icon:dir(rtl) {
+    background-image: url("icons/arrow-left.svg") !important;
+  }
+
+  /* moz-message-bar.css close button (Shadow DOM ::part workaround) */
+  moz-button.close {
+    --proton-msgbar-close: true;
+  }
+
+  @container style(--proton-msgbar-close: true) {
+    .button-background[part="button"] {
+      background-image: url("icons/close.svg") !important;
+    }
+  }
+
+  /* forms.css password reveal toggle */
+  input::-moz-reveal {
+    background-image: url("icons/eye.svg") !important;
+  }
+
+  input:-moz-revealed::-moz-reveal {
+    background-image: url("icons/eye-slash.svg") !important;
+  }
+}
+
+/* Inline style background-image favicons in fxview / sidebar Shadow DOM (sidebar/* & browser.xhtml) */
+@-moz-document
+  url-prefix("chrome://browser/content/sidebar/"),
+  url-prefix("chrome://browser/content/browser.xhtml") {
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/defaultFavicon.svg"],
+  :is(.fxview-tab-row-favicon, .favicon)[style*="page-icon:about:"]:not(
+    [style*="page-icon:about:home"],
+    [style*="page-icon:about:newtab"],
+    [style*="page-icon:about:privatebrowsing"]
+  ) {
+    background-image: url("icons/defaultFavicon.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/settings.svg"] {
+    background-image: url("icons/settings.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://mozapps/skin/extensions/extension.svg"] {
+    background-image: url("icons/extension.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/info.svg"] {
+    background-image: url("icons/info.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/info-filled.svg"] {
+    background-image: url("icons/info-filled.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/warning.svg"] {
+    background-image: url("icons/warning.svg") !important;
+  }
+
+  :is(.fxview-tab-row-favicon, .favicon)[style*="chrome://global/skin/icons/blocked.svg"] {
+    background-image: url("icons/blocked.svg") !important;
+  }
+}
+
+/* Sidebar Bookmarks list Shadow DOM (sidebar-bookmark-list.css; avoid leaking to moz-card accordions) */
+@-moz-document url-prefix("chrome://browser/content/sidebar/sidebar-bookmarks.html") {
+  .fxview-tab-list details summary::before,
+  .fxview-tab-list .bookmark-folder-label::before,
+  .fxview-tab-list details[data-folder-kind="place-container"] > summary::before,
+  .fxview-tab-list .bookmark-folder-label[data-folder-kind="place-container"]::before,
+  .fxview-tab-list details[data-folder-kind="tags-root"] > summary::before,
+  .fxview-tab-list .bookmark-folder-label[data-folder-kind="tags-root"]::before {
+    background-image: url("icons/folder.svg") !important;
+  }
+
+  .fxview-tab-list details[data-folder-kind="tag-container"] > summary::before,
+  .fxview-tab-list .bookmark-folder-label[data-folder-kind="tag-container"]::before {
+    background-image: url("icons/tag.svg") !important;
+  }
+
+  .fxview-tab-list details > summary {
+    background-image: url("icons/arrow-right-12.svg") !important;
+  }
+
+  .fxview-tab-list details > summary:dir(rtl) {
+    background-image: url("icons/arrow-left-12.svg") !important;
+  }
+
+  .fxview-tab-list details[open] > summary {
+    background-image: url("icons/arrow-down-12.svg") !important;
+  }
+}
+
+/* Browser chrome Shadow DOM elements (search mode switcher, moz-button, panel-item) */
+@-moz-document url-prefix("chrome://browser/content/browser.xhtml") {
+  panel-item[type="checkbox"][checked] {
+    --proton-panel-item-icon: checked;
+  }
+
+  .searchmode-switcher-panel-list > panel-item:not(.searchmode-switcher-panel-search-settings-button):is(
+    :not([style*="--icon-url"]),
+    [style*="chrome://global/skin/icons/search-glass.svg"]
+  ) {
+    --proton-panel-item-icon: search-glass;
+  }
+
+  .searchmode-switcher-panel-list > .searchmode-switcher-panel-search-settings-button {
+    --proton-panel-item-icon: settings;
+  }
+
+  @container style(--proton-panel-item-icon: checked) {
+    button[part="button"] {
+      background-image: url("icons/check.svg") !important;
+    }
+  }
+
+  @container style(--proton-panel-item-icon: search-glass) {
+    button[part="button"] {
+      background-image: url("icons/search-glass.svg") !important;
+    }
+  }
+
+  @container style(--proton-panel-item-icon: settings) {
+    button[part="button"] {
+      background-image: url("icons/settings.svg") !important;
+    }
+  }
+
+  #ai-action-button {
+    --proton-moz-button-after: arrow-down-12;
+  }
+
+  @container style(--proton-moz-button-after: arrow-down-12) {
+    .button-background[part="button"]::after {
+      background-image: url("icons/arrow-down-12.svg") !important;
+    }
+  }
+
+  .moz-button-subviewbutton-nav {
+    --proton-moz-button-nav: ltr;
+  }
+
+  .moz-button-subviewbutton-nav:-moz-locale-dir(rtl) {
+    --proton-moz-button-nav: rtl;
+  }
+
+  @container style(--proton-moz-button-nav: ltr) {
+    .button-background[part="button"] {
+      background-image: url("icons/arrow-right.svg") !important;
+    }
+  }
+
+  @container style(--proton-moz-button-nav: rtl) {
+    .button-background[part="button"] {
+      background-image: url("icons/arrow-left.svg") !important;
+    }
+  }
+
+  .submenu-icon {
+    background-image: url("icons/arrow-right.svg") !important;
+  }
+
+  .submenu-icon:dir(rtl) {
+    background-image: url("icons/arrow-left.svg") !important;
+  }
+
+  /* moz-message-bar.css close button inside browser.xhtml (Shadow DOM ::part workaround) */
+  moz-button.close {
+    --proton-msgbar-close: true;
+  }
+
+  @container style(--proton-msgbar-close: true) {
+    .button-background[part="button"] {
+      background-image: url("icons/close.svg") !important;
+    }
+  }
+
+  /* Tab groups list in AppMenu / All Tabs panel: restore Proton chiclet instead of Nova tab-group-label-22.svg */
+  img.tab-group-row-icon {
+    content: url("icons/tab-group-chicklet.svg") !important;
+  }
+
+  /* Translations copy button (moz-button iconsrc edit-copy.svg): keep the
+     .copied check feedback over the img[src] edit-copy rule above */
+  .select-translations-panel-copy-button.copied {
+    --proton-copy-state: copied;
+  }
+
+  @container style(--proton-copy-state: copied) {
+    img[src="chrome://global/skin/icons/edit-copy.svg"] {
+      content: url("icons/check.svg") !important;
+    }
+  }
+
+  /* Report Broken Site arrow buttons (moz-button iconsrc arrow-right.svg):
+     panelUI-shared.css swaps to arrow-left in RTL via --button-icon-content */
+  .report-broken-site-view moz-button.arrow-button:-moz-locale-dir(rtl) {
+    --proton-rbs-arrow: rtl;
+  }
+
+  @container style(--proton-rbs-arrow: rtl) {
+    img[src="chrome://global/skin/icons/arrow-right.svg"] {
+      content: url("icons/arrow-left.svg") !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. Shield Animation, Dialogs, Alerts, Extensions & Print Preview
+   -------------------------------------------------------------------------- */
+
+/* Trust panel shield animation: identity-block.css keyframes copied under new
+   names (author @keyframes win over user ones of the same name) */
+@keyframes omni-scale-secure-shield-down {
+  from {
+    scale: 1;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+
+  to {
+    scale: 0.75;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+}
+
+@keyframes omni-scale-secure-shield-up {
+  from {
+    scale: 0.75;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+
+  99% {
+    scale: 1;
+    list-style-image: url("icons/tracking-protection.svg");
+  }
+
+  to {
+    list-style-image: url("icons/trust-icon-active.svg");
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #trust-icon-container.has-blocked-trackers.entry-page:not(.breached, .insecure) #trust-icon {
+    animation-name: omni-scale-secure-shield-down, omni-scale-secure-shield-up !important;
+  }
+}
+
+/* Dropdown arrow of non-list <select> (global-shared.css) */
+select:where(:not([size], [multiple], .dropdownToolbarButton > select, .dropdown-selector > select, .browser-style)) {
+  background-image: url("icons/arrow-down-12.svg") !important;
+}
+
+/* Firefox notification alerts (alert.css) */
+#alertSettings {
+  list-style-image: url("icons/settings.svg") !important;
+}
+
+/* XUL dialog message bars (global.css) */
+.message-icon:not(img) {
+  list-style-image: url("icons/info.svg") !important;
+}
+
+/* Translations panel gear (panel.css) */
+.translations-panel-settings-gear-icon > image {
+  list-style-image: url("icons/settings.svg") !important;
+}
+
+/* Library "Organize" menu button (organizer-shared.css --menuitem-icon) */
+#organizeButton > .menu-icon {
+  content: url("icons/settings.svg") !important;
+}
+
+/* WebRTC screen sharing indicators */
+#display-share-icon {
+  background-image: url("icons/screen.svg") !important;
+}
+
+#webRTC-sharingScreen-menu > .menu-icon {
+  content: url("icons/screen.svg") !important;
+}
+
+/* Extension install / extension pages (notification-icons, panel, identity-block) */
+.install-icon,
+.site-information-popup[connection="extension"] .identity-popup-security-connection,
+#urlbar[actiontype="extension"] > .urlbar-input-container > #identity-box #identity-icon,
+#identity-box[pageproxystate="valid"].extensionPage #identity-icon {
+  list-style-image: url("icons/extension.svg") !important;
+}
+
+/* Print preview (print.css): also in proton-content-icons.css */
+@-moz-document url-prefix("chrome://global/content/print.html") {
+  #printer-picker {
+    background-image: url("icons/arrow-down-12.svg"), url("icons/print.svg") !important;
+  }
+
+  #printer-picker[output="pdf"] {
+    background-image: url("icons/arrow-down-12.svg"), url("icons/page-portrait.svg") !important;
+  }
+
+  #more-settings > summary > .twisty {
+    background-image: url("icons/arrow-down-12.svg") !important;
+  }
+
+  #more-settings[open] > summary > .twisty {
+    background-image: url("icons/arrow-up-12.svg") !important;
+  }
+}
+
+/* Saved cards list (manageDialog.css): also in proton-content-icons.css */
+@-moz-document url-prefix("chrome://formautofill/content/") {
+  #credit-cards:not(.branded) > option::before,
+  #credit-cards.branded > option:not([cc-type="amex"], [cc-type="cartebancaire"], [cc-type="diners"], [cc-type="discover"], [cc-type="jcb"], [cc-type="mastercard"], [cc-type="mir"], [cc-type="unionpay"], [cc-type="visa"])::before {
+    background-image: url("icons/icon-credit-card-generic.svg") !important;
+  }
+}

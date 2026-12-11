@@ -1,0 +1,1528 @@
+/* ==========================================================================
+   FIREFOX PROTON INTERNAL PAGES (Overrides NOVA in Firefox internal pages)
+   Target: Firefox Profile chrome/userContent.css
+   ========================================================================== */
+
+@import url("proton-content-icons.css");
+@import url("proton-pdfjs.css");
+
+/* --------------------------------------------------------------------------
+   0. GLOBAL PROTON TOKENS & ACCENT COLORS (Targeted internal pages only,
+      preserving about:blank, about:reader and chrome://devtools/)
+   -------------------------------------------------------------------------- */
+@-moz-document
+  url-prefix("about:about"),
+  url-prefix("about:addons"),
+  url-prefix("about:asrouter"),
+  url-prefix("about:blocked"),
+  url-prefix("about:buildconfig"),
+  url-prefix("about:cache"),
+  url-prefix("about:certificate"),
+  url-prefix("about:certerror"),
+  url-prefix("about:checkerboard"),
+  url-prefix("about:compat"),
+  url-prefix("about:config"),
+  url-prefix("about:crashes"),
+  url-prefix("about:credits"),
+  url-prefix("about:debugging"),
+  url-prefix("about:deleteprofile"),
+  url-prefix("about:downloads"),
+  url-prefix("about:editprofile"),
+  url-prefix("about:firefoxview"),
+  url-prefix("about:framecrashed"),
+  url-prefix("about:glean"),
+  url-prefix("about:home"),
+  url-prefix("about:httpsonlyerror"),
+  url-prefix("about:keyboard"),
+  url-prefix("about:license"),
+  url-prefix("about:logging"),
+  url-prefix("about:logins"),
+  url-prefix("about:memory"),
+  url-prefix("about:neterror"),
+  url-prefix("about:networking"),
+  url-prefix("about:newprofile"),
+  url-prefix("about:newtab"),
+  url-prefix("about:pdf"),
+  url-prefix("about:plugins"),
+  url-prefix("about:policies"),
+  url-prefix("about:preferences"),
+  url-prefix("about:privatebrowsing"),
+  url-prefix("about:processes"),
+  url-prefix("about:profiles"),
+  url-prefix("about:profiling"),
+  url-prefix("about:protections"),
+  url-prefix("about:restartrequired"),
+  url-prefix("about:restricted"),
+  url-prefix("about:rights"),
+  url-prefix("about:robots"),
+  url-prefix("about:serviceworkers"),
+  url-prefix("about:sessionrestore"),
+  url-prefix("about:settings"),
+  url-prefix("about:studies"),
+  url-prefix("about:support"),
+  url-prefix("about:sync-log"),
+  url-prefix("about:tabcrashed"),
+  url-prefix("about:telemetry"),
+  url-prefix("about:translations"),
+  url-prefix("about:unloads"),
+  url-prefix("about:url-classifier"),
+  url-prefix("about:webauthn"),
+  url-prefix("about:webrtc"),
+  url-prefix("about:welcome"),
+  url-prefix("about:welcomeback"),
+  url-prefix("chrome://mozapps/content/extensions/"),
+  url-prefix("chrome://browser/content/firefoxview/"),
+  url-prefix("chrome://browser/content/customkeys/customkeys.html"),
+  url-prefix("chrome://browser/content/preferences/"),
+  url-prefix("chrome://browser/content/profiles/"),
+  url-prefix("chrome://browser/content/backup/"),
+  url-prefix("chrome://browser/content/policies/"),
+  url-prefix("chrome://browser/content/aboutlogins/"),
+  url-prefix("chrome://browser/content/asrouter/"),
+  url-prefix("chrome://browser/content/genai/"),
+  url-prefix("chrome://browser/content/screenshots/") {
+
+  /* Universal Proton Geometry & Border Radii (active for all themes, including Linux native & forced-colors) */
+  :root,
+  :root.nova-tokens,
+  html.private {
+    /* Proton color ramp (tokens-shared.css tokens-foundation), theme-independent */
+    --color-blue-0: oklch(97% 0.05 260) !important;
+    --color-blue-10: oklch(90% 0.13 260) !important;
+    --color-blue-20: oklch(83% 0.17 260) !important;
+    --color-blue-30: oklch(76% 0.2 260) !important;
+    --color-blue-40: oklch(69% 0.22 260) !important;
+    --color-blue-50: oklch(62% 0.24 260) !important;
+    --color-blue-60: oklch(55% 0.24 260) !important;
+    --color-blue-70: oklch(48% 0.2 260) !important;
+    --color-blue-80: oklch(41% 0.17 260) !important;
+    --color-blue-90: oklch(34% 0.14 260) !important;
+    --color-cyan-0: oklch(97% 0.05 205) !important;
+    --color-cyan-10: oklch(90% 0.07 205) !important;
+    --color-cyan-20: oklch(83% 0.11 205) !important;
+    --color-cyan-30: oklch(76% 0.14 205) !important;
+    --color-cyan-40: oklch(69% 0.19 205) !important;
+    --color-cyan-50: oklch(62% 0.21 205) !important;
+    --color-cyan-60: oklch(55% 0.21 205) !important;
+    --color-cyan-70: oklch(48% 0.2 205) !important;
+    --color-cyan-80: oklch(41% 0.17 205) !important;
+    --color-cyan-90: oklch(34% 0.14 205) !important;
+    --color-gray-0: #fbfbfe !important;
+    --color-gray-20: #f0f0f4 !important;
+    --color-gray-30: #bac2ca !important;
+    --color-gray-50: #bfbfc9 !important;
+    --color-gray-60: #8f8f9d !important;
+    --color-gray-70: #5b5b66 !important;
+    --color-gray-80: #23222b !important;
+    --color-gray-90: #1c1b22 !important;
+    --color-green-0: oklch(97% 0.05 145) !important;
+    --color-green-10: oklch(90% 0.1 145) !important;
+    --color-green-20: oklch(83% 0.14 145) !important;
+    --color-green-30: oklch(76% 0.17 145) !important;
+    --color-green-40: oklch(69% 0.19 145) !important;
+    --color-green-50: oklch(62% 0.21 145) !important;
+    --color-green-60: oklch(55% 0.21 145) !important;
+    --color-green-70: oklch(48% 0.2 145) !important;
+    --color-green-80: oklch(41% 0.17 145) !important;
+    --color-green-90: oklch(34% 0.14 145) !important;
+    --color-orange-0: oklch(97% 0.05 50) !important;
+    --color-orange-10: oklch(90% 0.1 50) !important;
+    --color-orange-20: oklch(86% 0.14 50) !important;
+    --color-orange-30: oklch(79% 0.17 50) !important;
+    --color-orange-40: oklch(72% 0.19 50) !important;
+    --color-orange-50: oklch(65% 0.21 50) !important;
+    --color-orange-60: oklch(58% 0.21 50) !important;
+    --color-orange-70: oklch(48% 0.2 50) !important;
+    --color-orange-80: oklch(41% 0.17 50) !important;
+    --color-orange-90: oklch(34% 0.14 50) !important;
+    --color-pink-0: oklch(97% 0.05 360) !important;
+    --color-pink-10: oklch(90% 0.1 360) !important;
+    --color-pink-20: oklch(83% 0.14 360) !important;
+    --color-pink-30: oklch(76% 0.17 360) !important;
+    --color-pink-40: oklch(69% 0.19 360) !important;
+    --color-pink-50: oklch(62% 0.21 360) !important;
+    --color-pink-60: oklch(55% 0.21 360) !important;
+    --color-pink-70: oklch(48% 0.2 360) !important;
+    --color-pink-80: oklch(41% 0.17 360) !important;
+    --color-pink-90: oklch(34% 0.14 360) !important;
+    --color-purple-0: oklch(97% 0.05 315) !important;
+    --color-purple-10: oklch(90% 0.1 315) !important;
+    --color-purple-20: oklch(83% 0.14 315) !important;
+    --color-purple-30: oklch(76% 0.17 315) !important;
+    --color-purple-40: oklch(69% 0.19 315) !important;
+    --color-purple-50: oklch(62% 0.21 315) !important;
+    --color-purple-60: oklch(55% 0.21 315) !important;
+    --color-purple-70: oklch(48% 0.2 315) !important;
+    --color-purple-80: oklch(41% 0.17 315) !important;
+    --color-purple-90: oklch(34% 0.14 315) !important;
+    --color-red-0: oklch(97% 0.05 15) !important;
+    --color-red-10: oklch(90% 0.1 15) !important;
+    --color-red-20: oklch(83% 0.14 15) !important;
+    --color-red-30: oklch(76% 0.17 15) !important;
+    --color-red-40: oklch(69% 0.19 15) !important;
+    --color-red-50: oklch(62% 0.21 15) !important;
+    --color-red-60: oklch(55% 0.21 15) !important;
+    --color-red-70: oklch(48% 0.2 15) !important;
+    --color-red-80: oklch(41% 0.17 15) !important;
+    --color-red-90: oklch(34% 0.14 15) !important;
+    --color-violet-0: oklch(97% 0.05 290) !important;
+    --color-violet-10: oklch(90% 0.13 290) !important;
+    --color-violet-20: oklch(83% 0.17 290) !important;
+    --color-violet-30: oklch(76% 0.2 290) !important;
+    --color-violet-40: oklch(69% 0.22 290) !important;
+    --color-violet-50: oklch(62% 0.24 290) !important;
+    --color-violet-60: oklch(55% 0.24 290) !important;
+    --color-violet-70: oklch(48% 0.2 290) !important;
+    --color-violet-80: oklch(41% 0.17 290) !important;
+    --color-violet-90: oklch(34% 0.14 290) !important;
+    --color-yellow-0: oklch(97% 0.05 90) !important;
+    --color-yellow-10: oklch(93% 0.1 90) !important;
+    --color-yellow-20: oklch(86% 0.14 90) !important;
+    --color-yellow-30: oklch(79% 0.2 90) !important;
+    --color-yellow-40: oklch(72% 0.22 90) !important;
+    --color-yellow-50: oklch(65% 0.24 90) !important;
+    --color-yellow-60: oklch(58% 0.24 90) !important;
+    --color-yellow-70: oklch(51% 0.23 90) !important;
+    --color-yellow-80: oklch(41% 0.2 90) !important;
+    --color-yellow-90: oklch(34% 0.17 90) !important;
+
+    --border-radius-xsmall: 2px !important;
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 16px !important;
+    --border-radius-xlarge: 16px !important;
+    --button-border-radius: var(--border-radius-medium, 8px) !important;
+    --card-border-radius: var(--border-radius-large, 16px) !important;
+    --card-border-radius-compact: var(--border-radius-medium, 8px) !important;
+    --input-border-radius: var(--border-radius-medium, 8px) !important;
+    --popup-border-radius: var(--border-radius-medium, 8px) !important;
+    --badge-border-radius: var(--border-radius-small, 4px) !important;
+    --page-nav-button-border-radius: var(--border-radius-medium, 8px) !important;
+    --promo-border-radius: var(--border-radius-medium, 8px) !important;
+    --input-search-border-radius: var(--border-radius-medium, 8px) !important;
+    --input-icon-size: var(--icon-size-xsmall, 12px) !important;
+    --input-search-icon-size: var(--icon-size-xsmall, 12px) !important;
+    --card-gap: var(--card-padding) !important;
+    --button-border-width-split: 1px !important;
+    --button-gap-split: var(--space-xxsmall, 2px) !important;
+    --button-padding-inline-small: var(--space-large, 1rem) !important;
+    --link-border-radius-focus: var(--border-radius-small, 4px) !important;
+    --info-bar-margin: 4px !important;
+  }
+
+  /* Color Tokens & Backgrounds (excludes forced-colors). In-content pages
+     load tokens-brand.css, which ignores (-moz-native-theme): they keep the
+     brand colors even with the Linux GTK theme, so only XUL dialogs (see the
+     mirrored block below) keep the native-theme guard, scoped on :root only
+     (component selectors must stay bare to match inside shadow trees). */
+  @media not (forced-colors) {
+    :root:where(:not(window), #contentAreaDownloadsView),
+    :root.nova-tokens:where(:not(window), #contentAreaDownloadsView),
+    html.private {
+      /* Native Proton Neutral Gray Palette (neutralizes Nova's darker #121114 / #252428 grays) */
+      --color-gray-100: #15141a !important;
+
+      /* Proton Canvas, Box, and Border Tokens:
+         - Internal page canvas: #ffffff Light / #1c1b22 Dark (neutralizes Nova #f7f6fb / #131215)
+         - Boxes & cards: #ffffff Light / #23222b Dark (preserves field/card contrast on #1c1b22) */
+      --in-content-page-background: light-dark(#ffffff, #1c1b22) !important;
+      --in-content-box-background: light-dark(#ffffff, #23222b) !important;
+      --tabpanel-background-color: light-dark(#ffffff, #2b2a33) !important;
+      --border-color-interactive-hover: var(--border-color-interactive) !important;
+      --border-color-interactive-active: var(--border-color-interactive) !important;
+      --border-color-interactive-disabled: var(--border-color-interactive) !important;
+      --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+      --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+      --table-border-color: color-mix(in srgb, currentColor 41%, transparent) !important;
+      --table-row-background-color-alternate: light-dark(#f0f0f4, #23222b) !important;
+      --input-background-color: light-dark(#ffffff, #42414d) !important;
+      --input-background-color-disabled: var(--button-background-color-disabled) !important;
+
+      /* Neutralize Nova gradient tokens across native pages (keeps custom New Tab wallpapers working) */
+      --toolbox-background-gradient: none !important;
+      --toolbox-background-gradient-leading: transparent !important;
+      --toolbox-background-gradient-trailing: transparent !important;
+      --fxview-background-color: light-dark(#ffffff, #2b2a33) !important;
+      --fxview-background-color-secondary: light-dark(#ffffff, #42414d) !important;
+      --mr-welcome-background-gradient: none !important;
+      --mr-smart-window-background-gradient: none !important;
+
+      /* Proton Accent Colors (Replaces Nova Violet with Proton Blue & Cyan) */
+      --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
+      --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+      --color-accent-primary-active: light-dark(#054096, #cff5ff) !important;
+      --color-accent-primary-selected: var(--color-accent-primary) !important;
+      --focus-outline-color: var(--color-accent-primary) !important;
+
+      /* Primary buttons, checkboxes, radio buttons, toggles and links */
+      --button-background-color-primary: var(--color-accent-primary) !important;
+      --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
+      --button-background-color-primary-active: var(--color-accent-primary-active) !important;
+      --button-background-color-primary-disabled: light-dark(rgba(0, 97, 224, 0.4), rgba(0, 202, 219, 0.4)) !important;
+      --button-text-color-primary: light-dark(#ffffff, #15141a) !important;
+      --button-border-color-primary: transparent !important;
+      --link-color: var(--color-accent-primary) !important;
+      --link-color-hover: var(--color-accent-primary-hover) !important;
+      --link-color-active: var(--color-accent-primary-active) !important;
+
+      /* Neutral text & buttons (in-content Proton tokens-brand.css & tokens-shared.css values) */
+      --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
+      --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --button-background-color-destructive: light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) !important;
+      --button-background-color-destructive-hover: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --button-background-color-destructive-active: light-dark(oklch(41% 0.17 15), oklch(90% 0.1 15)) !important;
+      --button-text-color-destructive: light-dark(#ffffff, #15141a) !important;
+      --button-background-color-muted: var(--button-background-color) !important;
+      --button-background-color-muted-hover: var(--button-background-color-hover) !important;
+      --button-background-color-muted-active: var(--button-background-color-active) !important;
+      --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
+      --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--button-background-color-active) !important;
+      --button-background-color-ghost-disabled: transparent !important;
+      --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
+      --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
+
+      /* Toggles */
+      --toggle-background-color-pressed: var(--color-accent-primary) !important;
+      --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+      --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+      --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
+      --toggle-border-color-hover: var(--toggle-border-color) !important;
+      --toggle-border-color-active: var(--toggle-border-color) !important;
+      --toggle-dot-background-color: var(--toggle-border-color) !important;
+      --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
+
+      /* Proton Icons, Status & Information Tokens (Neutralizes Nova Violet & Status Colors) */
+      --info-bar-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
+      --icon-color-accent-primary-desaturated: light-dark(#0061e0, #00cadb) !important;
+
+      /* Promo Banners */
+      --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(66, 65, 77)) !important;
+      --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+      --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+      /* Popup / dialog border */
+      --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+
+      /* Proton Card Tokens (Neutralizes Nova gray accordion header & restore Proton white card + 1px border) */
+      --card-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      --card-header-background-color: transparent !important;
+      --card-header-background-color-hover: var(--button-background-color-hover) !important;
+      --card-header-background-color-active: var(--button-background-color-active) !important;
+      --card-header-text-color: var(--button-text-color) !important;
+      --card-border: 1px solid var(--card-border-color) !important;
+
+      /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+      @media not (prefers-contrast) {
+        --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+        --background-color-box: light-dark(#ffffff, #23222b) !important;
+        --background-color-box-info: light-dark(#f0f0f4, #23222b) !important;
+        --border-color: light-dark(#bfbfc9, #5b5b66) !important;
+        --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+        --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+        --button-border-color: transparent !important;
+        --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+        --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --button-text-color-ghost: currentColor !important;
+        --button-text-color-ghost-hover: currentColor !important;
+        --button-text-color-ghost-active: currentColor !important;
+        --button-text-color-ghost-disabled: currentColor !important;
+        --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+        --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
+        --icon-color-information: light-dark(#0061e0, #00cadb) !important;
+        --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+        --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+        --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+        --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+        --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+        --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+        --card-header-border-color: transparent !important;
+        --card-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
+      }
+    }
+
+    /* Preserve custom AMO theme ntp_background when [lwt-newtab] is set by contentTheme.js */
+    :root:not([lwt-newtab]):where(:not(window), #contentAreaDownloadsView),
+    :root.nova-tokens:not([lwt-newtab]):where(:not(window), #contentAreaDownloadsView) {
+      --newtab-background-color: light-dark(#ffffff, #2b2a33) !important;
+    }
+
+    /* Information Banners & Message Bars across internal pages */
+    taar-notice {
+      background: transparent !important;
+      background-color: transparent !important;
+    }
+
+    moz-message-bar,
+    .discopane-notice {
+      --message-bar-background-color-critical: var(--background-color-critical) !important;
+      --message-bar-background-color-success: var(--background-color-success) !important;
+      --message-bar-background-color-warning: var(--background-color-warning) !important;
+      --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
+    }
+
+    moz-message-bar:is(:not([type]), [type="info"]),
+    .discopane-notice:is(:not([type]), [type="info"]) {
+      --message-bar-background-color: var(--background-color-information) !important;
+      --message-bar-icon-color: var(--icon-color-information) !important;
+      --message-bar-icon-background-color: var(--background-color-information) !important;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Web Components & Shadow DOM Host Elements: Neutralizing Nova rounded corners
+     Forces Proton 8px/4px on moz-page-nav-button, moz-button, segmented-control, etc.
+     ------------------------------------------------------------------------ */
+  :is(
+    moz-page-nav-button,
+    moz-page-nav,
+    moz-button,
+    moz-button-group,
+    moz-box-button,
+    moz-box-item,
+    moz-box-link,
+    moz-card,
+    moz-segmented-control,
+    moz-segmented-control-item,
+    moz-input-search,
+    moz-input-text,
+    moz-input-folder,
+    moz-input-color,
+    moz-select,
+    moz-message-bar,
+    moz-promo,
+    moz-badge,
+    moz-toggle,
+    panel-item,
+    panel-list,
+    theme-picker,
+    categories-box,
+    theme-card,
+    addon-card,
+    aboutaddons-themes-mode
+  ) {
+    --border-radius-xsmall: 2px !important;
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 16px !important;
+    --border-radius-xlarge: 16px !important;
+    --button-border-radius: var(--border-radius-medium, 8px) !important;
+    --page-nav-button-border-radius: var(--border-radius-medium, 8px) !important;
+    --page-nav-button-border-radius-focused: var(--border-radius-small, 4px) !important;
+    --segmented-control-border-radius: calc(var(--button-border-radius, 8px) + var(--focus-outline-width, 2px) + var(--focus-outline-offset, 2px) + var(--border-width, 1px)) !important;
+    --card-border-radius: var(--border-radius-large, 16px) !important;
+    --card-border-radius-compact: var(--border-radius-medium, 8px) !important;
+    --input-border-radius: var(--border-radius-medium, 8px) !important;
+    --input-search-border-radius: var(--border-radius-medium, 8px) !important;
+    --panel-menuitem-border-radius: var(--border-radius-small, 4px) !important;
+    --badge-border-radius: var(--border-radius-small, 4px) !important;
+    --promo-border-radius: var(--border-radius-medium, 8px) !important;
+    --message-bar-border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  panel-list {
+    --panel-list-padding-block: var(--panel-padding-block, 4px) !important;
+  }
+
+  panel-item {
+    --panel-item-badge-inset-block-start: 4px !important;
+    --panel-item-badge-inset-inline-start: 24px !important;
+    --panel-item-button-border-radius: 0 !important;
+    --panel-item-button-margin: 0 !important;
+    --panel-item-button-padding: var(--space-xsmall, 4px) var(--space-small, 8px) !important;
+    --panel-item-button-padding-inline-start: var(--space-xxlarge, 32px) !important;
+    --panel-item-button-padding-inline-start-offset: 0px !important;
+  }
+
+  moz-message-bar {
+    --message-bar-close-margin-block-start: 0px !important;
+    --message-bar-close-margin-inline-end: 0px !important;
+    --message-bar-container-padding-block: var(--space-small, 8px) !important;
+    --message-bar-container-padding-inline: var(--space-medium, 12px) var(--space-small, 8px) !important;
+    --message-bar-content-padding-block: 0 !important;
+    --message-bar-content-padding-inline: 0 !important;
+    --message-bar-icon-container-align-items: center !important;
+    --message-bar-icon-container-border: none !important;
+    --message-bar-icon-container-border-color: transparent !important;
+    --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+    --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
+    --message-bar-icon-container-height: min-content !important;
+    --message-bar-icon-container-margin-block-start: var(--space-small, 8px) !important;
+    --message-bar-icon-container-margin-block-start-offset: 2px !important;
+    --message-bar-icon-container-padding: 0px !important;
+    --message-bar-icon-container-padding-block-start: 0px !important;
+    --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height, 32px) - var(--message-bar-icon-size, 16px)) / 2) !important;
+  }
+
+  /* Restore Proton page-nav geometry (always active) & colors (guarded against native/forced-colors) */
+  moz-page-nav,
+  moz-page-nav-button {
+    --page-nav-button-border-radius: var(--button-border-radius, var(--border-radius-medium, 8px)) !important;
+    --page-nav-button-border-radius-focused: var(--border-radius-small, 4px) !important;
+    --page-nav-button-indicator-width: 4px !important;
+    --page-nav-button-padding: var(--space-small) var(--space-medium) !important;
+    --page-nav-button-padding-small: var(--space-small) !important;
+    --page-nav-focus-outline-offset: var(--focus-outline-inset) !important;
+    --page-nav-focus-padding: 0px !important;
+  }
+
+  /* Restore Proton moz-select, moz-badge & moz-input-color sizing (always active) */
+  moz-select {
+    --select-border-radius: var(--button-border-radius, var(--border-radius-medium, 8px)) !important;
+    --select-font-size: var(--button-font-size) !important;
+    --select-font-size-small: var(--select-font-size) !important;
+    --select-min-height-small: var(--select-min-height) !important;
+    --select-padding-block: var(--space-small) !important;
+    --select-space-inline: var(--space-large) !important;
+    --select-space-inline-small: var(--space-large) !important;
+  }
+
+  moz-badge {
+    --badge-padding-block: 0 !important;
+    --badge-padding-inline: var(--space-xsmall) !important;
+  }
+
+  moz-input-color {
+    --input-color-space-padding-inline: var(--space-medium) !important;
+  }
+
+  @media not (forced-colors) {
+    moz-toggle {
+      --toggle-background-color-pressed: var(--color-accent-primary) !important;
+      --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+      --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+      --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
+      --toggle-border-color-hover: var(--toggle-border-color) !important;
+      --toggle-border-color-active: var(--toggle-border-color) !important;
+      --toggle-dot-background-color: var(--toggle-border-color) !important;
+      --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
+    }
+
+    moz-badge {
+      --badge-background-color-filled: light-dark(var(--color-green-70), var(--color-green-40)) !important;
+      --badge-border-color: var(--border-color) !important;
+      --badge-text-color: var(--text-color-deemphasized) !important;
+      --badge-text-color-filled: light-dark(#ffffff, #15141a) !important;
+    }
+
+    moz-input-color {
+      --input-color-background-color: var(--button-background-color-ghost) !important;
+      --input-color-background-color-hover: var(--button-background-color-ghost-hover) !important;
+      --input-color-background-color-active: var(--button-background-color-ghost-active) !important;
+    }
+    moz-page-nav,
+    moz-page-nav-button {
+      --page-nav-button-background-color: var(--button-background-color-ghost, transparent) !important;
+      --page-nav-button-background-color-hover: var(--button-background-color-ghost-hover, color-mix(in srgb, currentColor 10%, transparent)) !important;
+      --page-nav-button-background-color-active: var(--button-background-color-ghost-active, color-mix(in srgb, currentColor 18%, transparent)) !important;
+      --page-nav-button-background-color-selected: color-mix(in srgb, currentColor 8%, transparent) !important;
+      --page-nav-button-border-color: unset !important;
+      --page-nav-button-indicator-background-color: var(--color-accent-primary) !important;
+      --page-nav-button-text-color-selected: var(--color-accent-primary) !important;
+      --page-nav-hr-background-color: var(--border-color) !important;
+    }
+
+    moz-select {
+      --select-border-color: var(--button-border-color, transparent) !important;
+      --select-border-color-hover: var(--button-border-color-hover, transparent) !important;
+      --select-border-color-disabled: var(--button-border-color-disabled, transparent) !important;
+    }
+
+    /* Nova promos in internal pages (about:preferences, about:addons) */
+    moz-promo {
+      --promo-background-color: light-dark(rgb(240, 240, 244), rgb(66, 65, 77)) !important;
+      --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(66, 65, 77)) !important;
+      --promo-border-color: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+      --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+      --promo-border-radius: var(--border-radius-medium, 8px) !important;
+      --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --background-color-box-info: light-dark(rgb(240, 240, 244), rgb(66, 65, 77)) !important;
+      --color-violet-desaturated-10: rgb(240, 240, 244) !important;
+      --color-violet-desaturated-70: rgb(66, 65, 77) !important;
+      --color-violet-80: rgb(21, 20, 26) !important;
+      --color-violet-0: rgb(251, 251, 254) !important;
+    }
+
+    panel-list {
+      --panel-list-border-color: var(--border-color-deemphasized) !important;
+      --panel-list-box-shadow: var(--popup-box-shadow) !important;
+    }
+  }
+
+  /* XUL dialogs (preferences/dialogs/*.xhtml, fxaPairDevice.xhtml): they
+     load only global.css -> tokens-platform.css, whose colors Firefox drops
+     under (-moz-native-theme) (Linux GTK theme). Mirror of the :root color
+     tokens above for those documents: keep in sync. Component rules stay
+     bare selectors above so they keep reaching shadow trees. about:downloads
+     is a XUL window too but loads in-content/common.css, so it stays with
+     the pages above. */
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    :root:where(window:not(#contentAreaDownloadsView)) {
+      /* Native Proton Neutral Gray Palette (neutralizes Nova's darker #121114 / #252428 grays) */
+      --color-gray-100: #15141a !important;
+
+      /* Proton Canvas, Box, and Border Tokens:
+         - Internal page canvas: #ffffff Light / #1c1b22 Dark (neutralizes Nova #f7f6fb / #131215)
+         - Boxes & cards: #ffffff Light / #23222b Dark (preserves field/card contrast on #1c1b22) */
+      --in-content-page-background: light-dark(#ffffff, #1c1b22) !important;
+      --in-content-box-background: light-dark(#ffffff, #23222b) !important;
+      --tabpanel-background-color: light-dark(#ffffff, #2b2a33) !important;
+      --border-color-interactive-hover: var(--border-color-interactive) !important;
+      --border-color-interactive-active: var(--border-color-interactive) !important;
+      --border-color-interactive-disabled: var(--border-color-interactive) !important;
+      --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+      --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+      --table-border-color: color-mix(in srgb, currentColor 41%, transparent) !important;
+      --table-row-background-color-alternate: light-dark(#f0f0f4, #23222b) !important;
+      --input-background-color: light-dark(#ffffff, #42414d) !important;
+      --input-background-color-disabled: var(--button-background-color-disabled) !important;
+
+      /* Neutralize Nova gradient tokens across native pages (keeps custom New Tab wallpapers working) */
+      --toolbox-background-gradient: none !important;
+      --toolbox-background-gradient-leading: transparent !important;
+      --toolbox-background-gradient-trailing: transparent !important;
+      --fxview-background-color: light-dark(#ffffff, #2b2a33) !important;
+      --fxview-background-color-secondary: light-dark(#ffffff, #42414d) !important;
+      --mr-welcome-background-gradient: none !important;
+      --mr-smart-window-background-gradient: none !important;
+
+      /* Proton Accent Colors (Replaces Nova Violet with Proton Blue & Cyan) */
+      --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
+      --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+      --color-accent-primary-active: light-dark(#054096, #cff5ff) !important;
+      --color-accent-primary-selected: var(--color-accent-primary) !important;
+      --focus-outline-color: var(--color-accent-primary) !important;
+
+      /* Primary buttons, checkboxes, radio buttons, toggles and links */
+      --button-background-color-primary: var(--color-accent-primary) !important;
+      --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
+      --button-background-color-primary-active: var(--color-accent-primary-active) !important;
+      --button-background-color-primary-disabled: light-dark(rgba(0, 97, 224, 0.4), rgba(0, 202, 219, 0.4)) !important;
+      --button-text-color-primary: light-dark(#ffffff, #15141a) !important;
+      --button-border-color-primary: transparent !important;
+      --link-color: var(--color-accent-primary) !important;
+      --link-color-hover: var(--color-accent-primary-hover) !important;
+      --link-color-active: var(--color-accent-primary-active) !important;
+
+      /* Neutral text & buttons (in-content Proton tokens-brand.css & tokens-shared.css values) */
+      --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
+      --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --button-background-color-destructive: light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) !important;
+      --button-background-color-destructive-hover: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --button-background-color-destructive-active: light-dark(oklch(41% 0.17 15), oklch(90% 0.1 15)) !important;
+      --button-text-color-destructive: light-dark(#ffffff, #15141a) !important;
+      --button-background-color-muted: var(--button-background-color) !important;
+      --button-background-color-muted-hover: var(--button-background-color-hover) !important;
+      --button-background-color-muted-active: var(--button-background-color-active) !important;
+      --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
+      --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--button-background-color-active) !important;
+      --button-background-color-ghost-disabled: transparent !important;
+      --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
+      --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
+
+      /* Toggles */
+      --toggle-background-color-pressed: var(--color-accent-primary) !important;
+      --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+      --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+      --toggle-border-color: light-dark(var(--color-gray-70), var(--border-color-interactive)) !important;
+      --toggle-border-color-hover: var(--toggle-border-color) !important;
+      --toggle-border-color-active: var(--toggle-border-color) !important;
+      --toggle-dot-background-color: var(--toggle-border-color) !important;
+      --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
+      --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
+
+      /* Proton Icons, Status & Information Tokens (Neutralizes Nova Violet & Status Colors) */
+      --info-bar-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
+      --icon-color-accent-primary-desaturated: light-dark(#0061e0, #00cadb) !important;
+
+      /* Promo Banners */
+      --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(66, 65, 77)) !important;
+      --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+      --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+      /* Popup / dialog border */
+      --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+
+      /* Proton Card Tokens (Neutralizes Nova gray accordion header & restore Proton white card + 1px border) */
+      --card-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      --card-header-background-color: transparent !important;
+      --card-header-background-color-hover: var(--button-background-color-hover) !important;
+      --card-header-background-color-active: var(--button-background-color-active) !important;
+      --card-header-text-color: var(--button-text-color) !important;
+      --card-border: 1px solid var(--card-border-color) !important;
+
+      /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+      @media not (prefers-contrast) {
+        --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+        --background-color-box: light-dark(#ffffff, #23222b) !important;
+        --background-color-box-info: light-dark(#f0f0f4, #23222b) !important;
+        --border-color: light-dark(#bfbfc9, #5b5b66) !important;
+        --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+        --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+        --button-border-color: transparent !important;
+        --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+        --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+        --button-text-color-ghost: currentColor !important;
+        --button-text-color-ghost-hover: currentColor !important;
+        --button-text-color-ghost-active: currentColor !important;
+        --button-text-color-ghost-disabled: currentColor !important;
+        --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+        --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
+        --icon-color-information: light-dark(#0061e0, #00cadb) !important;
+        --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+        --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+        --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+        --background-color-information: light-dark(#edf5ff, #1c2438) !important;
+        --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+        --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+        --card-header-border-color: transparent !important;
+        --card-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
+      }
+    }
+  }
+
+  /* Native input controls and legacy cards (excludes bare <button> so Shadow DOM panel-item & circular buttons keep their radii) */
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  .accessory-button,
+  search-textbox,
+  .addon-card,
+  .theme-card,
+  .category {
+    border-radius: var(--button-border-radius, 8px) !important;
+  }
+
+  /* Proton container identity palette (usercontext.css): Nova swaps
+     --identity-icon-color for --identity-color in settings, Firefox View, ... */
+  @media not (forced-colors) {
+    :is(
+      .identity-color-blue,
+      .identity-color-cyan,
+      .identity-color-green,
+      .identity-color-yellow,
+      .identity-color-orange,
+      .identity-color-red,
+      .identity-color-pink,
+      .identity-color-purple,
+      .identity-color-violet,
+      .identity-color-gray
+    ) {
+      --identity-color: var(--identity-icon-color) !important;
+    }
+  }
+}
+
+/* Force plain Proton canvas on internal pages (#1c1b22 dark; excludes about:newtab / about:home for wallpapers and about:firefoxview / about:privatebrowsing which keep #2b2a33) */
+@-moz-document
+  url-prefix("about:about"),
+  url-prefix("about:addons"),
+  url-prefix("about:asrouter"),
+  url-prefix("about:blocked"),
+  url-prefix("about:buildconfig"),
+  url-prefix("about:cache"),
+  url-prefix("about:certificate"),
+  url-prefix("about:certerror"),
+  url-prefix("about:checkerboard"),
+  url-prefix("about:compat"),
+  url-prefix("about:config"),
+  url-prefix("about:crashes"),
+  url-prefix("about:credits"),
+  url-prefix("about:debugging"),
+  url-prefix("about:deleteprofile"),
+  url-prefix("about:downloads"),
+  url-prefix("about:editprofile"),
+  url-prefix("about:framecrashed"),
+  url-prefix("about:glean"),
+  url-prefix("about:httpsonlyerror"),
+  url-prefix("about:keyboard"),
+  url-prefix("about:license"),
+  url-prefix("about:logging"),
+  url-prefix("about:logins"),
+  url-prefix("about:memory"),
+  url-prefix("about:neterror"),
+  url-prefix("about:networking"),
+  url-prefix("about:newprofile"),
+  url-prefix("about:pdf"),
+  url-prefix("about:plugins"),
+  url-prefix("about:policies"),
+  url-prefix("about:preferences"),
+  url-prefix("about:processes"),
+  url-prefix("about:profiles"),
+  url-prefix("about:profiling"),
+  url-prefix("about:protections"),
+  url-prefix("about:restartrequired"),
+  url-prefix("about:restricted"),
+  url-prefix("about:rights"),
+  url-prefix("about:robots"),
+  url-prefix("about:serviceworkers"),
+  url-prefix("about:sessionrestore"),
+  url-prefix("about:settings"),
+  url-prefix("about:studies"),
+  url-prefix("about:support"),
+  url-prefix("about:sync-log"),
+  url-prefix("about:tabcrashed"),
+  url-prefix("about:telemetry"),
+  url-prefix("about:translations"),
+  url-prefix("about:unloads"),
+  url-prefix("about:url-classifier"),
+  url-prefix("about:webauthn"),
+  url-prefix("about:webrtc"),
+  url-prefix("about:welcome"),
+  url-prefix("about:welcomeback"),
+  url-prefix("chrome://mozapps/content/extensions/"),
+  url-prefix("chrome://browser/content/customkeys/customkeys.html"),
+  url-prefix("chrome://browser/content/preferences/preferences.xhtml"),
+  url-prefix("chrome://browser/content/profiles/"),
+  url-prefix("chrome://browser/content/backup/"),
+  url-prefix("chrome://browser/content/policies/"),
+  url-prefix("chrome://browser/content/aboutlogins/"),
+  url-prefix("chrome://browser/content/asrouter/") {
+
+  @media not (forced-colors) {
+    html:not([dialogroot], [subdialog]),
+    html:not([dialogroot], [subdialog]) > body {
+      background-color: light-dark(#ffffff, #1c1b22) !important;
+      background-image: none !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. ABOUT:ADDONS (Extensions & Themes Manager)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:addons"), url-prefix("chrome://mozapps/content/extensions/aboutaddons.html") {
+  /* Reset addon card message radii */
+  .addon-card-message,
+  .update-postponed-bar {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    margin: 8px calc(var(--card-padding, 16px) * -1) calc(var(--card-padding, 16px) * -1) !important;
+  }
+
+  addon-card[expanded] .addon-card-message,
+  addon-card[expanded] .update-postponed-bar,
+  .update-postponed-bar:has(+ .addon-card-message:not([hidden])) {
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Hide Nova promo cards (#empty-addons-promo is an addons-promo too) */
+  addons-promo,
+  .addons-promo-container {
+    display: none !important;
+  }
+  /* Proton footers & empty-list message hidden by Nova (aboutaddons.css),
+     honoring [hidden], .hide-amo-link and a non-empty list */
+  :is([is="recommended-footer"], [is="recommended-extensions-footer"], [is="recommended-themes-footer"]) > .amo-link-container:not([hidden], .hide-amo-link .amo-link-container),
+  [is="recommended-themes-footer"] > .theme-recommendation:not([hidden]),
+  #empty-addons-message:not([hidden], section:not(:empty) ~ #empty-addons-message) {
+    display: block !important;
+  }
+
+  .discopane-notice,
+  moz-message-bar.discopane-notice {
+    margin: 12px 0 !important;
+  }
+
+  /* Replace Nova default theme gradient preview with Proton clean default preview */
+  addon-card[addon-id="default-theme@mozilla.org"] .card-heading-image,
+  .addon-card[addon-id="default-theme@mozilla.org"] .card-heading-image,
+  theme-card[addon-id="default-theme@mozilla.org"] .card-heading-image,
+  .theme-card[data-theme="default-theme"] img.card-heading-image,
+  .theme-card[data-theme="default-theme"] theme-preview img {
+    content: url("chrome://mozapps/content/extensions/default-theme/preview.svg") !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. ABOUT:PREFERENCES (Firefox Settings)
+   -------------------------------------------------------------------------- */
+@-moz-document
+  url-prefix("about:preferences"),
+  url-prefix("about:settings"),
+  url-prefix("chrome://browser/content/preferences/") {
+  /* AI Controls Card (about:preferences#ai) - Neutralizes violet card & Nova illustration */
+  .ai-controls-description,
+  moz-card.ai-controls-description {
+    --ai-controls-description-image-margin: 0px !important;
+  }
+
+  .ai-controls-description > img {
+    display: none !important;
+  }
+
+  @media not (forced-colors) {
+    .ai-controls-description,
+    moz-card.ai-controls-description {
+      --ai-controls-description-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      --card-background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      border: 1px solid var(--border-color, rgba(0, 0, 0, 0.1)) !important;
+    }
+  }
+
+  /* Container editor dialogs (container-editor.css): Proton circle icons, not Nova dots */
+  .container-editor .color-swatches .userContext-icon {
+    background-image: var(--identity-icon) !important;
+    background-color: transparent !important;
+    border-radius: 0 !important;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    margin: 0 !important;
+  }
+
+  .containers-identity-item {
+    --box-icon-start-fill: var(--identity-icon-color) !important;
+    --box-icon-padding: 0 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. FIREFOX VIEW (about:firefoxview)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:firefoxview"), url-prefix("chrome://browser/content/firefoxview/firefoxview.html") {
+  .header {
+    font-weight: var(--font-weight-heading, 600) !important;
+  }
+
+  .description {
+    margin-block-start: 4px !important;
+  }
+
+  /* opentabs-tab-row.css pinned container line (Firefox 162+): undo the Nova
+     centered 16px tab-style line */
+  .fxview-tab-row-pinned-context-line {
+    inset-block-start: 0 !important;
+    inset-inline: calc(var(--border-radius-small, 4px) / 2) !important;
+    width: auto !important;
+    height: 2px !important;
+    margin-inline: 0 !important;
+    border: none !important;
+    border-radius: var(--border-radius-xsmall, 2px) !important;
+    background: var(--identity-icon-color) !important;
+  }
+
+  @media not (forced-colors) {
+    .sticky-container,
+    #view-content,
+    .main-container {
+      background: light-dark(#ffffff, #2b2a33) !important;
+      background-image: none !important;
+    }
+  }
+
+  /* Button hover states match the page (firefoxview.css, Proton on :root;
+     --fxview-* already carry the HCM values) */
+  :root {
+    --button-background-color-hover: var(--fxview-element-background-hover) !important;
+    --button-background-color-active: var(--fxview-element-background-active) !important;
+    --button-text-color-hover: var(--fxview-text-color-hover) !important;
+  }
+
+  /* Recently closed empty state alignment (Shadow DOM parts) */
+  fxview-empty-state.recentlyclosed {
+    --proton-fxview-recentlyclosed: true;
+  }
+
+  @container style(--proton-fxview-recentlyclosed: true) {
+    .image-container[part="image-container"] {
+      margin-inline-start: 50px !important;
+      min-width: 150px !important;
+    }
+
+    .main[part="main"] {
+      padding-inline-start: 50px !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. ABOUT:PRIVATEBROWSING
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:privatebrowsing") {
+  .search-inner-wrapper {
+    border-radius: 8px !important;
+    animation: none !important;
+  }
+
+  #private-window-basics {
+    animation: none !important;
+  }
+
+  html.private .container {
+    display: block !important;
+    flex: initial !important;
+    align-items: initial !important;
+    width: auto !important;
+  }
+
+  #private-browsing-myths {
+    display: inline !important;
+    margin-block-start: 0 !important;
+  }
+
+  content-search-handoff-ui {
+    --content-search-handoff-ui-border-radius: 8px !important;
+  }
+
+  /* Hide Nova fox-tail decoration and Nova onboarding copy/promo */
+  html.private body::before,
+  .nova-tagline,
+  .nova-subheader,
+  .nova-promo-wrapper {
+    display: none !important;
+  }
+
+  /* Restore Proton private logo + Firefox wordmark */
+  .logo-and-wordmark {
+    margin-block: 0 50px !important;
+  }
+
+  .logo {
+    background: image-set(
+      url("chrome://branding/content/about-logo-private.png"),
+      url("chrome://branding/content/about-logo-private@2x.png") 2x
+    ) no-repeat center center !important;
+    background-size: var(--size-image-xxlarge, 96px) !important;
+    height: var(--size-image-xxlarge, 96px) !important;
+    width: var(--size-image-xxlarge, 96px) !important;
+  }
+
+  .logo-and-wordmark .wordmark {
+    display: inline-block !important;
+    margin-inline-start: 15px !important;
+  }
+
+  /* Info title (hidden by aboutPrivateBrowsing.js under Nova) */
+  html.private #info-title[hidden] {
+    display: block !important;
+  }
+
+  /* Search field height */
+  .search-inner-wrapper {
+    height: 52px !important;
+  }
+
+  /* Info box geometry, all modes (colors guarded below) */
+  html.private .info-border {
+    border-radius: var(--border-radius-medium, 8px) !important;
+    margin-block: 64px 0 !important;
+    padding: 17px !important;
+  }
+
+  html.private .info {
+    background-color: var(--color-black-alpha-20) !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--border-radius-small, 4px) !important;
+    padding: 20px 20px 25px !important;
+    text-align: start !important;
+  }
+
+  @media not ((forced-colors) or (prefers-contrast)) {
+    :root,
+    html.private {
+      color-scheme: dark !important;
+      --background-color-canvas: #25003e !important;
+      --link-color: #ffffff !important;
+      --link-color-hover: #ffffff !important;
+      --link-color-active: #ffffff !important;
+      background-color: #25003e !important;
+      background-image: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%) !important;
+    }
+
+    html.private body {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    content-search-handoff-ui {
+      --content-search-handoff-ui-background-color: #321c64 !important;
+      --content-search-handoff-ui-fill: rgb(251, 251, 254) !important;
+      --content-search-handoff-ui-border-width: 3px !important;
+      --content-search-handoff-ui-unfocused-border-color: rgb(149, 43, 185) !important;
+      --content-search-handoff-ui-fakefocus-border-color: #0060df !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-inner: #0060df !important;
+      --content-search-handoff-ui-fakefocus-box-shadow-outer: rgba(0, 96, 223, 0.3) !important;
+    }
+
+    html.private .info-border {
+      box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important;
+      background: rgba(149, 43, 185, 0.5) !important;
+    }
+
+    html.private .info {
+      background-color: #321c64 !important;
+      color: inherit !important;
+      box-shadow: 0 2px 6px 0 rgba(58, 57, 68, 0.2) !important;
+    }
+
+    #private-browsing-myths:link,
+    #private-browsing-myths:visited,
+    #private-browsing-myths:link:hover,
+    #private-browsing-myths:link:active {
+      color: inherit !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4b. ABOUT:WELCOME
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:welcome") {
+  @media not (forced-colors) {
+    .screen,
+    .container {
+      background: var(--background-color-canvas, light-dark(#ffffff, #1c1b22)) !important;
+      background-image: none !important;
+    }
+
+    /* Backup picker flair colors */
+    .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair.centered.backup {
+      background-color: var(--picker-backup-flair-background) !important;
+      color: var(--picker-backup-flair-color) !important;
+    }
+  }
+
+  /* Picker flair badges: small radius, pinned to the top end corner */
+  .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair {
+    border-radius: var(--border-radius-small) !important;
+    right: 1px !important;
+    top: -10px !important;
+    align-content: normal !important;
+  }
+
+  .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair.centered {
+    border-radius: 8px 8px 0 0 !important;
+    right: unset !important;
+    top: unset !important;
+  }
+
+  .onboardingContainer .tiles-single-select-section:is(.single-select, .theme) .select-item .flair.centered.backup {
+    border-radius: 10px 10px 0 0 !important;
+    padding-inline: var(--space-small) !important;
+    width: 100% !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. ABOUT:NEWTAB & ABOUT:HOME (New Tab Page)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:home"), url-prefix("about:newtab") {
+  /* Custom New Tab wallpapers and solid colors are preserved by default.
+     Uncomment the block below to force a plain Proton background and disable
+     all wallpapers/gradients on about:newtab and about:home:
+  :root {
+    --newtab-wallpaper: none !important;
+    --newtab-wallpaper-color: transparent !important;
+  }
+
+  html,
+  body {
+    background-color: light-dark(#ffffff, #2b2a33) !important;
+    background-image: none !important;
+  }
+  */
+
+  /* Search bar / handoff */
+  .search-inner-wrapper,
+  .search-handoff-button {
+    border-radius: 8px !important;
+  }
+
+  /* Top sites / shortcuts tiles (Proton tile radius: --border-radius-large) */
+  .top-site-outer .tile {
+    border-radius: var(--border-radius-large, 16px) !important;
+  }
+
+  /* Shortcuts layout (activity-stream.css): undo the .nova-enabled grid.
+     Proton: 120px cells, 64px tiles that never grow, rounded hover card,
+     3/6/8 columns. Columns follow the Nova content-grid container (the page
+     sidebars narrow it) so 120px cells always fit; the extra-row slots
+     (.nova-hide-for-xs / -s) are kept in sync with the column count. */
+  .nova-enabled .top-sites-list {
+    grid-template-columns: repeat(3, auto) !important;
+    column-gap: normal !important;
+    row-gap: var(--space-small) !important;
+  }
+
+  .nova-enabled .top-sites-list .nova-hide-for-xs,
+  .nova-enabled .top-sites-list .nova-hide-for-s {
+    display: none !important;
+  }
+
+  @container content-grid (inline-size >= 688px) {
+    .nova-enabled .top-sites-list {
+      grid-template-columns: repeat(6, auto) !important;
+    }
+  }
+
+  @container content-grid (inline-size >= 928px) {
+    .nova-enabled .top-sites-list {
+      grid-template-columns: repeat(8, auto) !important;
+    }
+
+    .nova-enabled .top-sites-list .nova-hide-for-xs {
+      display: inline-block !important;
+    }
+  }
+
+  @container content-grid (inline-size >= 1168px) {
+    .nova-enabled .top-sites-list {
+      grid-template-columns: repeat(var(--top-sites-max-per-row, 8), auto) !important;
+    }
+
+    .nova-enabled .top-sites-list .nova-hide-for-s {
+      display: inline-block !important;
+    }
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer {
+    width: 120px !important;
+    margin-block-end: var(--space-medium) !important;
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer .top-site-button {
+    display: block !important;
+    grid-template-rows: none !important;
+    padding: var(--space-large) var(--space-large) var(--space-small) !important;
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer .tile {
+    align-self: auto !important;
+    width: calc(var(--size-item-large, 32px) * 2) !important;
+    height: calc(var(--size-item-large, 32px) * 2) !important;
+    transition: none !important;
+  }
+
+  .nova-enabled .top-site-outer .tile .top-site-icon {
+    border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  .nova-enabled .top-site-outer .top-site-inner > a:focus .tile {
+    outline: none !important;
+  }
+
+  :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-site-outer .top-site-button:focus .tile {
+    outline: var(--focus-outline) !important;
+  }
+
+  .nova-enabled .top-sites-list .top-site-outer .title .title-label,
+  .nova-enabled .top-sites-list .top-site-outer .title.sponsored > .title-label {
+    width: 100px !important;
+    padding: 0 var(--space-xsmall) !important;
+    /* The 100px label is wider than the 88px button content box (120px cell
+       minus 2 x 16px padding) and overflowed to the inline-end only, shifting
+       the text off the tile axis: spread the overflow evenly on both sides */
+    margin-inline: calc((100% - 100px) / 2) !important;
+  }
+
+  .nova-enabled .top-site-outer .context-menu {
+    inset-block-start: calc(var(--space-large) + var(--space-xlarge)) !important;
+  }
+
+  .nova-enabled .top-site-outer .context-menu-button {
+    inset-inline-end: 0 !important;
+    inset-block-start: var(--space-medium) !important;
+    border: 0 !important;
+    border-radius: var(--border-radius-small, 4px) !important;
+  }
+
+  .nova-enabled .top-site-outer .icon-pin-small {
+    inset-block-start: var(--space-small) !important;
+    inset-inline-start: var(--space-small) !important;
+  }
+
+  :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-site-outer :is(.context-menu-button, .icon-pin-small) {
+    color-scheme: inherit !important;
+  }
+
+  :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-site-outer .context-menu-button:focus-visible::after {
+    content: "" !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) .context-menu-button {
+      transition: opacity 200ms !important;
+    }
+
+    .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) .icon-pin-small {
+      transition: none !important;
+    }
+  }
+
+  .nova-enabled :is(.add-button-hidden, .add-button-tile .add-button) {
+    inset-block-start: calc(var(--space-large) + var(--size-item-large, 32px)) !important;
+  }
+
+  .nova-enabled .add-button-tile {
+    min-height: 0 !important;
+  }
+
+  .nova-enabled .add-button-tile:only-child {
+    min-height: calc(96px + var(--space-small) * 7) !important;
+  }
+
+  @media not (forced-colors) {
+    /* Proton hover card behind the hovered/focused shortcut */
+    .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) {
+      background: color-mix(in srgb, var(--button-text-color-hover) 14%, transparent) !important;
+    }
+
+    @media (prefers-contrast) {
+      :is(.lightWallpaper, .darkWallpaper) .nova-enabled .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) {
+        background: var(--background-color-box) !important;
+      }
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button {
+      fill: var(--newtab-button-text) !important;
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button:hover {
+      background-color: var(--newtab-button-hover-background) !important;
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button:hover:active,
+    .nova-enabled .top-site-outer.active .context-menu-button {
+      background-color: var(--newtab-button-active-background) !important;
+    }
+
+    .nova-enabled .top-site-outer .context-menu-button:focus-visible {
+      background-color: var(--newtab-button-focus-background) !important;
+    }
+  }
+
+  /* Story cards radius */
+  .card-outer,
+  .ds-card-grid .ds-card {
+    border-radius: 8px !important;
+  }
+
+  :is(.ds-card-grid, .widgets-row-ad-cell) .ds-card.sections-card-ui:not(.placeholder) {
+    border-radius: var(--border-radius-large, 16px) !important;
+  }
+
+  /* Story cards outside sections: flush image, 16px text block, excerpt shown */
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .ds-card-link {
+    gap: inherit !important;
+    padding: 0 !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .img-wrapper > .ds-image.img > img {
+    border-radius: var(--border-radius-large, 16px) var(--border-radius-large, 16px) 0 0 !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta {
+    padding: var(--space-large, 16px) !important;
+    min-height: auto !important;
+    gap: normal !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta .info-wrap .title {
+    font-size: var(--font-size-root) !important;
+    margin-block-end: var(--space-small, 8px) !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta .excerpt {
+    display: -webkit-box !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .meta .sections-card-footer {
+    margin-block-start: var(--space-small, 8px) !important;
+    min-height: 28px !important;
+    padding-inline-end: 0 !important;
+  }
+
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder):is(:hover, :focus-within, .active) {
+    box-shadow: 0 2px 14px 0 var(--newtab-section-card-box-shadow-color) !important;
+  }
+
+  /* "..." button: Proton top corner (space-small), small radius */
+  .nova-enabled .ds-card-grid:not(.ds-section-grid) .ds-card.sections-card-ui:not(.ds-spoc, .ds-spoc-rectangle, .placeholder) .card-stp-button-hover-background .card-stp-button-position-wrapper {
+    inset-inline-end: var(--space-small, 8px) !important;
+    inset-block-end: auto !important;
+  }
+
+  /* Card "..." button: 32px square, host and inner background matched */
+  .nova-enabled .ds-card .context-menu-position-container .context-menu-button {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: var(--border-radius-small, 4px) !important;
+    --button-size-icon-small: var(--button-size-icon) !important;
+    --button-border-radius: var(--border-radius-small, 4px) !important;
+  }
+
+  /* Source logo: small radius, 8px gap */
+  .nova-enabled .ds-card.sections-card-ui .sections-card-footer .source-wrapper {
+    gap: 0 !important;
+  }
+
+  .nova-enabled .ds-card.sections-card-ui .sections-card-footer .source-wrapper img {
+    border-radius: var(--border-radius-small, 4px) !important;
+    margin-inline-end: var(--space-small, 8px) !important;
+  }
+
+  /* Customize popups (context menus keep the native Proton
+     --border-radius-small: 4px, see the Proton ramp above) */
+  .modalOverlay .modal {
+    border-radius: 8px !important;
+  }
+
+  /* Restore neutral text, shadow & Proton accent button on New Tab widgets */
+  @media not (forced-colors) {
+    .lists {
+      --lists-text-color: color-mix(in srgb, var(--text-color) 70%, transparent) !important;
+      --lists-button-background: var(--color-accent-primary) !important;
+      --widget-celebration-orbit-color: color-mix(in srgb, var(--color-accent-primary) 70%, transparent) !important;
+    }
+
+    .customize-menu.nova-enabled {
+      box-shadow: 0 2px 14px var(--newtab-inner-box-shadow-color, rgba(0, 0, 0, 0.1)) !important;
+    }
+
+    /* Widget cards: no border (kept 1px transparent for layout), card shadow on hover */
+    .nova-enabled :is(.lists, .focus-timer, .weather-forecast-widget, .clocks-widget) {
+      border-color: transparent !important;
+    }
+
+    .nova-enabled :is(.lists, .focus-timer, .weather-forecast-widget, .clocks-widget):is(:hover, :focus-within) {
+      border-color: transparent !important;
+      box-shadow: var(--card-box-shadow) !important;
+    }
+
+    /* Timer play icon: accent color (set on the host, inherited by the shadow img) */
+    .nova-enabled .focus-timer .progress-circle-wrapper:not(.is-active) .focus-timer-play-button {
+      --button-icon-fill: var(--color-accent-primary) !important;
+    }
+  }
+
+  /* Picture of the day: scroll under the sticky search band */
+  .nova-enabled .picture-of-the-day {
+    isolation: isolate !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. ABOUT:KEYBOARD (Keyboard shortcuts)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:keyboard"), url-prefix("chrome://browser/content/customkeys/customkeys.html") {
+  moz-card,
+  moz-card.category {
+    border-radius: 8px !important;
+  }
+
+  @media not (forced-colors) {
+    moz-card,
+    moz-card.category {
+      background-color: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+      border: 1px solid var(--card-border-color) !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. ABOUT:DOWNLOADS (Standalone Downloads View)
+   -------------------------------------------------------------------------- */
+@-moz-document url-prefix("about:downloads") {
+  @media not (forced-colors) {
+    .downloadProgress {
+      background-color: color-mix(in srgb, currentColor 15%, transparent) !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. SCREENSHOTS OVERLAY (Cmd/Ctrl+Shift+S)
+   -------------------------------------------------------------------------- */
+/* Anonymous content of the web page: scoped by the overlay-only
+   --screenshots-* properties and IDs, never matches regular websites */
+@container style(--screenshots-highest-layer: 4) {
+  #screenshots-component {
+    --border-radius-xsmall: 2px !important;
+    --border-radius-small: 4px !important;
+    --border-radius-medium: 8px !important;
+    --border-radius-large: 16px !important;
+    --border-radius-xlarge: 16px !important;
+    --button-border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  @media not (forced-colors) {
+    #screenshots-component {
+      --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
+      --color-accent-primary-hover: light-dark(#0250bb, #80ebff) !important;
+      --color-accent-primary-active: light-dark(#054096, #cff5ff) !important;
+      --focus-outline-color: var(--color-accent-primary) !important;
+      --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color) !important;
+
+      --button-background-color-primary: var(--color-accent-primary) !important;
+      --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
+      --button-background-color-primary-active: var(--color-accent-primary-active) !important;
+      --button-text-color-primary: light-dark(#ffffff, #15141a) !important;
+      --button-text-color-primary-hover: var(--button-text-color-primary) !important;
+      --button-text-color-primary-active: var(--button-text-color-primary-hover) !important;
+      --button-border-color-primary: transparent !important;
+      --button-border-color-primary-hover: var(--button-border-color-primary) !important;
+      --button-border-color-primary-active: var(--button-border-color-primary) !important;
+
+      --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --button-text-color-hover: var(--button-text-color) !important;
+      --button-text-color-active: var(--button-text-color) !important;
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--button-background-color-active) !important;
+
+      /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+      @media not (prefers-contrast) {
+        --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+        --border-color: light-dark(#bfbfc9, #5b5b66) !important;
+        --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+        --button-border-color: transparent !important;
+        --button-border-color-hover: var(--button-border-color) !important;
+        --button-border-color-active: var(--button-border-color) !important;
+        --button-border-color-ghost: var(--button-border-color) !important;
+        --button-border: var(--border-width) solid var(--button-border-color) !important;
+        --button-text-color-ghost: currentColor !important;
+      }
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. EXTENSION POPUPS (extension-popup-panel.css)
+   -------------------------------------------------------------------------- */
+/* Popups are capped at 800x600 (ExtensionPopups.sys.mjs); Linux without
+   CSD transparency keeps square corners */
+@-moz-document url-prefix("moz-extension://") {
+  @media (max-width: 800px) and (max-height: 600px) and (not ((-moz-platform: linux) and (not (-moz-gtk-csd-transparency-available)))) {
+    body {
+      border-radius: 8px !important;
+    }
+  }
+}

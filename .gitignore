@@ -1,0 +1,8 @@
+dist/
+windows/build/
+private/
+*.bak
+*.bak-*
+*.removed-*
+.DS_Store
+__pycache__/

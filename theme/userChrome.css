@@ -1,0 +1,3155 @@
+/* ==========================================================================
+   FIREFOX PROTON THEME (Overrides the Nova UI with native Proton values)
+   Not gated on the temporary rollout pref browser.nova.enabled: rules mirror
+   Proton, so they stay valid once Nova becomes mandatory.
+   Target: Firefox Profile chrome/userChrome.css
+   Full Support: Light, Dark, System, HCM & prefers-contrast (macOS, Windows, Linux)
+   ========================================================================== */
+
+/* 1. IMPORT PROTON ICONS */
+@import url("proton-icons.css");
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL DESIGN SYSTEM TOKENS & PLATFORM THEME (Proton Values)
+   -------------------------------------------------------------------------- */
+/* Color Scheme Synchronization:
+   - System auto follows OS dark/light mode
+   - Private Browsing & explicit Dark Theme force dark scheme (fixes white navbar in PBM)
+   - Explicit Light Theme forces light scheme (excluding Private Browsing windows) */
+:root {
+  color-scheme: light dark;
+}
+
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
+    color-scheme: dark !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[lwt-toolbar="light"]:not([privatebrowsingmode]) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
+    color-scheme: light !important;
+  }
+
+  /* Private windows are dark only when Firefox makes them dark
+     (LightweightThemeConsumer.sys.mjs shouldMakePrivateWindowDark: temporary
+     PBM, browser.theme.dark-private-windows, theme with a dark variant) */
+  @media -moz-pref("browser.theme.dark-private-windows") {
+    :root[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]):is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
+    :root[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]):is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(toolbar, #navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, #urlbar, .urlbar, menupopup:not(:where(#ContentSelectDropdownPopup)), panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel)), .urlbarView) {
+      color-scheme: dark !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2a. UNIVERSAL PROTON GEOMETRY & LAYOUT (All Themes: Built-in, AMO, Linux GTK)
+   -------------------------------------------------------------------------- */
+:root,
+#navigator-toolbox,
+#nav-bar,
+#TabsToolbar,
+#PersonalToolbar,
+toolbar,
+menupopup:not(:where(#ContentSelectDropdownPopup)),
+panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel, #link-preview-panel)),
+.urlbarView,
+#urlbar,
+.urlbar,
+#searchbar {
+  /* Border Radii (Proton conservative radii, not Nova 24px pills) */
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 4px !important;
+  --border-radius-medium: 8px !important;
+  --border-radius-large: 16px !important;
+  --border-radius-xlarge: 16px !important;
+
+  --button-border-radius: var(--border-radius-medium, 8px) !important;
+  --card-border-radius: var(--border-radius-large, 16px) !important;
+  --card-border-radius-compact: var(--border-radius-medium, 8px) !important;
+  --card-cover-image-border-radius: var(--border-radius-medium, 8px) !important;
+  --input-border-radius: var(--border-radius-medium, 8px) !important;
+  --input-search-border-radius: var(--border-radius-medium, 8px) !important;
+  --link-border-radius-focus: var(--border-radius-small, 4px) !important;
+  --panel-menuitem-border-radius: var(--border-radius-small, 4px) !important;
+  --popup-border-radius: var(--border-radius-medium, 8px) !important;
+  --panel-border-radius: var(--popup-border-radius, 8px) !important;
+  --badge-border-radius: var(--border-radius-small, 4px) !important;
+  --badge-padding-block: 0 !important;
+  --badge-padding-inline: var(--space-xsmall, 4px) !important;
+  --page-nav-button-border-radius: var(--border-radius-medium, 8px) !important;
+  --promo-border-radius: var(--border-radius-medium, 8px) !important;
+  --toolbarbutton-border-radius: var(--border-radius-medium, 8px) !important;
+  --focus-outline-width: 2px !important;
+  --toolbox-text-color-current: currentColor !important;
+  --toolbar-padding-inline: 8px !important;
+  --info-bar-margin: 4px !important;
+  --toolbarbutton-opacity-disabled: 0.5 !important;
+  --button-border-width-split: 1px !important;
+  --button-gap-split: var(--space-xxsmall, 2px) !important;
+  --button-padding-inline-small: var(--space-large, 1rem) !important;
+
+  /* Tabs Dimensions & Close Button Sizing (Proton 6px padding for neat 12px close cross) */
+  --tab-min-height: 36px !important;
+  --tab-border-radius: 8px !important;
+  --tab-margin-block: 4px !important;
+  --tab-container-margin-inline-pinned-expanded: var(--space-small, 8px) !important;
+  --tab-group-label-size: 24px !important;
+  --tab-content-button-size: 24px !important;
+  --tab-content-button-padding: 6px !important;
+  --tab-close-button-padding: 6px !important;
+  --tab-group-label-padding: 4px !important;
+  --tab-group-line-thickness: 2px !important;
+  --tab-group-line-toolbar-border-distance: 1px !important;
+  --tab-border-color-accent: none !important;
+  --tab-border-color-selected-leading: transparent !important;
+  --tab-border-color-selected-trailing: transparent !important;
+
+  /* Address Bar (Megabar Proton) & UrlbarView Geometry */
+  --urlbar-height: max(32px, 1.4em) !important;
+  --urlbar-border-radius: var(--button-border-radius, 8px) !important;
+  --urlbar-inner-border-radius: calc(var(--urlbar-border-radius) - 1px) !important;
+  --urlbar-input-container-border-width: 1px !important;
+  --urlbar-input-container-padding: 1px !important;
+  --urlbar-basic-component-size: calc(var(--urlbar-height) - 4px) !important;
+  --urlbar-icon-padding: calc((var(--urlbar-height) - 20px) / 2) !important;
+  --urlbar-margin-inline: 5px !important;
+  --urlbar-container-padding-block: 4px !important;
+  --urlbar-background-overhang-open: 0px !important;
+  --urlbar-input-growth-open-inline: var(--urlbar-margin-inline) !important;
+  --urlbar-input-growth-open-block: var(--urlbar-container-padding-block) !important;
+  --urlbar-component-gap: 0px !important;
+  --urlbar-background-border: 1px solid var(--toolbar-field-border-color) !important;
+  --urlbar-background-border-focused: var(--urlbar-background-border) !important;
+  --urlbar-background-border-open: 1px solid var(--panel-border-color) !important;
+  /* Proton native outer capsule radius = 10px (concentric with 8px inner [G v] button + 2px inset) */
+  --urlbarview-border-radius: calc(var(--button-border-radius) + 2px) !important;
+  --urlbar-background-border-radius: var(--urlbarview-border-radius) !important;
+  --urlbar-background-outline-focused: var(--focus-outline-width) solid var(--toolbar-field-border-color-focus) !important;
+  --urlbar-input-container-border: 1px solid transparent !important;
+  --urlbar-input-container-outline-open: none !important;
+  --urlbar-input-container-outline-open-focused: none !important;
+  --urlbar-input-container-outline-offset-open: 0px !important;
+  --urlbar-searchmode-switcher-panel-list-min-width: auto !important;
+
+  --urlbarview-results-padding: 7px !important;
+  --urlbarview-margin-block: 0px !important;
+  --urlbarview-margin-inline: var(--urlbarview-results-padding) !important;
+  --urlbarview-joint-background-outset-inline: calc(var(--urlbar-background-overhang-open) + var(--urlbarview-margin-inline)) !important;
+  --urlbarview-joint-background-outset-block: calc(var(--urlbar-background-overhang-open) + var(--urlbarview-margin-block)) !important;
+  --urlbarview-row-gutter: var(--space-xxsmall, 4px) !important;
+  --urlbarview-row-border-radius: calc(var(--urlbarview-row-gutter) + var(--urlbar-inner-border-radius)) !important;
+  --urlbarview-row-padding-block: 6px !important;
+  --urlbarview-row-padding-inline: var(--urlbar-icon-padding, 6px) !important;
+  --urlbarview-top-pick-icon-size: 52px !important;
+  --urlbarview-top-pick-icon-border-radius: var(--border-radius-small, 4px) !important;
+  --urlbarview-separator-char: "\2022" / "\2014" !important;
+  --urlbarview-separator-margin-inline: 0.6em !important;
+}
+
+/* Panel / popover corners: Proton 8px instead of Nova 24px pills
+   (#link-preview-panel computes its own radius inline, LinkPreview.sys.mjs) */
+panel[type="arrow"]:not(:where(.tooltip-xul-wrapper, #link-preview-panel)) {
+  --panel-border-radius: var(--popup-border-radius, 8px) !important;
+}
+
+/* Native menu corners (popup.css / menu.css, unchanged by Nova): 6px, 12px on
+   macOS Tahoe, 0 under Windows 11 Mica (the backdrop draws the corners).
+   .toolbar-menupopup inherits its parent panel radius (panelUI-shared.css). */
+menupopup:not(:where([type="arrow"], #ContentSelectDropdownPopup, .toolbar-menupopup, .toolbar-menupopup menupopup)) {
+  --panel-border-radius: 6px !important;
+
+  @media (-moz-platform: macos) and (-moz-mac-tahoe-theme) {
+    --panel-border-radius: 12px !important;
+  }
+
+  @media (-moz-windows-mica-popups) {
+    --panel-border-radius: 0px !important;
+  }
+}
+
+#customizationui-widget-panel,
+#identity-popup,
+#permission-popup,
+#protections-popup,
+.webextension-popup-browser {
+  border-radius: var(--popup-border-radius, 8px) !important;
+}
+
+#notifications-toolbar {
+  --info-bar-margin: 4px !important;
+}
+
+/* Web Components & Custom Elements Geometry in Chrome UI */
+:is(
+  moz-button,
+  moz-button-group,
+  moz-box-button,
+  moz-box-item,
+  moz-badge,
+  moz-card,
+  moz-message-bar,
+  moz-toggle,
+  moz-select,
+  moz-promo,
+  moz-input-color,
+  panel-item,
+  panel-list
+) {
+  --border-radius-xsmall: 2px !important;
+  --border-radius-small: 4px !important;
+  --border-radius-medium: 8px !important;
+  --border-radius-large: 16px !important;
+  --border-radius-xlarge: 16px !important;
+  --button-border-radius: var(--border-radius-medium, 8px) !important;
+  --button-border-width-split: 1px !important;
+  --button-gap-split: var(--space-xxsmall, 2px) !important;
+  --button-padding-inline-small: var(--space-large, 1rem) !important;
+  --panel-menuitem-border-radius: var(--border-radius-small, 4px) !important;
+  --message-bar-border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+moz-badge {
+  --badge-border-radius: var(--border-radius-small, 4px) !important;
+  --badge-padding-block: 0 !important;
+  --badge-padding-inline: var(--space-xsmall, 4px) !important;
+}
+
+moz-select {
+  --select-border-radius: var(--button-border-radius, var(--border-radius-medium, 8px)) !important;
+  --select-font-size: var(--button-font-size) !important;
+  --select-font-size-small: var(--select-font-size) !important;
+  --select-min-height-small: var(--select-min-height) !important;
+  --select-padding-block: var(--space-small) !important;
+  --select-space-inline: var(--space-large) !important;
+  --select-space-inline-small: var(--space-large) !important;
+}
+
+moz-input-color {
+  --input-color-space-padding-inline: var(--space-medium) !important;
+}
+
+panel-list {
+  --panel-list-padding-block: var(--panel-padding-block, 4px) !important;
+}
+
+panel-item {
+  --panel-item-badge-inset-block-start: 4px !important;
+  --panel-item-badge-inset-inline-start: 24px !important;
+  --panel-item-button-border-radius: 0 !important;
+  --panel-item-button-margin: 0 !important;
+  --panel-item-button-padding: var(--space-xsmall, 4px) var(--space-small, 8px) !important;
+  --panel-item-button-padding-inline-start: var(--space-xxlarge, 32px) !important;
+  --panel-item-button-padding-inline-start-offset: 0px !important;
+}
+
+moz-message-bar {
+  --message-bar-border-radius: var(--border-radius-medium, 8px) !important;
+  --message-bar-close-margin-block-start: 0px !important;
+  --message-bar-close-margin-inline-end: 0px !important;
+  --message-bar-container-padding-block: var(--space-small, 8px) !important;
+  --message-bar-container-padding-inline: var(--space-medium, 12px) var(--space-small, 8px) !important;
+  --message-bar-content-padding-block: 0 !important;
+  --message-bar-content-padding-inline: 0 !important;
+  --message-bar-icon-container-align-items: center !important;
+  --message-bar-icon-container-border: none !important;
+  --message-bar-icon-container-border-color: transparent !important;
+  --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+  --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-height: min-content !important;
+  --message-bar-icon-container-margin-block-start: var(--space-small, 8px) !important;
+  --message-bar-icon-container-margin-block-start-offset: 2px !important;
+  --message-bar-icon-container-padding: 0px !important;
+  --message-bar-icon-container-padding-block-start: 0px !important;
+  --message-bar-text-container-padding-block: calc((var(--message-bar-container-min-height, 32px) - var(--message-bar-icon-size, 16px)) / 2) !important;
+}
+
+/* UI Density overrides (Proton values from tabs.css & variables.css) */
+:root[uidensity="compact"],
+:root[uidensity="compact"] :is(#navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, toolbar, #urlbar, .urlbar, .urlbarView, #searchbar) {
+  --tab-min-height: 29px !important;
+  --tab-padding-inline: 6px !important;
+  --tab-group-line-toolbar-border-distance: 0px !important;
+  --urlbar-height: max(26px, 1.4em) !important;
+}
+
+:root[uidensity="touch"],
+:root[uidensity="touch"] :is(#navigator-toolbox, #nav-bar, #TabsToolbar, #PersonalToolbar, toolbar, #urlbar, .urlbar, .urlbarView, #searchbar) {
+  --tab-min-height: 41px !important;
+  --tab-group-label-size: 27px !important;
+  --urlbar-height: max(34px, 1.4em) !important;
+  --urlbar-container-padding-block: 5px !important;
+}
+
+/* Vertical Tabs Proton Dimensions (from tabs.css) */
+@media -moz-pref("sidebar.verticalTabs") {
+  :root:not([uidensity="compact"], [uidensity="touch"]) {
+    --tab-min-height: max(32px, calc(var(--tab-label-line-height, 1.7) * 1em)) !important;
+  }
+
+  :root {
+    --tab-margin-block: var(--tab-margin-block-vertical, 2px) !important;
+    --tab-padding-inline: var(--tab-padding-inline-vertical, var(--space-medium, 12px)) !important;
+    --tab-margin-inline-inner: var(--space-medium, 12px) !important;
+    --tab-collapsed-scrollbar-extra: 0px !important;
+  }
+
+  :root[uidensity="compact"] {
+    --tab-margin-inline-inner: 7px !important;
+  }
+}
+
+#tabbrowser-tabs[orient="vertical"] {
+  --tab-group-label-size: 24px !important;
+  --tab-group-label-container-size: var(--tab-group-label-size) !important;
+  --tab-close-button-overhang: calc(3px + var(--border-width)) !important;
+}
+
+:root[uidensity="touch"] #tabbrowser-tabs[orient="vertical"] {
+  --tab-group-label-size: 27px !important;
+}
+
+:root[uidensity="compact"] #tabbrowser-tabs[orient="vertical"] {
+  --tab-padding-block-start: 3px !important;
+  --tab-padding-block-end: 2px !important;
+}
+
+/* Tab Groups Proton Native Palette (active across all themes including AMO & Linux native; from tabs.css) */
+@media not (forced-colors) {
+  :root,
+  #navigator-toolbox,
+  #TabsToolbar,
+  .urlbarView {
+    --tab-background-color: transparent !important;
+    --tab-background-color-hover: color-mix(in srgb, currentColor 11%, transparent) !important;
+    --tab-box-shadow-selected: var(--box-shadow-level-1, 0 1px 4px rgba(0, 0, 0, 0.1)) !important;
+
+    --tab-group-blue: light-dark(oklch(48% 0.2 260), oklch(83% 0.17 260)) !important;
+    --tab-group-blue-invert: light-dark(oklch(97% 0.05 260), oklch(48% 0.2 260)) !important;
+    --tab-group-blue-pale: oklch(97% 0.05 260) !important;
+
+    --tab-group-purple: light-dark(oklch(48% 0.2 315), oklch(83% 0.14 315)) !important;
+    --tab-group-purple-invert: light-dark(oklch(97% 0.05 315), oklch(48% 0.2 315)) !important;
+    --tab-group-purple-pale: oklch(97% 0.05 315) !important;
+
+    --tab-group-cyan: light-dark(oklch(48% 0.2 205), oklch(83% 0.11 205)) !important;
+    --tab-group-cyan-invert: light-dark(oklch(97% 0.05 205), oklch(48% 0.2 205)) !important;
+    --tab-group-cyan-pale: oklch(97% 0.05 205) !important;
+
+    --tab-group-orange: light-dark(oklch(48% 0.2 50), oklch(86% 0.14 50)) !important;
+    --tab-group-orange-invert: light-dark(oklch(97% 0.05 50), oklch(48% 0.2 50)) !important;
+    --tab-group-orange-pale: oklch(97% 0.05 50) !important;
+
+    --tab-group-yellow: light-dark(oklch(51% 0.23 90), oklch(86% 0.14 90)) !important;
+    --tab-group-yellow-invert: light-dark(oklch(97% 0.05 90), oklch(51% 0.23 90)) !important;
+    --tab-group-yellow-pale: oklch(97% 0.05 90) !important;
+
+    --tab-group-pink: light-dark(oklch(48% 0.2 360), oklch(83% 0.14 360)) !important;
+    --tab-group-pink-invert: light-dark(oklch(97% 0.05 360), oklch(48% 0.2 360)) !important;
+    --tab-group-pink-pale: oklch(97% 0.05 360) !important;
+
+    --tab-group-green: light-dark(oklch(48% 0.2 145), oklch(83% 0.14 145)) !important;
+    --tab-group-green-invert: light-dark(oklch(97% 0.05 145), oklch(48% 0.2 145)) !important;
+    --tab-group-green-pale: oklch(97% 0.05 145) !important;
+
+    --tab-group-red: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+    --tab-group-red-invert: light-dark(oklch(97% 0.05 15), oklch(48% 0.2 15)) !important;
+    --tab-group-red-pale: oklch(97% 0.05 15) !important;
+
+    --tab-group-gray: light-dark(#5e6a77, #99a6b4) !important;
+    --tab-group-gray-invert: light-dark(#f2f9ff, #5e6a77) !important;
+    --tab-group-gray-pale: #f2f9ff !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2b. PROTON PALETTE, SURFACES & IMAGES (Built-in / Default Themes only;
+       preserves custom AMO themes and Linux/macOS native system themes)
+   -------------------------------------------------------------------------- */
+/* Proton color ramp (tokens-shared.css tokens-foundation): Nova redefines
+   these in tokens-foundation-nova; the palette is theme-independent. */
+:root {
+  --color-blue-0: oklch(97% 0.05 260) !important;
+  --color-blue-10: oklch(90% 0.13 260) !important;
+  --color-blue-20: oklch(83% 0.17 260) !important;
+  --color-blue-30: oklch(76% 0.2 260) !important;
+  --color-blue-40: oklch(69% 0.22 260) !important;
+  --color-blue-50: oklch(62% 0.24 260) !important;
+  --color-blue-60: oklch(55% 0.24 260) !important;
+  --color-blue-70: oklch(48% 0.2 260) !important;
+  --color-blue-80: oklch(41% 0.17 260) !important;
+  --color-blue-90: oklch(34% 0.14 260) !important;
+  --color-cyan-0: oklch(97% 0.05 205) !important;
+  --color-cyan-10: oklch(90% 0.07 205) !important;
+  --color-cyan-20: oklch(83% 0.11 205) !important;
+  --color-cyan-30: oklch(76% 0.14 205) !important;
+  --color-cyan-40: oklch(69% 0.19 205) !important;
+  --color-cyan-50: oklch(62% 0.21 205) !important;
+  --color-cyan-60: oklch(55% 0.21 205) !important;
+  --color-cyan-70: oklch(48% 0.2 205) !important;
+  --color-cyan-80: oklch(41% 0.17 205) !important;
+  --color-cyan-90: oklch(34% 0.14 205) !important;
+  --color-gray-0: #fbfbfe !important;
+  --color-gray-20: #f0f0f4 !important;
+  --color-gray-30: #bac2ca !important;
+  --color-gray-50: #bfbfc9 !important;
+  --color-gray-60: #8f8f9d !important;
+  --color-gray-70: #5b5b66 !important;
+  --color-gray-80: #23222b !important;
+  --color-gray-90: #1c1b22 !important;
+  --color-green-0: oklch(97% 0.05 145) !important;
+  --color-green-10: oklch(90% 0.1 145) !important;
+  --color-green-20: oklch(83% 0.14 145) !important;
+  --color-green-30: oklch(76% 0.17 145) !important;
+  --color-green-40: oklch(69% 0.19 145) !important;
+  --color-green-50: oklch(62% 0.21 145) !important;
+  --color-green-60: oklch(55% 0.21 145) !important;
+  --color-green-70: oklch(48% 0.2 145) !important;
+  --color-green-80: oklch(41% 0.17 145) !important;
+  --color-green-90: oklch(34% 0.14 145) !important;
+  --color-orange-0: oklch(97% 0.05 50) !important;
+  --color-orange-10: oklch(90% 0.1 50) !important;
+  --color-orange-20: oklch(86% 0.14 50) !important;
+  --color-orange-30: oklch(79% 0.17 50) !important;
+  --color-orange-40: oklch(72% 0.19 50) !important;
+  --color-orange-50: oklch(65% 0.21 50) !important;
+  --color-orange-60: oklch(58% 0.21 50) !important;
+  --color-orange-70: oklch(48% 0.2 50) !important;
+  --color-orange-80: oklch(41% 0.17 50) !important;
+  --color-orange-90: oklch(34% 0.14 50) !important;
+  --color-pink-0: oklch(97% 0.05 360) !important;
+  --color-pink-10: oklch(90% 0.1 360) !important;
+  --color-pink-20: oklch(83% 0.14 360) !important;
+  --color-pink-30: oklch(76% 0.17 360) !important;
+  --color-pink-40: oklch(69% 0.19 360) !important;
+  --color-pink-50: oklch(62% 0.21 360) !important;
+  --color-pink-60: oklch(55% 0.21 360) !important;
+  --color-pink-70: oklch(48% 0.2 360) !important;
+  --color-pink-80: oklch(41% 0.17 360) !important;
+  --color-pink-90: oklch(34% 0.14 360) !important;
+  --color-purple-0: oklch(97% 0.05 315) !important;
+  --color-purple-10: oklch(90% 0.1 315) !important;
+  --color-purple-20: oklch(83% 0.14 315) !important;
+  --color-purple-30: oklch(76% 0.17 315) !important;
+  --color-purple-40: oklch(69% 0.19 315) !important;
+  --color-purple-50: oklch(62% 0.21 315) !important;
+  --color-purple-60: oklch(55% 0.21 315) !important;
+  --color-purple-70: oklch(48% 0.2 315) !important;
+  --color-purple-80: oklch(41% 0.17 315) !important;
+  --color-purple-90: oklch(34% 0.14 315) !important;
+  --color-red-0: oklch(97% 0.05 15) !important;
+  --color-red-10: oklch(90% 0.1 15) !important;
+  --color-red-20: oklch(83% 0.14 15) !important;
+  --color-red-30: oklch(76% 0.17 15) !important;
+  --color-red-40: oklch(69% 0.19 15) !important;
+  --color-red-50: oklch(62% 0.21 15) !important;
+  --color-red-60: oklch(55% 0.21 15) !important;
+  --color-red-70: oklch(48% 0.2 15) !important;
+  --color-red-80: oklch(41% 0.17 15) !important;
+  --color-red-90: oklch(34% 0.14 15) !important;
+  --color-violet-0: oklch(97% 0.05 290) !important;
+  --color-violet-10: oklch(90% 0.13 290) !important;
+  --color-violet-20: oklch(83% 0.17 290) !important;
+  --color-violet-30: oklch(76% 0.2 290) !important;
+  --color-violet-40: oklch(69% 0.22 290) !important;
+  --color-violet-50: oklch(62% 0.24 290) !important;
+  --color-violet-60: oklch(55% 0.24 290) !important;
+  --color-violet-70: oklch(48% 0.2 290) !important;
+  --color-violet-80: oklch(41% 0.17 290) !important;
+  --color-violet-90: oklch(34% 0.14 290) !important;
+  --color-yellow-0: oklch(97% 0.05 90) !important;
+  --color-yellow-10: oklch(93% 0.1 90) !important;
+  --color-yellow-20: oklch(86% 0.14 90) !important;
+  --color-yellow-30: oklch(79% 0.2 90) !important;
+  --color-yellow-40: oklch(72% 0.22 90) !important;
+  --color-yellow-50: oklch(65% 0.24 90) !important;
+  --color-yellow-60: oklch(58% 0.24 90) !important;
+  --color-yellow-70: oklch(51% 0.23 90) !important;
+  --color-yellow-80: oklch(41% 0.2 90) !important;
+  --color-yellow-90: oklch(34% 0.17 90) !important;
+}
+
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(
+    #navigator-toolbox,
+    #nav-bar,
+    #TabsToolbar,
+    #PersonalToolbar,
+    toolbar,
+    menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup),
+    panel:not(:where(.autoscroller, #confirmation-hint, #ctrlTab-panel, #UITourHighlightContainer, #selection-callout-panel, .tooltip-xul-wrapper, #DateTimePickerPanel, [style*="--panel-background-color"])),
+    .urlbarView,
+    #urlbar,
+    .urlbar,
+    #searchbar
+  ) {
+    /* Proton Accent Colors (Blue #0061e0 in Light, Cyan #00cadb/#00ddff in Dark - NOT Nova violet) */
+    --color-accent-primary: light-dark(#0061e0, #00cadb) !important;
+    --color-accent-primary-hover: light-dark(#0250bb, var(--color-cyan-20)) !important;
+    --color-accent-primary-active: light-dark(#054096, var(--color-cyan-10)) !important;
+    --color-accent-primary-selected: var(--color-accent-primary) !important;
+    --link-color: var(--color-accent-primary) !important;
+    --link-color-hover: var(--color-accent-primary-hover) !important;
+    --link-color-active: var(--color-accent-primary-active) !important;
+
+    /* Global Neutral Typography, Grays & Interactive Borders (Proton - NOT Nova violet-desaturated) */
+    --color-gray-100: #15141a !important;
+    --text-color-accent-primary-selected: light-dark(#ffffff, #15141a) !important;
+    --border-color-interactive-hover: var(--border-color-interactive) !important;
+    --border-color-interactive-active: var(--border-color-interactive) !important;
+    --border-color-interactive-disabled: var(--border-color-interactive) !important;
+
+    --card-gap: var(--card-padding) !important;
+    --card-header-background-color: transparent !important;
+    --card-header-background-color-hover: var(--button-background-color-hover) !important;
+    --card-header-background-color-active: var(--button-background-color-active) !important;
+    --trustpanel-highlight-bg: light-dark(rgba(0, 97, 224, 0.08), rgba(0, 202, 219, 0.12)) !important;
+
+    /* Canvas, Box & Sidebar Backdrops:
+       - Canvas & Sidebar: PURE WHITE (#ffffff) Light / Proton #1c1b22 Dark
+       - Box/Cards: PURE WHITE (#ffffff) Light / Proton #23222b Dark
+       - Tabpanel: left to content-area.css (Proton #f9f9fb / #2b2a33, -moz-content-prefers-color-scheme)
+       - Chrome Inputs: PURE WHITE (#ffffff) Light / Proton #42414d Dark */
+    --input-background-color: light-dark(#ffffff, #42414d) !important;
+    --sidebar-background-color: light-dark(#ffffff, rgb(28, 27, 34)) !important;
+    --sidebar-text-color: light-dark(rgb(21, 20, 26), rgb(249, 249, 250)) !important;
+
+    /* Focus Outline (color set below, outside prefers-contrast) */
+    --focus-outline:var(--focus-outline-width) solid var(--focus-outline-color) !important;
+
+    /* Window Titlebar & Tabstrip Background (Official Native Proton: rgb(234, 234, 237) / #eaeaed in Light, #1c1b22 in Dark) */
+    --toolbox-background-color: light-dark(rgb(234, 234, 237), rgb(28, 27, 34)) !important;
+    --toolbox-background-color-inactive: light-dark(rgb(240, 240, 244), rgb(31, 30, 37)) !important;
+    --toolbox-background-gradient-leading: transparent !important;
+    --toolbox-background-gradient-trailing: transparent !important;
+    --toolbox-background-gradient: none !important;
+    --toolbox-background-image: none !important;
+    --lwt-header-image: none !important;
+    --lwt-additional-images: none !important;
+    --toolbox-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    --toolbox-text-color-inactive: var(--toolbox-text-color) !important;
+    --lwt-accent-color: var(--toolbox-background-color) !important;
+    --lwt-accent-color-inactive: var(--toolbox-background-color-inactive) !important;
+    --lwt-text-color: var(--toolbox-text-color) !important;
+
+    /* Navigation Bar Zone Background (Native Proton #f9f9fb in Light, #2b2a33 in Dark) */
+    --toolbar-background-color: light-dark(#f9f9fb, rgb(43, 42, 51)) !important;
+    --toolbar-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+    /* Selected Tab Background & Tab Borders: PURE WHITE (#ffffff) in Light, native translucent rgba(106, 106, 120, 0.7) in Dark */
+    --tab-background-color: transparent !important;
+    --tab-background-color-hover: color-mix(in srgb, currentColor 10%, transparent) !important;
+    --tab-background-color-selected: light-dark(#ffffff, rgba(106, 106, 120, 0.7)) !important;
+    --tab-text-color-selected: light-dark(rgb(21, 20, 26), #ffffff) !important;
+    --tab-box-shadow-selected: var(--box-shadow-level-1) !important;
+    --tab-border-color: var(--toolbarbutton-outline-color) !important;
+    --tab-border-color-hover: var(--toolbarbutton-outline-color-hover) !important;
+    --tab-border-color-selected: var(--toolbarbutton-outline-color-selected) !important;
+    --lwt-tab-line-color: transparent !important;
+
+    /* Address Bar Field Background:
+       - Unfocused: Soft gray capsule rgba(0, 0, 0, 0.05) in Light, native dark capsule rgba(0, 0, 0, 0.3) in Dark
+       - Focused: PURE WHITE (#ffffff) with Proton Blue outline in Light, #42414d in Dark */
+    --toolbar-field-background-color-focus: light-dark(#ffffff, rgb(66, 65, 77)) !important;
+    --toolbar-field-text-color-focus: light-dark(#000000, #ffffff) !important;
+    --lwt-toolbar-field-highlight: Highlight !important;
+    --lwt-toolbar-field-highlight-text: HighlightText !important;
+
+    /* Toolbar Icons Color (Proton Slate Gray #5b5b66 in Light Mode, #fbfbfe in Dark) */
+    --toolbarbutton-icon-fill: light-dark(#5b5b66, #fbfbfe) !important;
+    --toolbarbutton-icon-fill-active: var(--toolbarbutton-icon-fill) !important;
+    --toolbarbutton-icon-fill-attention: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
+    --toolbarbutton-icon-fill-attention-text: light-dark(#f0f0f4, #1c1b22) !important;
+
+    /* Toolbar Separators (suppresses Nova purple border, native Proton neutral) */
+    --chrome-content-separator-color: var(--card-border-color) !important;
+    --tabs-navbar-separator-color: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.3)) !important;
+    --toolbarseparator-color: var(--text-color-deemphasized) !important;
+
+    /* Popups & Panels native Proton tokens */
+    --panel-background-color: light-dark(#ffffff, rgb(66, 65, 77)) !important;
+    --panel-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    --panel-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+    --popup-border-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+
+    /* Primary Buttons (Proton Blue #0061e0 in Light, Cyan #00cadb in Dark) */
+    --button-background-color-primary: var(--color-accent-primary) !important;
+    --button-background-color-primary-hover: var(--color-accent-primary-hover) !important;
+    --button-background-color-primary-active: var(--color-accent-primary-active) !important;
+    --button-text-color-primary: light-dark(#ffffff, rgb(43, 42, 51)) !important;
+    --button-text-color-primary-hover: var(--button-text-color-primary) !important;
+    --button-text-color-primary-active: var(--button-text-color-primary) !important;
+    --button-border-color-primary: transparent !important;
+
+    /* Standard / Secondary Buttons (Proton Neutral Grays - NO Nova Purple Tint) */
+    --button-background-color: light-dark(rgba(207, 207, 216, 0.33), rgba(0, 0, 0, 0.33)) !important;
+    --button-background-color-hover: light-dark(rgba(207, 207, 216, 0.66), rgba(207, 207, 216, 0.2)) !important;
+    --button-background-color-active: light-dark(rgb(207, 207, 216), rgba(207, 207, 216, 0.4)) !important;
+    --button-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    --button-background-color-muted-disabled: var(--button-background-color-disabled) !important;
+    --button-background-color-muted-selected: var(--button-background-color-muted-active) !important;
+    --input-background-color-disabled: var(--button-background-color-disabled) !important;
+
+    /* Toolbar buttons (ghost hover / active set below, outside prefers-contrast) */
+    --toolbarbutton-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+    --toolbarbutton-background-color-active: color-mix(in srgb, currentColor 30%, transparent) !important;
+    --button-background-color-primary-disabled: var(--button-background-color-primary) !important;
+    --button-background-color-ghost: transparent !important;
+    --button-background-color-ghost-disabled: transparent !important;
+    --button-background-color-ghost-selected: var(--button-background-color-ghost-active) !important;
+    --button-text-color-ghost-selected: var(--button-text-color-ghost-active) !important;
+
+    /* Menus & Subviews */
+    --button-text-color-menu-hover: currentColor !important;
+
+    /* Shadows & urlbar / urlbarView colors */
+    --chrome-box-shadow: light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.13)) !important;
+    --urlbar-background-box-shadow-open: 0 2px 14px var(--chrome-box-shadow) !important;
+    --urlbar-box-background-color: light-dark(#ffffff, rgb(66, 65, 77)) !important;
+    --urlbar-box-background-color-focus: light-dark(var(--button-background-color), color-mix(in srgb, currentColor 16%, transparent)) !important;
+    --urlbar-box-background-color-hover: light-dark(var(--button-background-color-hover), color-mix(in srgb, currentColor 22%, transparent)) !important;
+    --urlbar-box-background-color-active: var(--button-background-color-active) !important;
+    --urlbar-box-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    --urlbar-box-text-color-hover: var(--urlbar-box-text-color) !important;
+    --urlbar-box-text-color-active: var(--urlbar-box-text-color) !important;
+    --urlbar-box-text-color-focus: var(--urlbar-box-text-color) !important;
+
+    --urlbarview-action-button-background-color: light-dark(
+      color-mix(in srgb, var(--color-gray-20, #e0e0e6) 50%, transparent),
+      color-mix(in srgb, currentColor 8.5%, transparent)
+    ) !important;
+    --urlbarview-action-button-background-color-hover: light-dark(
+      var(--color-gray-20, #e0e0e6),
+      color-mix(in srgb, currentColor 17%, transparent)
+    ) !important;
+    --urlbarview-text-color-action: light-dark(rgb(91, 91, 102), rgb(191, 191, 201)) !important;
+    --panel-icon-fill: currentColor !important;
+
+    /* Menu Promos & Banners (Suppresses Nova vibrant purple banners) */
+    --panel-banner-item-icon-color: var(--color-accent-primary) !important;
+    --panel-item-badge-background-color: var(--color-accent-primary) !important;
+    --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
+    --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+    --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+
+    /* Toggles & Form Controls (Proton Blue / Cyan) */
+    --toggle-background-color-pressed: var(--color-accent-primary) !important;
+    --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+    --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+
+    /* Information Banners, Status, Error & Destructive Tokens (Authentic Proton Palette) */
+    --button-background-color-destructive: light-dark(oklch(55% 0.21 15), oklch(76% 0.17 15)) !important;
+    --button-background-color-destructive-hover: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+    --button-background-color-destructive-active: light-dark(oklch(41% 0.17 15), oklch(90% 0.1 15)) !important;
+    --button-text-color-destructive: light-dark(#ffffff, #15141a) !important;
+    --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+    --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+    --tab-icon-fill-loading: oklch(62% 0.24 260) !important;
+    --badge-background-color-filled: light-dark(oklch(48% 0.2 145), oklch(69% 0.19 145)) !important;
+    --badge-border-color: var(--border-color) !important;
+    --badge-text-color: var(--text-color-deemphasized) !important;
+    --badge-text-color-filled: light-dark(#ffffff, #15141a) !important;
+    --info-bar-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
+    --icon-color-accent-primary-desaturated: var(--color-accent-primary) !important;
+    --swgt-note-background: light-dark(#edf5ff, rgba(0, 202, 219, 0.12)) !important;
+    --swgt-note-border-color: light-dark(rgba(0, 97, 224, 0.25), rgba(0, 202, 219, 0.25)) !important;
+
+    /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+    @media not (prefers-contrast) {
+      --color-accent-attention: light-dark(#2ac3a2, #54ffbd) !important;
+      --chrome-content-separator-color: light-dark(rgba(21, 20, 26, 0.1), rgba(251, 251, 254, 0.06)) !important;
+      --focus-outline-color: var(--color-accent-primary) !important;
+      --button-background-color-ghost-hover: var(--button-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--button-background-color-active) !important;
+      --button-background-color-menu-hover: var(--button-background-color-ghost-hover) !important;
+      --button-background-color-menu-active: var(--button-background-color-ghost-active) !important;
+      --urlbarview-separator-color: light-dark(rgb(240, 240, 244), rgb(82, 82, 94)) !important;
+      --urlbarview-background-color-selected: light-dark(#e0e0e6, rgb(43, 42, 51)) !important;
+      --urlbarview-text-color-selected: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --urlbarview-text-color-secondary: color-mix(in srgb, currentColor 73%, transparent) !important;
+      --urlbarview-background-color-hover: light-dark(rgb(240, 240, 244), color-mix(in srgb, currentColor 20%, transparent)) !important;
+      --text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --text-color-deemphasized: light-dark(#5b5b66, #bfbfc9) !important;
+      --border-color-deemphasized: color-mix(in srgb, currentColor 24%, transparent) !important;
+      --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+      --card-header-border-color: transparent !important;
+      --background-color-canvas: light-dark(#ffffff, #1c1b22) !important;
+      --background-color-box: light-dark(#ffffff, #23222b) !important;
+      --sidebar-border-color: light-dark(color-mix(in srgb, currentColor 10%, transparent), color-mix(in srgb, currentColor 6%, transparent)) !important;
+      --toolbar-field-background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3)) !important;
+      --toolbar-field-border-color: transparent !important;
+      --toolbar-field-border-color-focus: color-mix(in srgb, var(--focus-outline-color) 50%, transparent) !important;
+      --toolbar-field-text-color: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --button-border-color: transparent !important;
+      --button-text-color-ghost-hover: currentColor !important;
+      --button-text-color-ghost-active: currentColor !important;
+      --button-text-color-menu: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+      --text-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --border-color-error: light-dark(oklch(48% 0.2 15), oklch(83% 0.14 15)) !important;
+      --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+      --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
+      --icon-color-information: light-dark(var(--color-blue-60), var(--color-blue-20)) !important;
+      --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+      --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+      --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+      --background-color-information: light-dark(var(--color-blue-0), var(--color-blue-90)) !important;
+      --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+      --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+    }
+  }
+
+  /* Native Proton high-contrast override for address bar focus border (tokens-shared.css:651) */
+  @media (prefers-contrast) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#urlbar, .urlbar) {
+      --toolbar-field-border-color-focus: var(--focus-outline-color) !important;
+    }
+  }
+
+  /* Proton urlbar icon opacity: 0.72, raised to 1 below for dark (urlbar.tokens.css) */
+  @media not (prefers-contrast) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(#urlbar, .urlbar) {
+      --urlbar-icon-fill-opacity: 0.72 !important;
+    }
+  }
+
+  /* Native Proton icon opacity in dark mode (tokens.css) */
+  @media (prefers-color-scheme: dark) {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwt-toolbar="light"]),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):not([lwt-toolbar="light"]) :is(#urlbar, .urlbar) {
+      --urlbar-icon-fill-opacity: 1 !important;
+    }
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]),
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])):is([lwt-toolbar="dark"], [lwtheme-brighttext]) :is(#urlbar, .urlbar) {
+    --urlbar-icon-fill-opacity: 1 !important;
+  }
+
+  @media -moz-pref("browser.theme.dark-private-windows") {
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]),
+    :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"]))[privatebrowsingmode="temporary"]:not([theme-effective-id="firefox-compact-light@mozilla.org"]) :is(#urlbar, .urlbar) {
+      --urlbar-icon-fill-opacity: 1 !important;
+    }
+  }
+
+  /* Web Components Color Tokens in Chrome UI (targets hosts to override Shadow DOM :host Nova blocks) */
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-toggle {
+    --toggle-background-color-pressed: var(--color-accent-primary) !important;
+    --toggle-background-color-pressed-hover: var(--color-accent-primary-hover) !important;
+    --toggle-background-color-pressed-active: var(--color-accent-primary-active) !important;
+    --toggle-border-color: light-dark(#5b5b66, #bfbfc9) !important;
+    --toggle-border-color-hover: var(--toggle-border-color) !important;
+    --toggle-border-color-active: var(--toggle-border-color) !important;
+    --toggle-dot-background-color: var(--toggle-border-color) !important;
+    --toggle-dot-background-color-hover: var(--toggle-dot-background-color) !important;
+    --toggle-dot-background-color-active: var(--toggle-dot-background-color) !important;
+    --toggle-dot-background-color-on-pressed: var(--background-color-canvas) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-badge {
+    --badge-background-color-filled: light-dark(oklch(48% 0.2 145), oklch(69% 0.19 145)) !important;
+    --badge-border-color: var(--border-color) !important;
+    --badge-text-color: var(--text-color-deemphasized) !important;
+    --badge-text-color-filled: light-dark(#ffffff, #15141a) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-message-bar {
+    --message-bar-background-color-critical: var(--background-color-critical) !important;
+    --message-bar-background-color-success: var(--background-color-success) !important;
+    --message-bar-background-color-warning: var(--background-color-warning) !important;
+    --message-bar-border-color: oklch(from var(--message-bar-icon-color) l c h / 20%) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-message-bar:is(:not([type]), [type="info"]) {
+    --message-bar-background-color: var(--background-color-information) !important;
+    --message-bar-border-color: light-dark(rgba(0, 97, 224, 0.2), rgba(0, 202, 219, 0.2)) !important;
+    --message-bar-icon-color: var(--color-accent-primary) !important;
+    --message-bar-icon-background-color: var(--background-color-information) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) panel-list {
+    --panel-list-border-color: var(--border-color-deemphasized) !important;
+    --panel-list-box-shadow: var(--popup-box-shadow) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-input-color {
+    --input-color-background-color: var(--button-background-color-ghost) !important;
+    --input-color-background-color-hover: var(--button-background-color-ghost-hover) !important;
+    --input-color-background-color-active: var(--button-background-color-ghost-active) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) moz-select {
+    --select-border-color: var(--button-border-color, transparent) !important;
+    --select-border-color-hover: var(--button-border-color-hover, transparent) !important;
+    --select-border-color-disabled: var(--button-border-color-disabled, transparent) !important;
+  }
+
+  /* Nova promos in menus (Help: moz-promo, History/Bookmarks: sync-promo -> Shadow DOM moz-promo) */
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) :is(moz-promo, sync-promo) {
+    --promo-background-color: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
+    --promo-background-color-vibrant: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
+    --promo-border-color: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+    --promo-border-color-vibrant: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) !important;
+    --promo-border-radius: var(--border-radius-medium, 8px) !important;
+    --promo-message-text-color-vibrant: light-dark(rgb(21, 20, 26), rgb(251, 251, 254)) !important;
+    /* Inherited tokens that pierce the Shadow DOM of <sync-promo> -> <moz-promo type="vibrant"> */
+    --color-violet-desaturated-10: rgb(240, 240, 244) !important;
+    --color-violet-desaturated-70: rgb(43, 42, 51) !important;
+    --color-violet-80: rgb(21, 20, 26) !important;
+    --color-violet-0: rgb(251, 251, 254) !important;
+
+    /* Redefined by tokens-prefers-contrast (tokens-shared.css): keep Firefox values there */
+    @media not (prefers-contrast) {
+      --background-color-box-info: light-dark(rgb(240, 240, 244), rgb(43, 42, 51)) !important;
+    }
+  }
+
+  /* AMO Lightweight Themes: restore Proton blue/cyan links & focus outline (browser-colors.css) */
+  :root[lwtheme]:not([theme-in-app]) {
+    --link-color: light-dark(oklch(55% 0.24 260), oklch(76% 0.14 205)) !important;
+    --link-color-hover: light-dark(oklch(48% 0.2 260), oklch(83% 0.11 205)) !important;
+    --link-color-active: light-dark(oklch(41% 0.17 260), oklch(90% 0.07 205)) !important;
+  }
+
+  @media not (prefers-contrast) {
+    :root[lwtheme]:not([theme-in-app]) {
+      --focus-outline-color: light-dark(#0061e0, #00ddff) !important;
+    }
+
+    /* AMO themes: Proton values for the tokens Nova changes there
+       (accent, text, icon fill and panels keep their tokens-platform.css values) */
+    :root[lwtheme]:not([theme-in-app]) {
+      --toolbarbutton-icon-fill-attention-text: light-dark(var(--color-gray-20), var(--color-gray-90)) !important;
+      --button-background-color: color-mix(in srgb, currentColor 13%, transparent) !important;
+      --button-background-color-muted: var(--button-background-color) !important;
+      --button-background-color-muted-hover: var(--button-background-color-hover) !important;
+      --button-background-color-muted-active: var(--button-background-color-active) !important;
+      --button-background-color-primary-disabled: var(--button-background-color-primary) !important;
+      --button-border-color: transparent !important;
+      --card-header-background-color: transparent !important;
+      --border-color-interactive: color-mix(in srgb, currentColor 15%, var(--color-gray-60)) !important;
+      --border-color-interactive-hover: var(--border-color-interactive) !important;
+      --border-color-interactive-active: var(--border-color-interactive) !important;
+      --border-color-interactive-disabled: var(--border-color-interactive) !important;
+      --border-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
+      --text-color-error: light-dark(var(--color-red-70), var(--color-red-20)) !important;
+      --icon-color: light-dark(var(--color-gray-70), var(--color-gray-0)) !important;
+      --icon-color-accent-primary-desaturated: var(--color-accent-primary) !important;
+      --icon-color-information: light-dark(var(--color-blue-60), var(--color-blue-20)) !important;
+      --icon-color-critical: light-dark(var(--color-red-60), var(--color-red-20)) !important;
+      --icon-color-success: light-dark(var(--color-green-60), var(--color-green-20)) !important;
+      --icon-color-warning: light-dark(var(--color-yellow-60), var(--color-yellow-20)) !important;
+      --background-color-information: light-dark(var(--color-blue-0), var(--color-blue-90)) !important;
+      --background-color-critical: light-dark(var(--color-red-0), var(--color-red-90)) !important;
+      --background-color-success: light-dark(var(--color-green-0), var(--color-green-90)) !important;
+      --background-color-warning: light-dark(var(--color-yellow-0), var(--color-yellow-90)) !important;
+      --box-shadow-color-lighter-layer-1: light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.15)) !important;
+      --box-shadow-color-lighter-layer-2: light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2)) !important;
+      --tab-icon-fill-loading: var(--color-blue-50) !important;
+      --urlbarview-action-button-background-color: color-mix(in srgb, currentColor 8.5%, transparent) !important;
+      --urlbarview-action-button-background-color-hover: color-mix(in srgb, currentColor 17%, transparent) !important;
+    }
+
+    :root[lwtheme]:not([theme-in-app]) :is(#urlbar, .urlbar) {
+      --urlbar-box-background-color-hover: light-dark(var(--button-background-color-hover), color-mix(in srgb, currentColor 22%, transparent)) !important;
+      --urlbar-background-box-shadow-open: 0 2px 14px var(--chrome-box-shadow) !important;
+    }
+
+    /* Theme-provided icons_attention color is set inline: keep it */
+    :root[lwtheme]:not([theme-in-app]):not([style*="--toolbarbutton-icon-fill-attention:"]) {
+      --toolbarbutton-icon-fill-attention: light-dark(var(--color-blue-60), var(--color-cyan-30)) !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. TOOLBOX & NAV-BAR BACKGROUND (Proton Native Opaque / Light & Dark)
+   -------------------------------------------------------------------------- */
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root#main-window:is([theme-in-app], :not([lwtheme])),
+  :root#main-window:is([theme-in-app], :not([lwtheme])) > body,
+  :root#main-window:is([theme-in-app], :not([lwtheme])) :is(
+    #navigator-toolbox,
+    #navigator-toolbox:-moz-window-inactive,
+    #nav-bar,
+    #toolbar-menubar,
+    #TabsToolbar,
+    toolbar.browser-titlebar,
+    #PersonalToolbar,
+    #sidebar-box,
+    #sidebar-main,
+    #tabbrowser-tabpanels,
+    #tabbrowser-tabpanels .browserContainer
+  ) {
+    background-image: none !important;
+  }
+
+  :root#main-window:is([theme-in-app], :not([lwtheme])),
+  :root#main-window:is([theme-in-app], :not([lwtheme])) > body,
+  :root#main-window:is([theme-in-app], :not([lwtheme])) :is(
+    #navigator-toolbox,
+    #toolbar-menubar,
+    #TabsToolbar,
+    toolbar.browser-titlebar
+  ) {
+    background-color: var(--toolbox-background-color) !important;
+  }
+
+  :root#main-window:is([theme-in-app], :not([lwtheme])):-moz-window-inactive,
+  :root#main-window:is([theme-in-app], :not([lwtheme])) > body:-moz-window-inactive,
+  :root#main-window:is([theme-in-app], :not([lwtheme])) :is(
+    #navigator-toolbox:-moz-window-inactive,
+    #toolbar-menubar:-moz-window-inactive,
+    #TabsToolbar:-moz-window-inactive,
+    toolbar.browser-titlebar:-moz-window-inactive
+  ) {
+    background-color: var(--toolbox-background-color-inactive) !important;
+    background-image: none !important;
+  }
+
+  @media not -moz-pref("sidebar.verticalTabs") {
+    :root#main-window:is([theme-in-app], :not([lwtheme])) #browser {
+      background-color: var(--toolbar-background-color) !important;
+      color: var(--toolbar-text-color) !important;
+    }
+  }
+
+  :root#main-window:is([theme-in-app], :not([lwtheme])) #nav-bar {
+    background-color: var(--toolbar-background-color) !important;
+    box-shadow: none !important;
+  }
+
+  :root#main-window:is([theme-in-app], :not([lwtheme])) #tabbrowser-tabpanels .browserContainer {
+    background: var(--tabpanel-background-color, #f9f9fb) padding-box !important;
+  }
+}
+
+/* Restore Proton private browsing backdrop gradient after Section 2b so it is never overwritten */
+@media not (forced-colors) {
+  :root[privatebrowsingmode="temporary"],
+  :root#main-window[privatebrowsingmode="temporary"]:is([theme-in-app], :not([lwtheme])) {
+    --tabpanel-background-color: linear-gradient(45deg, #722291 0%, #45278d 50%, #393473 100%) !important;
+  }
+}
+
+#tabbrowser-tabpanels {
+  background-color: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. TOOLBAR ICONS COLOR (Proton Slate Gray #5b5b66 - NOT Pure Black)
+   Address bar icons keep currentColor + --urlbar-icon-fill-opacity.
+   -------------------------------------------------------------------------- */
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root:is([theme-in-app], :not([lwtheme])) :is(#navigator-toolbox, toolbar, #nav-bar, #TabsToolbar, #PersonalToolbar, #customization-palette)
+    :is(.toolbarbutton-1, toolbarbutton):not([starred]):not([attention]):not(.private-browsing-indicator-button):not(.titlebar-button):not(.tab-close-button)
+    :is(.toolbarbutton-icon, #downloads-indicator-icon):not(#urlbar-revert-button):not(#star-button[starred]) {
+    -moz-context-properties: fill, fill-opacity, stroke, stroke-opacity !important;
+    fill: var(--toolbarbutton-icon-fill, #5b5b66) !important;
+  }
+}
+
+/* Disable Nova flame hover animation box and keep static Proton icon fill on #fire-button */
+#fire-button > .toolbarbutton-animatable-box {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4b. PRIVATE BROWSING INDICATOR (Proton Badge & Label vs Nova Icon-Only)
+   -------------------------------------------------------------------------- */
+/* Hide Nova's icon-only button in titlebar */
+.private-browsing-indicator-button {
+  display: none !important;
+}
+
+/* Restore Proton native labeled indicator (purple badge + text) */
+:root[privatebrowsingmode="temporary"] #TabsToolbar .private-browsing-indicator-with-label {
+  display: flex !important;
+  align-items: center !important;
+  margin-inline: 8px !important;
+  gap: 6px !important;
+}
+
+/* When vertical tabs / tabs-hidden is used, show in nav-bar without label */
+:root[privatebrowsingmode="temporary"] #navigator-toolbox[tabs-hidden] #nav-bar > .private-browsing-indicator-with-label {
+  display: flex !important;
+  margin-inline-end: 12px !important;
+}
+
+:root[privatebrowsingmode="temporary"] #navigator-toolbox[tabs-hidden] #nav-bar > .private-browsing-indicator-with-label > .private-browsing-indicator-label {
+  display: none !important;
+}
+
+/* Ensure it is hidden in nav-bar when horizontal tabs are visible */
+#navigator-toolbox:not([tabs-hidden]) #nav-bar > .private-browsing-indicator-with-label {
+  display: none !important;
+}
+
+/* Ensure it is hidden outside temporary private browsing (permanent PBM included) */
+:root:not([privatebrowsingmode="temporary"]) .private-browsing-indicator-with-label {
+  display: none !important;
+}
+
+.private-browsing-indicator-icon {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  -moz-context-properties: fill, stroke !important;
+  fill: #7338e2 !important;
+}
+
+.private-browsing-indicator-label {
+  color: var(--toolbox-text-color, #ffffff) !important;
+  margin-inline-start: 2px !important;
+  font-size: 1em !important;
+  user-select: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. TABS BAR & FLOATING TABS (Proton Floating Pill Appearance)
+   -------------------------------------------------------------------------- */
+/* Tab Background & Detached Floating Pill */
+.tabbrowser-tab .tab-background {
+  border-radius: var(--tab-border-radius, 8px) !important;
+  margin-block: var(--tab-margin-block, 4px) !important;
+  background-clip: border-box !important;
+  transition: background-color 150ms ease !important;
+}
+
+/* Split-view wrapper already applies its own outer margin/padding; keep inner tab background flush */
+#tabbrowser-tabs tab-split-view-wrapper .tabbrowser-tab .tab-background {
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+}
+
+@media not (forced-colors) {
+  .tabbrowser-tab .tab-background {
+    border: none !important;
+  }
+}
+
+/* Preserve selected & multiselected tab background/shadow while neutralizing Nova [theme-in-app] gradient */
+.tabbrowser-tab > .tab-stack > .tab-background:is([selected], [multiselected]) {
+  background-color: var(--tab-background-color-selected) !important;
+  box-shadow: var(--tab-box-shadow-selected) !important;
+}
+
+@media not (forced-colors) {
+  :root[theme-in-app] .tabbrowser-tab > .tab-stack > .tab-background:is([selected]:not([multiselected])),
+  :root[theme-in-app] #TabsToolbar #firefox-view-button[open] > .toolbarbutton-icon {
+    border: none !important;
+    background-image: none !important;
+    /* Nova clips the color layer to border-area; with no border it would vanish */
+    background-clip: padding-box !important;
+    background-origin: padding-box !important;
+    background-color: var(--tab-background-color-selected) !important;
+  }
+}
+
+/* Close Button in Tabs (Proton sizing, shrinking, collapsed 15px badge, and currentColor cross) */
+#tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tabbrowser-tab .tab-close-button {
+  width: 24px !important;
+  height: 24px !important;
+  padding: 6px !important;
+  box-sizing: border-box !important;
+  border-radius: calc(var(--tab-border-radius, 8px) - 3px) !important;
+
+  /* Keep close-icon.css outline/border in HCM and prefers-contrast */
+  @media not ((forced-colors) or (prefers-contrast)) {
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+  }
+}
+
+#tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tabbrowser-tab .tab-close-button > .toolbarbutton-icon {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+@media not (forced-colors) {
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([labelendaligned], [tab-note], :hover) > .tab-stack > .tab-content > .tab-close-button {
+    padding-inline-start: 0 !important;
+    width: 18px !important;
+  }
+}
+
+#tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tabbrowser-tab .tab-close-button:hover {
+  background-color: var(--button-background-color-ghost-hover) !important;
+}
+
+#tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tabbrowser-tab .tab-close-button:hover:active {
+  background-color: var(--button-background-color-ghost-active) !important;
+}
+
+/* Vertical collapsed tabs: restore Proton 15px circular close button (overrides Nova 16px/2px) */
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tabbrowser-tab .tab-close-button {
+  width: 15px !important;
+  height: 15px !important;
+  padding: 3.5px !important;
+  box-shadow: var(--tab-box-shadow-selected) !important;
+}
+
+#vertical-pinned-tabs-splitter {
+  min-height: 2px !important;
+}
+
+/* Tab audio button: restore Proton 4px hover radius and 12px icon sizing */
+.tab-audio-button {
+  --button-border-radius: var(--border-radius-small, 4px) !important;
+  --icon-size: var(--icon-size-xsmall, 12px) !important;
+}
+
+/* Pinned / collapsed tab audio overlay: restore Proton top-end offset on horizontal tabs and remove Nova shadow */
+#tabbrowser-tabs[orient="horizontal"] .tab-icon-overlay {
+  top: -7px !important;
+}
+
+.tab-icon-overlay:not([crashed]) {
+  box-shadow: none !important;
+}
+
+@media not (forced-colors) {
+  .tab-icon-overlay:is([soundplaying], [muted], [activemedia-blocked]):is(:hover, :hover:active) {
+    border-color: transparent !important;
+  }
+}
+
+/* Container Tab Indicator (Context Line) properly preserved at the top/end of container tabs
+   (neutralizes Nova position: absolute, inset-*, border-inline, and local border-color overrides) */
+.tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line {
+  background: var(--identity-icon-color) !important;
+  background-color: var(--identity-icon-color) !important;
+  height: 2px !important;
+  border: none !important;
+  border-radius: var(--border-radius-xsmall, 2px) !important;
+  margin: 0 calc(var(--tab-border-radius, 8px) / 2) !important;
+  width: auto !important;
+  inset: auto !important;
+  position: relative !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background {
+  flex-direction: row-reverse !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background > .tab-context-line {
+  height: auto !important;
+  width: 2px !important;
+  margin: calc(var(--tab-border-radius, 8px) / 2) 0 !important;
+}
+
+/* Neutralize Nova vertical split-view and compact pinned container tab spacing adjustments */
+#tabbrowser-tabs[orient="vertical"] tab-split-view-wrapper[hascontainertab] {
+  padding-inline-end: var(--split-view-wrapper-padding) !important;
+}
+
+:root[uidensity="compact"] #pinned-tabs-container[orient="vertical"][hascontainertab] {
+  --tab-padding-block-start: 3px !important;
+  --tab-height-with-margin-padding: calc(var(--tab-padding-block-start) + var(--tab-padding-block-end) + var(--tab-min-height) + 2 * var(--tab-margin-block)) !important;
+}
+
+.all-tabs-close-button > .toolbarbutton-icon {
+  margin-inline: 2px !important;
+}
+
+@media not (forced-colors) {
+  .tabbrowser-tab[usercontextid] {
+    --tab-border-color-accent: none !important;
+    --tab-border-color-selected-leading: transparent !important;
+    --tab-border-color-selected-trailing: transparent !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])) .tabbrowser-tab[usercontextid] {
+    --tab-border-color-selected: var(--toolbarbutton-outline-color-selected) !important;
+  }
+
+  :root[lwtheme]:not([theme-in-app]) .tabbrowser-tab[usercontextid] {
+    --tab-border-color-selected: var(--lwt-tab-line-color, currentColor) !important;
+  }
+
+  .tabbrowser-tab[usercontextid] > .tab-stack > .tab-background[multiselected] {
+    outline-color: var(--focus-outline-color) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5b. TAB GROUPS
+   -------------------------------------------------------------------------- */
+
+/* 1. Tab group label pill: Symmetrical rounded rectangle (Proton height & 4px padding) */
+.tab-group-label {
+  border-radius: calc(var(--tab-border-radius, 8px) - 2px) !important;
+  border-end-start-radius: calc(var(--tab-border-radius, 8px) - 2px) !important;
+  color: light-dark(var(--tab-group-color-pale, #ffffff), #15141a) !important;
+  background-color: var(--tab-group-color) !important;
+  min-height: var(--tab-group-label-height) !important;
+  min-width: var(--tab-group-label-height) !important;
+  line-height: calc(var(--tab-group-label-height) - var(--tab-group-line-thickness, 2px)) !important;
+  padding-inline: var(--tab-group-label-padding, 4px) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-group-label {
+  height: var(--tab-group-label-size, 24px) !important;
+  min-height: auto !important;
+  min-width: var(--tab-group-label-size, 24px) !important;
+  line-height: var(--tab-group-label-size, 24px) !important;
+}
+
+@media (-moz-platform: macos) {
+  #tabbrowser-tabs[orient="horizontal"] .tab-group-label {
+    margin-block: 1px 0 !important;
+  }
+}
+
+/* 2. Collapsed group: Inverted pill with thin outline */
+tab-group[collapsed] > .tab-group-label-container .tab-group-label {
+  background-color: var(--tab-group-color-invert) !important;
+  color: light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
+  outline: 1px solid light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
+  outline-offset: -1px !important;
+}
+
+/* 2b. Vertical tab groups: neutralize Nova container margin & hover-highlight inset/shape */
+#tabbrowser-tabs[orient="vertical"] .tab-group-label-container {
+  margin-block-start: var(--space-small, 8px) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group[collapsed]:not([hasactivetab]) > .tab-group-label-container {
+  margin-block-end: 0 !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] .tab-group-label-hover-highlight {
+  block-size: auto !important;
+  padding-inline: 0 !important;
+  border-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+}
+
+/* 2c. Collapsed group on hover: Background highlight matching an inactive hovered tab */
+tab-group[collapsed] .tab-group-label-hover-highlight {
+  border-radius: calc(var(--tab-border-radius, 8px) - var(--tab-group-label-highlight-radius, 2px)) !important;
+  transition: background-color 150ms ease, box-shadow 150ms ease !important;
+}
+
+#tabbrowser-tabs[orient="vertical"] tab-group[collapsed] .tab-group-label-hover-highlight {
+  border-radius: calc(var(--tab-border-radius, 8px) - var(--tab-group-label-highlight-radius, 4px)) !important;
+  border-end-start-radius: calc(var(--tab-border-radius, 8px) - var(--tab-group-label-highlight-radius, 4px)) !important;
+}
+
+#tabbrowser-tabs[orient="vertical"]:not([expanded]) .tab-group-label-hover-highlight {
+  margin-inline: calc(var(--tab-margin-inline-inner) + (var(--tab-collapsed-background-width) - var(--tab-group-label-size)) / 2) !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] tab-group[collapsed] .tab-group-label-hover-highlight {
+  padding-block: 4px !important;
+}
+
+tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover,
+tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-container:hover .tab-group-label-hover-highlight,
+tab-group[collapsed][previewpanelactive] .tab-group-label-hover-highlight,
+tab-group[previewpanelactive] .tab-group-label-hover-highlight {
+  background-color: var(--tab-background-color-hover) !important;
+  box-shadow: 0 0 0 var(--tab-group-label-highlight-radius, 2px) var(--tab-background-color-hover) !important;
+}
+
+/* Preserve inverted background of the inner pill on hover */
+tab-group[collapsed] > .tab-group-label-container .tab-group-label:hover,
+tab-group[collapsed]:not([movingtabgroup]) .tab-group-label-hover-highlight:hover .tab-group-label,
+tab-group[collapsed][previewpanelactive] .tab-group-label {
+  background-color: var(--tab-group-color-invert) !important;
+}
+
+/* 3. Hidden tabs count badge: Plain text without circular badge */
+.tab-group-overflow-count {
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  color: var(--tab-group-line-color) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  padding: 0 4px !important;
+  min-width: auto !important;
+  height: auto !important;
+  line-height: inherit !important;
+}
+
+/* 4. Continuous underline across entire group (Label + Tabs + Counter) */
+tab-group {
+  --tab-group-line-color: var(--tab-group-color) !important;
+}
+
+tab-group[collapsed] {
+  --tab-group-line-color: light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
+}
+
+/* Underline under the group label pill */
+#tabbrowser-tabs[orient="horizontal"] tab-group:not([collapsed]) > .tab-group-label-container::after,
+#tabbrowser-tabs[orient="horizontal"] tab-group[collapsed][hasactivetab]:not([movingtabgroup]) > .tab-group-label-container::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  height: 2px !important;
+  inset-block-end: var(--tab-group-line-toolbar-border-distance, 1px) !important;
+  inset-inline: 0 !important;
+  background-color: var(--tab-group-line-color) !important;
+  border-start-start-radius: 1px !important;
+  border-end-start-radius: 1px !important;
+}
+
+/* Continuous underline under each direct tab in group (extends via negative insets; leaves split-view compensation intact) */
+#tabbrowser-tabs[orient="horizontal"] tab-group > .tabbrowser-tab > .tab-stack > .tab-background > .tab-group-line {
+  position: absolute !important;
+  height: 2px !important;
+  inset-block-end: var(--tab-group-line-toolbar-border-distance, 1px) !important;
+  inset-inline: calc(-1 * var(--tab-margin-overflow-clip, 2px) - 1px) !important;
+  background-color: var(--tab-group-line-color) !important;
+  z-index: 1 !important;
+}
+
+/* Terminal rounded corner on the last tab of the group */
+#tabbrowser-tabs[orient="horizontal"] tab-group:not([collapsed]) > .tabbrowser-tab:last-of-type > .tab-stack > .tab-background > .tab-group-line,
+#tabbrowser-tabs[orient="horizontal"] tab-group[collapsed]:not([hasmultipletabs]) .tab-group-line {
+  inset-inline-end: calc(var(--tab-border-radius, 8px) / 2) !important;
+  border-start-end-radius: 1px !important;
+  border-end-end-radius: 1px !important;
+}
+
+/* Horizontal Split View group underline alignment (from tabs.css) */
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper .tab-group-line {
+  inset-block-end: calc(var(--tab-group-line-toolbar-border-distance, 1px) - var(--tab-margin-block, 4px) - var(--split-view-padding-block, 2px)) !important;
+  inset-inline-start: calc(var(--space-small) * -2 + var(--split-view-tab-padding-inline)) !important;
+  inset-inline-end: calc(var(--split-view-tab-padding-inline) - var(--tab-margin-overflow-clip)) !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] tab-split-view-wrapper[last-tab-or-split-view] .tabbrowser-tab:last-child .tab-group-line {
+  inset-inline-end: calc(var(--tab-border-radius, 8px) / 2 + var(--split-view-tab-padding-inline)) !important;
+}
+
+#tabbrowser-tabs[orient="horizontal"] .tab-group-overflow-count-container {
+  padding-inline-start: 0 !important;
+}
+
+/* Underline under the collapsed counter container */
+#tabbrowser-tabs[orient="horizontal"] tab-group[hasactivetab][hasmultipletabs] > .tab-group-overflow-count-container::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  height: 2px !important;
+  inset-block-end: var(--tab-group-line-toolbar-border-distance, 1px) !important;
+  inset-inline-start: calc(-1 * var(--tab-margin-overflow-clip, 2px) - 1px) !important;
+  inset-inline-end: 0 !important;
+  background-color: var(--tab-group-line-color) !important;
+  border-start-end-radius: 1px !important;
+  border-end-end-radius: 1px !important;
+}
+
+/* 5. Group editor panel & swatches: Proton native layout and colors (tabs.css, panelUI-shared.css, global-shared.css) */
+.tab-group-editor-panel {
+  --panel-padding: 0 !important;
+  --input-background-color: unset !important;
+  --panel-separator-padding: unset !important;
+  --panel-menuitem-padding-block: unset !important;
+}
+
+.tab-group-editor-panel:not(.tab-group-editor-panel-expanded) {
+  --panel-width: 22em !important;
+}
+
+.tab-group-editor-panel > .panel-header {
+  justify-content: center !important;
+  text-align: center !important;
+  min-height: var(--panel-header-min-height) !important;
+  padding: var(--panel-menuitem-margin-inline) !important;
+}
+
+.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .panel-header,
+.tab-group-editor-panel:not(.tab-group-editor-mode-create) > .tab-group-editor-name > label {
+  position: static !important;
+  overflow: visible !important;
+  clip-path: none !important;
+  width: auto !important;
+  height: auto !important;
+  pointer-events: auto !important;
+}
+
+.tab-group-editor-panel toolbarseparator:not(#tab-group-suggestions-separator, .tab-group-edit-mode-only, [hidden]),
+.tab-group-editor-panel:not(.tab-group-editor-mode-create) toolbarseparator.tab-group-edit-mode-only:not([hidden]) {
+  display: flex !important;
+}
+
+.tab-group-editor-panel .tab-group-editor-name {
+  padding-top: var(--panel-menuitem-padding-block, 8px) !important;
+}
+
+.tab-group-editor-panel .panel-footer {
+  margin: var(--space-small, 8px) var(--space-large, 16px) var(--space-large, 16px) !important;
+}
+
+.tab-group-editor-swatches {
+  padding-block: var(--panel-menuitem-padding-block, 8px) !important;
+}
+
+/* Restore Proton Name-above-Swatches visual order and spacing when Nova JS moves swatches before .tab-group-editor-name */
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > .panel-header {
+  order: -3 !important;
+}
+
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > .panel-header + toolbarseparator {
+  order: -2 !important;
+}
+
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > .tab-group-editor-name {
+  order: -1 !important;
+}
+
+.tab-group-editor-panel > .tab-group-editor-swatches {
+  padding-block-start: calc(var(--panel-menuitem-padding-block, 8px) + var(--panel-subview-body-padding-block, 8px)) !important;
+}
+
+.tab-group-editor-panel:has(> .tab-group-editor-swatches) > #tab-group-main {
+  padding-top: 0 !important;
+}
+
+/* Neutralize Nova extra top spacing on tab group suggestions */
+#tab-group-suggestion-button {
+  padding-block-start: 0 !important;
+}
+
+#tab-group-suggestions-container,
+#tab-group-suggestions-optin-container {
+  margin-block-start: 0 !important;
+}
+
+/* Firefox 161 markup (<input> + swatch label) */
+.tab-group-editor-panel input + .tab-group-editor-swatch {
+  box-sizing: content-box !important;
+  width: 16px !important;
+  height: 16px !important;
+  padding: var(--focus-outline-offset, 2px) !important;
+  border: var(--focus-outline-width, 2px) solid transparent !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+  background-clip: content-box !important;
+  background-color: var(--tabgroup-swatch-color) !important;
+}
+
+.tab-group-editor-panel input:checked + .tab-group-editor-swatch {
+  border-color: var(--focus-outline-color) !important;
+}
+
+.tab-group-editor-panel input:focus-visible + .tab-group-editor-swatch {
+  outline: 1px solid var(--focus-outline-color) !important;
+  outline-offset: 1px !important;
+}
+
+/* Firefox 162+ markup (moz-visual-picker): the picker item draws the ring and
+   rounds the slotted swatch; undo Nova circle ring and 20px swatch */
+.tab-group-editor-swatches moz-visual-picker-item {
+  --visual-picker-item-border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+.tab-group-editor-swatches moz-visual-picker-item > .tab-group-editor-swatch {
+  inline-size: 16px !important;
+  block-size: 16px !important;
+}
+
+/* 6. Tab group chiclets in menus & tab-groups-list: colored Proton 16px rounded square */
+.tab-group-icon.tab-group-icon,
+.all-tabs-group-item .tab-group-icon,
+toolbarbutton.tab-group-icon {
+  list-style-image: none !important;
+  --menuitem-icon: none !important;
+}
+
+.tab-group-icon.tab-group-icon > .toolbarbutton-icon,
+.all-tabs-group-item .tab-group-icon > .toolbarbutton-icon,
+toolbarbutton.tab-group-icon > .toolbarbutton-icon {
+  list-style-image: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--border-radius-small, 4px) !important;
+  background-color: light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
+  border: 1px solid light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
+}
+
+.tab-group-icon.tab-group-icon-collapsed > .toolbarbutton-icon {
+  background-color: light-dark(var(--tab-group-color-pale, #ffffff), var(--tab-group-color)) !important;
+  border-color: light-dark(var(--tab-group-color), var(--tab-group-color-pale, #ffffff)) !important;
+}
+
+.tab-group-icon.tab-group-icon-closed > .toolbarbutton-icon {
+  background-color: transparent !important;
+  border-color: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+}
+
+menuitem.tab-group-icon > .menu-icon {
+  content: "" !important;
+  display: inline-block !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  box-sizing: border-box !important;
+  border-radius: var(--border-radius-small, 4px) !important;
+  background-color: light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
+  border: 1px solid light-dark(var(--tab-group-color, #0061e0), var(--tab-group-color-invert, #0061e0)) !important;
+}
+
+menuitem.tab-group-icon.tab-group-icon-closed > .menu-icon {
+  background-color: transparent !important;
+  border-color: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+}
+
+.tab-group-row-icon {
+  width: var(--icon-size-small, 16px) !important;
+  height: var(--icon-size-small, 16px) !important;
+  fill: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+  stroke: light-dark(var(--tab-group-color), var(--tab-group-color-invert)) !important;
+}
+
+.tab-group-row-icon.tab-group-icon-closed {
+  fill: transparent !important;
+}
+
+/* 7. Container tab indicators (menus, panels & editor): pure Proton colors & icons */
+@media not (forced-colors) {
+  :is(
+    .identity-color-blue,
+    .identity-color-cyan,
+    .identity-color-green,
+    .identity-color-yellow,
+    .identity-color-orange,
+    .identity-color-red,
+    .identity-color-pink,
+    .identity-color-purple,
+    .identity-color-violet,
+    .identity-color-gray
+  ) {
+    --identity-color: var(--identity-icon-color) !important;
+  }
+}
+
+.all-tabs-item > toolbarbutton.all-tabs-container-indicator {
+  padding-inline-end: var(--panel-menuitem-padding-inline, 8px) !important;
+}
+
+.all-tabs-item > toolbarbutton.all-tabs-container-indicator::before {
+  inset: 2px -3px !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+  width: 2px !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: var(--border-radius-xsmall, 2px) !important;
+  background: var(--identity-tab-color, var(--identity-icon-color)) !important;
+  background-color: var(--identity-tab-color, var(--identity-icon-color)) !important;
+  background-image: none !important;
+}
+
+.subviewbutton[usercontextid] > .toolbarbutton-icon {
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  fill: var(--identity-icon-color) !important;
+}
+
+.menuitem-iconic[data-usercontextid] {
+  --menuitem-icon-fill: var(--identity-icon-color) !important;
+}
+
+.menuitem-iconic[data-usercontextid] > .menu-icon {
+  width: var(--icon-size, 16px) !important;
+  height: var(--icon-size, 16px) !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. ADDRESS BAR & SEARCH BAR (Megabar Proton via native urlbar.css joint background)
+   -------------------------------------------------------------------------- */
+/* Focused / Autofocused address bar (New Tab): Unique 2px Proton outline without border stacking */
+:is(#urlbar, .urlbar):is([focused], :focus-within):not([open], [popover-open], [suppress-focus-border]) > .urlbar-background {
+  outline: var(--urlbar-background-outline-focused) !important;
+  outline-offset: -1px !important;
+  border: var(--urlbar-background-border-focused) !important;
+  box-shadow: none !important;
+}
+
+/* When open -> NEVER override inset-block / border-end-radius / clip-path so urlbar.css's
+   native joint background (.urlbar-background + .urlbarView-background) joins seamlessly */
+:is(#urlbar, .urlbar):is([open], [popover-open]) > .urlbar-background {
+  outline: none !important;
+}
+
+/* Proton native input container & line-height rules (from urlbar.css @media not nova) */
+.urlbar-input-container {
+  border: var(--urlbar-input-container-border) !important;
+}
+
+.urlbar-input {
+  line-height: calc(var(--urlbar-height) - 2px) !important;
+}
+
+/* Searchmode switcher ([ G v ]): White pill when unfocused, flat transparent when focused/open,
+   subtle Proton focus tint when an active search mode is engaged */
+.searchmode-switcher,
+#urlbar-search-mode-indicator {
+  --button-background-color-muted: var(--urlbar-box-background-color) !important;
+  --button-background-color-muted-hover: var(--urlbar-box-background-color-hover) !important;
+  --button-background-color-muted-active: var(--urlbar-box-background-color-active) !important;
+  color: var(--urlbar-box-text-color) !important;
+  border-radius: var(--button-border-radius, 8px) !important;
+  margin-block: 0 !important;
+  margin-inline-start: 0 !important;
+  margin-inline-end: 2px !important;
+  height: var(--urlbar-basic-component-size, 28px) !important;
+}
+
+:is(#urlbar, .urlbar):not([searchmode]):is([focused], :focus-within, [open], [popover-open]) .searchmode-switcher:not(:hover, [open]) {
+  --button-background-color-muted: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+:is(#urlbar, .urlbar)[searchmode]:is([focused], :focus-within, [open], [popover-open]) .searchmode-switcher:not(:hover, [open]) {
+  --button-background-color-muted: var(--urlbar-box-background-color-focus) !important;
+}
+
+.searchmode-switcher:hover,
+#urlbar-search-mode-indicator:hover {
+  --button-background-color-muted: var(--urlbar-box-background-color-hover) !important;
+  background-color: var(--urlbar-box-background-color-hover) !important;
+}
+
+.searchmode-switcher:hover:active,
+#urlbar-search-mode-indicator:hover:active {
+  --button-background-color-muted: var(--urlbar-box-background-color-active) !important;
+  background-color: var(--urlbar-box-background-color-active) !important;
+}
+
+/* Restore Proton menu item padding, margin & radius in [ G v ] searchmode switcher dropdown */
+.searchmode-switcher-panel-list > panel-item {
+  --panel-item-button-padding: var(--panel-menuitem-padding-block, 4px) var(--panel-menuitem-padding-inline, 8px) !important;
+  --panel-item-button-padding-inline-start: calc(var(--panel-menuitem-padding-inline, 8px) + var(--icon-size, 16px) + var(--space-small, 8px)) !important;
+  --panel-item-button-padding-inline-start-offset: 0px !important;
+  --panel-item-button-border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+  --panel-item-button-margin: var(--panel-menuitem-margin, 0 8px) !important;
+}
+
+/* Identity box pill on internal chromeUI pages (about:config, about:profiles, etc.) */
+#identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button,
+#urlbar-label-box {
+  background-color: var(--urlbar-box-background-color) !important;
+  color: var(--urlbar-box-text-color) !important;
+  padding-inline: 8px !important;
+  border-radius: var(--urlbar-inner-border-radius, 7px) !important;
+}
+
+:is(#urlbar, .urlbar)[focused] #identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button:not(:hover, [open]),
+:is(#urlbar, .urlbar)[focused] #urlbar-label-box {
+  background-color: var(--urlbar-box-background-color-focus) !important;
+}
+
+#identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button:hover {
+  background-color: var(--urlbar-box-background-color-hover) !important;
+}
+
+#identity-box[pageproxystate="valid"]:is(.notSecureText, .chromeUI, .extensionPage) > .identity-box-button:hover:active {
+  background-color: var(--urlbar-box-background-color-active) !important;
+}
+
+/* Address bar internal buttons: Left elements (Shield & Identity) */
+#tracking-protection-icon-container {
+  margin-block: 0 !important;
+  margin-inline-start: 0 !important;
+  margin-inline-end: 2px !important;
+  border-radius: var(--urlbar-inner-border-radius, 7px) !important;
+  transition: background-color 150ms ease !important;
+}
+
+#identity-box {
+  margin-inline-start: 0 !important;
+  margin-inline-end: 2px !important;
+  margin-block: 0 !important;
+  height: var(--urlbar-basic-component-size, 28px) !important;
+  border-radius: var(--urlbar-inner-border-radius, 7px) !important;
+  transition: background-color 150ms ease !important;
+}
+
+/* Address bar internal buttons: Right elements (Revert/Globe button, Go button, Page Actions & Star) */
+#urlbar-revert-button-container,
+.urlbar-go-button {
+  border-radius: var(--urlbar-inner-border-radius, 7px) !important;
+  transition: background-color 150ms ease !important;
+}
+
+#page-action-buttons {
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+}
+
+.urlbar-page-action,
+#star-button-box {
+  width: var(--urlbar-basic-component-size, 28px) !important;
+  height: var(--urlbar-basic-component-size, 28px) !important;
+  margin-block: 0 !important;
+  margin-inline: 0 !important;
+  border-radius: var(--urlbar-inner-border-radius, 7px) !important;
+  transition: background-color 150ms ease !important;
+}
+
+#translations-button[translationsactive="true"] {
+  width: auto !important;
+}
+
+.urlbar-page-action + .urlbar-page-action,
+.urlbar-page-action + #star-button-box {
+  margin-inline-start: 1px !important;
+}
+
+/* Container Tab Indicator in URL bar (#userContext-icons) : Proton native style
+   (Text first + icon second, pure transparent background - NO Nova pill/capsule) */
+#userContext-icons {
+  background: none !important;
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  gap: 0 !important;
+  margin-inline: 6px !important;
+  cursor: default !important;
+}
+
+#userContext-icons:hover,
+#userContext-icons:hover:active,
+#userContext-icons[open] {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+#userContext-label {
+  color: var(--identity-tab-color) !important;
+  order: 0 !important;
+  margin: 0 !important;
+}
+
+#userContext-indicator {
+  order: 0 !important;
+  margin-inline-start: 3px !important;
+  fill: var(--identity-icon-color, var(--identity-tab-color)) !important;
+}
+
+/* Eliminate phantom space from hidden, inactive, or overflow page action buttons */
+#pageActionButton:not([multiple-children]),
+#page-action-buttons > [hidden],
+.urlbar-page-action[hidden],
+.urlbar-page-action[collapsed="true"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Hover & Active states */
+#identity-box:hover,
+#tracking-protection-icon-container:hover,
+#urlbar-revert-button-container:hover,
+.urlbar-go-button:hover,
+.urlbar-page-action:hover,
+#star-button-box:hover {
+  background-color: var(--urlbar-box-background-color-hover) !important;
+}
+
+#identity-box:hover:active,
+#tracking-protection-icon-container:hover:active,
+#urlbar-revert-button-container:hover:active,
+.urlbar-go-button:hover:active,
+.urlbar-page-action:hover:active,
+#star-button-box:hover:active {
+  background-color: var(--urlbar-box-background-color-active) !important;
+}
+
+/* Results dropdown (Proton look applied on Nova DOM without breaking popover anchor sizing) */
+:is(#urlbar, .urlbar) > .urlbarView {
+  padding-block-start: 0 !important;
+}
+
+:root[uidensity="compact"] :is(#urlbar, .urlbar) > .urlbarView {
+  padding: 0 !important;
+}
+
+/* Proton separator line between input field and results dropdown + gutter alignment */
+:is(#urlbar, .urlbar):is([open], [popover-open]) > .urlbarView > .urlbarView-results {
+  border-top: 1px solid var(--urlbarview-separator-color) !important;
+  padding-block: calc(var(--urlbarview-results-padding) - var(--urlbarview-row-gutter)) !important;
+  margin-inline: calc(-1 * var(--urlbarview-row-gutter)) !important;
+  width: calc(100% + 2 * var(--urlbarview-row-gutter)) !important;
+}
+
+:is(#urlbar, .urlbar)[noresults] > .urlbarView > .urlbarView-results {
+  padding-block: 0 !important;
+}
+
+.urlbarView-row {
+  border-radius: var(--urlbarview-row-border-radius) !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: var(--urlbarview-background-color-selected) !important;
+  color: var(--urlbarview-text-color-selected) !important;
+}
+
+/* Grey action text only without scotchBonnet (view-proton.css) */
+@media not -moz-pref("browser.urlbar.scotchBonnet.enableOverride") {
+  .urlbarView-row:not(:hover, [selected], [sponsored]) .urlbarView-title:not(:empty) ~ .urlbarView-action {
+    color: var(--urlbarview-text-color-action) !important;
+  }
+}
+
+/* Restore Proton unmasked favicons & 12px bookmark/pinned type badges (view-nova.css -> view-proton.css) */
+.urlbarView-row > .urlbarView-row-inner > .urlbarView-favicon {
+  mask-image: none !important;
+}
+
+.urlbarView-row > .urlbarView-row-inner > .urlbarView-type-icon {
+  width: var(--icon-size-xsmall, 12px) !important;
+  height: var(--icon-size-xsmall, 12px) !important;
+  margin-top: var(--urlbarview-favicon-size, 16px) !important;
+  margin-inline-start: calc(var(--urlbarview-icon-margin-start) + var(--urlbarview-favicon-size, 16px) - 6px) !important;
+  background-size: contain !important;
+  stroke: var(--toolbar-field-background-color-focus) !important;
+  background-image: none !important;
+}
+
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"]) > .urlbarView-row-inner > .urlbarView-type-icon {
+  background-image: url("chrome://browser/skin/bookmark-12.svg") !important;
+  fill: var(--toolbarbutton-icon-fill-attention) !important;
+}
+
+.urlbarView-row[pinned] > .urlbarView-row-inner > .urlbarView-type-icon {
+  background-image: url("chrome://browser/skin/pin-12.svg") !important;
+  fill: light-dark(rgb(91, 91, 102), rgb(251, 251, 254)) !important;
+}
+
+/* Tab group chiclets in urlbar suggestions: Proton palette instead of Nova */
+.urlbarView-row .urlbarView-tab-group-container,
+.urlbarView-action-btn[data-action^="tabgroup-"] {
+  background-color: var(--tab-group-color) !important;
+  color: light-dark(var(--tab-group-color-pale, #ffffff), #15141a) !important;
+}
+
+/* Action buttons: 1px border (container color on top), dimmed tab group hover */
+.urlbarView-action-btn {
+  border: 1px solid transparent !important;
+}
+
+.urlbarView-action-btn.urlbarView-userContext {
+  border-top-color: var(--identity-tab-color) !important;
+}
+
+.urlbarView-action-btn[data-action^="tabgroup-"]:not([aria-disabled="true"]):hover {
+  background-color: var(--tab-group-color) !important;
+  opacity: 0.8 !important;
+}
+
+/* Switch to tab / remote tab / clipboard chiclets (view-proton.css), including
+   the container and tab group chips (.urlbarView-switchToTab-accessory) */
+.urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > :is(.urlbarView-action, .urlbarView-switchToTab-accessory) {
+  padding: 4px 8px !important;
+  margin-block: -2px !important;
+  border: 1px solid var(--border-color-deemphasized) !important;
+  color: inherit !important;
+}
+
+:root[uidensity="compact"] .urlbarView-row:is([type="switchtab"], [type="remotetab"], [type="clipboard"]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > :is(.urlbarView-action, .urlbarView-switchToTab-accessory) {
+  padding-block: 3px !important;
+}
+
+/* Tab icon inside "Switch to tab": 16px at 4px, text after favicon + 8px */
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-action.urlbarView-switchToTab {
+  padding-inline-start: calc(var(--urlbarview-favicon-size, 16px) + 8px) !important;
+  background-position: 4px center !important;
+}
+
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-action.urlbarView-switchToTab:dir(rtl) {
+  background-position: right 4px center !important;
+}
+
+/* Container chip: name with a colored top border, icon only in [wrap] mode */
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context {
+  width: auto !important;
+  border-top: 4px solid var(--identity-tab-color) !important;
+  fill: currentColor !important;
+}
+
+:root[uidensity="compact"] .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context {
+  border-top-width: 3px !important;
+}
+
+.urlbarView-results:not([wrap]) > .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context[style*="--user-context-icon"] {
+  background-image: none !important;
+}
+
+.urlbarView-results:not([wrap]) > .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context[style*="--user-context-icon"]::before {
+  content: attr(title) !important;
+}
+
+.urlbarView-results[wrap] > .urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-user-context {
+  width: 14px !important;
+  box-sizing: content-box !important;
+  background-position: center !important;
+}
+
+/* Tab group chip keeps the 1px border of the other Proton chiclets */
+.urlbarView-row[type="switchtab"] > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-row-body-top-no-wrap > .urlbarView-tab-group-container {
+  color: light-dark(var(--tab-group-color-pale, #ffffff), #15141a) !important;
+}
+
+.urlbarView-button:where(:not(:empty):not(.urlbarView-button-result-menu)),
+.urlbarView-splitbutton-dropmarker {
+  border-radius: var(--urlbar-inner-border-radius, 7px) !important;
+}
+
+#PopupSearchAutoComplete > richlistbox > richlistitem[selected],
+#PopupAutoComplete > richlistbox > richlistitem.autocomplete-row-item > autocomplete-row-item {
+  border-radius: var(--border-radius-small, 4px) !important;
+}
+
+.identity-popup-section,
+.trustpanel-card-main {
+  border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+/* Smartbar: restore 16px radius and neutral Proton hover/selection colors */
+.smartbar > .urlbar-background {
+  border-radius: var(--border-radius-large, 16px) !important;
+}
+
+@media not (forced-colors) {
+  .smartbar {
+    --urlbarview-background-color-hover: var(--button-background-color-ghost-hover) !important;
+    --urlbarview-background-color-selected: var(--button-background-color-ghost-active) !important;
+    --link-color: var(--color-accent-primary) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. APP MENU & HAMBURGER POPUP
+   -------------------------------------------------------------------------- */
+/* Restore classic Firefox Account banner (signed-out state only, matching panelUI-shared.css) */
+#appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2 {
+  display: flex !important;
+  padding: var(--space-small, 4px) var(--space-medium, 8px) !important;
+  color: var(--button-text-color) !important;
+  background-color: var(--button-background-color) !important;
+  font-weight: var(--font-weight-semibold, 600) !important;
+}
+
+#appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2:hover {
+  color: var(--button-text-color-hover, var(--button-text-color)) !important;
+  background-color: var(--button-background-color-hover) !important;
+}
+
+#appMenu-fxa-status2:not([fxastatus]) > #appMenu-fxa-label2:hover:active {
+  color: var(--button-text-color-active, var(--button-text-color)) !important;
+  background-color: var(--button-background-color-active) !important;
+}
+
+/* Hide Nova account pill banner */
+#appMenu-nova-fxa-label {
+  display: none !important;
+}
+
+/* Restore Proton colored zap separator in App Menu (neutralized by --tab-border-color-accent: none) */
+.PanelUI-subView toolbarseparator.proton-zap::before {
+  border-image: var(--panel-separator-zap-gradient, none) 1 !important;
+}
+
+/* Neutralize Nova card layout, pulse ring, and 2-line text on AppMenu update/addon banners */
+#appMenu-popup :is(.panel-banner-item, .addon-banner-item) {
+  --panel-banner-item-color: var(--button-text-color) !important;
+  --panel-banner-item-background-color: var(--button-background-color) !important;
+  --panel-banner-item-hover-bgcolor: var(--button-background-color-hover) !important;
+  --panel-banner-item-active-bgcolor: var(--button-background-color-active) !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  border: none !important;
+  border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+  padding: var(--panel-menuitem-padding, 4px 8px) !important;
+  margin: var(--panel-menuitem-margin, 0 8px) !important;
+  margin-block-end: var(--space-small, 8px) !important;
+}
+
+#appMenu-mainView > .panel-subview-body > :is(#appMenu-update-banner, #appMenu-menu-message),
+#appMenu-mainView > .panel-subview-body > #appMenu-addon-banners > .addon-banner-item {
+  margin: var(--panel-menuitem-margin, 0 8px) !important;
+  margin-block-end: var(--space-small, 8px) !important;
+}
+
+#appMenu-menu-message menu-message {
+  margin: var(--space-xsmall, 4px) var(--panel-menuitem-margin-inline, 4px) !important;
+  width: auto !important;
+}
+
+#appMenu-popup .panel-banner-item > .toolbarbutton-icon {
+  order: 2 !important;
+  fill: currentColor !important;
+}
+
+#appMenu-popup .panel-banner-item:is([notificationid="update-available"], [notificationid="update-downloading"], [notificationid="update-manual"], [notificationid="update-other-instance"], [notificationid="update-restart"]) > .toolbarbutton-icon {
+  fill: var(--panel-banner-item-update-supported-bgcolor, var(--color-accent-attention)) !important;
+}
+
+#appMenu-popup .panel-banner-item[notificationid="update-unsupported"] > .toolbarbutton-icon {
+  fill: var(--icon-color-warning) !important;
+}
+
+#appMenu-popup .addon-banner-item::after {
+  order: unset !important;
+}
+
+#appMenu-update-banner[notificationid="update-restart"] {
+  align-items: flex-start !important;
+  padding-block: var(--panel-menuitem-padding-block, 4px) !important;
+}
+
+#appMenu-update-banner[notificationid="update-restart"] > .appMenu-update-banner-pulse-ring,
+#appMenu-update-banner[notificationid="update-restart"] .appMenu-update-banner-text {
+  display: none !important;
+}
+
+#appMenu-update-banner[notificationid="update-restart"] > .toolbarbutton-text {
+  display: inline-block !important;
+}
+
+/* IP Protection panel & experiment badge Proton width/margin */
+#PanelUI-ipprotection {
+  width: 400px !important;
+}
+
+#ipprotection-header-content {
+  color: var(--text-color) !important;
+}
+
+#ipprotection-experiment-badge {
+  margin-inline-start: var(--space-xsmall, 4px) !important;
+}
+
+/* Downloads panel & blocked subview (downloads.inc.css & progressmeter.css) */
+#downloadsListBox > richlistitem,
+.downloadButton {
+  border-radius: var(--border-radius-small, 4px) !important;
+}
+
+.downloadProgress {
+  background-color: color-mix(in srgb, currentColor 15%, transparent) !important;
+}
+
+#downloadsPanel-blockedSubview,
+#downloadsPanel-blockedSubview > .panel-view-body-unscrollable {
+  padding: 0 !important;
+}
+
+#downloadsPanel-blockedSubview .subviewbutton-back {
+  padding: var(--panel-header-back-icon-padding, 6px) !important;
+}
+
+.downloadsPanel-blockedSubview-image {
+  display: inline-flex !important;
+}
+
+.downloadsPanel-blockedSubview-title-box {
+  margin-block: 0 !important;
+}
+
+#downloadsPanel-blockedSubview-title {
+  font-size: var(--font-size-small) !important;
+  font-weight: normal !important;
+  margin-block-end: var(--space-xlarge, 16px) !important;
+}
+
+#downloadsPanel-blockedSubview-details1,
+#downloadsPanel-blockedSubview-details2 {
+  font-size: var(--font-size-small) !important;
+  margin-block-end: var(--space-small, 8px) !important;
+}
+
+#downloadsPanel-blockedSubview-buttons {
+  margin-block-start: var(--space-xlarge, 16px) !important;
+  justify-content: flex-end !important;
+}
+
+#downloadsPanel-blockedSubview-buttons .footer-button {
+  padding: var(--space-small, 8px) var(--space-large, 16px) !important;
+}
+
+/* Trust Panel: restore legacy Proton banner/illustration layout instead of Nova card */
+#trustpanel-graphic-section:not([hidden]) {
+  display: flex !important;
+}
+
+#trustpanel-graphic-section {
+  gap: 0 !important;
+  padding-block-start: var(--space-small, 8px) !important;
+  border: none !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+  background: var(--trustpanel-background, none) !important;
+}
+
+.trustpanel-card-main {
+  display: flex !important;
+  gap: 0 !important;
+  align-items: center !important;
+}
+
+.trustpanel-card-content {
+  gap: 0 !important;
+}
+
+.trustpanel-card-content > :is(label, description) {
+  margin: 0 !important;
+}
+
+.trustpanel-card-content > .trustpanel-header {
+  margin-block: 0 var(--space-medium, 12px) !important;
+  margin-inline: 0 !important;
+}
+
+.trustpanel-card-divided {
+  border-top: none !important;
+}
+
+#trustpanel-graphic-image-legacy {
+  display: block !important;
+}
+
+#trustpanel-graphic-image {
+  display: none !important;
+}
+
+#trustpanel-graphic-section-text {
+  align-self: center !important;
+  margin-inline-start: var(--space-medium, 12px) !important;
+}
+
+.trustpanel-graphic-inner {
+  margin: var(--space-xsmall, 4px) !important;
+  padding: var(--space-medium, 12px) !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+@media not (forced-colors) {
+  .trustpanel-graphic-inner {
+    background: light-dark(var(--color-white-alpha-60), color-mix(in srgb, white 12%, transparent)) !important;
+  }
+}
+
+#trustpanel-blocker-section:not([hidden]) {
+  display: flex !important;
+}
+
+#trustpanel-blocker-section {
+  border: var(--trustpanel-inner-border) !important;
+  padding-top: var(--space-medium, 12px) !important;
+}
+
+#trustpanel-insecure-section {
+  border: var(--trustpanel-inner-warning-border) !important;
+  padding-block-start: var(--space-medium, 12px) !important;
+}
+
+#trustpanel-insecure-section .trustpanel-header {
+  padding-inline-start: calc(var(--icon-size, 16px) + var(--space-small, 8px)) !important;
+}
+
+/* Relay reusable masks & Smart Window switcher Proton layout (browser-shared.css) */
+.reusable-relay-masks {
+  gap: 0 !important;
+}
+
+.reusable-relay-masks > button {
+  padding: var(--space-xsmall, 4px) !important;
+  margin: var(--space-xsmall, 4px) !important;
+  min-height: auto !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+  border: none !important;
+  background-color: transparent !important;
+}
+
+.reusable-relay-masks > button:hover {
+  background-color: var(--button-background-color-ghost-hover) !important;
+  border-color: transparent !important;
+}
+
+#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack {
+  padding: var(--toolbarbutton-padding-inner) !important;
+}
+
+#ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack::before {
+  display: none !important;
+}
+
+@media not (forced-colors) {
+  #ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack {
+    box-shadow: 0 0 16px 4px var(--box-shadow-color-darker-layer-1) inset !important;
+  }
+
+  :root[ai-window] #ai-window-toggle[cui-areatype="toolbar"]:not([overflowedItem]) > .toolbarbutton-badge-stack {
+    box-shadow: 0 0 16px 4px var(--smartwindow-toggle-shadow-color) inset !important;
+  }
+
+  #ai-window-switch-classic,
+  #ai-window-switch-ai {
+    --button-background-color-ghost-hover: var(--button-background-color-menu-hover) !important;
+    --button-background-color-ghost-active: var(--button-background-color-menu-active) !important;
+  }
+}
+
+#ai-window-switch-classic,
+#ai-window-switch-ai {
+  border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+}
+
+#ai-window-switch-classic .toolbarbutton-icon,
+#ai-window-switch-ai .toolbarbutton-icon {
+  width: var(--icon-size-medium, 20px) !important;
+  height: var(--icon-size-medium, 20px) !important;
+}
+
+#ai-window-switch-ai > .toolbarbutton-icon {
+  padding: var(--space-xxsmall, 2px) !important;
+}
+
+#ai-window-switch-classic .toolbarbutton-text,
+#ai-window-switch-ai .toolbarbutton-text {
+  padding-inline-start: 0 !important;
+}
+
+#ai-window-switch-classic .ai-window-switch-description,
+#ai-window-switch-ai .ai-window-switch-description {
+  display: none !important;
+}
+
+/* App menu items border radius */
+.panel-subview-body .subviewbutton,
+menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup) menuitem,
+menupopup:where([type="arrow"], .toolbar-menupopup, .toolbar-menupopup menupopup) menu {
+  border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+}
+
+/* Pages styling their own <option>s get edge-to-edge items (global-shared.css
+   drops the arrowscrollbox padding): keep them square */
+#ContentSelectDropdownPopup[customoptionstyling="true"] :is(menuitem, menucaption) {
+  border-radius: 0 !important;
+}
+
+/* Context menus, panel subviews & native controls (Proton colors guarded for AMO/native/HCM) */
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .panel-subview-body .subviewbutton:hover:not([disabled]) {
+    background-color: var(--button-background-color-menu-hover) !important;
+    color: var(--button-text-color-menu-hover) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) .panel-subview-body .subviewbutton:hover:active:not([disabled]) {
+    background-color: var(--button-background-color-menu-active) !important;
+  }
+
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) input[type="checkbox"]:checked,
+  :root:is([theme-in-app], :not([lwtheme])):not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([theme-effective-id="firefox-privatewindow@mozilla.org"])) input[type="radio"]:checked {
+    accent-color: var(--color-accent-primary) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. SIDEBAR & SPLITTERS
+   -------------------------------------------------------------------------- */
+/* Restore Proton floating sidebar card when sidebar.revamp is enabled:
+   transparent #sidebar-box exposes #browser toolbar color behind the header
+   and bottom margin, while #sidebar renders the rounded/outlined card */
+@media -moz-pref("sidebar.revamp") {
+  #sidebar-box {
+    background-color: transparent !important;
+    color: var(--toolbar-text-color) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding-block-end: var(--space-small, 8px) !important;
+  }
+
+  #sidebar,
+  [panel-has-custom-header] + .sidebar-browser-stack > #sidebar {
+    background-color: var(--sidebar-background-color) !important;
+    color: var(--sidebar-text-color) !important;
+    border-radius: var(--border-radius-medium, 8px) !important;
+    box-shadow: var(--content-area-shadow) !important;
+    outline: 0.5px solid var(--sidebar-border-color) !important;
+    overflow: clip !important;
+  }
+
+  @media -moz-pref("sidebar.visibility", "expand-on-hover") {
+    #sidebar,
+    [panel-has-custom-header] + .sidebar-browser-stack > #sidebar {
+      box-shadow: none !important;
+      margin-block-start: 1px !important;
+      outline-offset: -0.1px !important;
+    }
+  }
+
+  /* Restore Proton 12px gap (--space-medium) between #sidebar and content area
+     (Nova shrinks #sidebar-splitter to 2px/4px and drops border-inline) */
+  #sidebar-splitter {
+    --splitter-width: 4px !important;
+    width: var(--space-medium, 0.75rem) !important;
+    border-inline: calc((var(--space-medium, 0.75rem) - var(--splitter-width)) / 2) solid transparent !important;
+    background-clip: padding-box !important;
+    margin-block-end: var(--space-small, 0.5rem) !important;
+  }
+
+  @media (-moz-overlay-scrollbars) {
+    #sidebar-splitter {
+      --splitter-width: 2px !important;
+    }
+  }
+}
+
+@media not -moz-pref("sidebar.revamp") {
+  #sidebar-box {
+    background-color: var(--sidebar-background-color) !important;
+    color: var(--sidebar-text-color) !important;
+  }
+}
+
+/* Expand-on-hover launcher: Proton hairline border */
+:root[sidebar-expand-on-hover] #sidebar-container {
+  --sidebar-launcher-border: 0.01px solid var(--sidebar-border-color) !important;
+}
+
+@media not -moz-pref("sidebar.verticalTabs") {
+  :root {
+    --sidebar-launcher-button-padding-inline: var(--space-medium, 12px) !important;
+  }
+
+  /* sidebar.css: Proton compact density uses --space-xsmall */
+  :root[uidensity="compact"] {
+    --sidebar-launcher-button-padding-inline: 4px !important;
+  }
+}
+
+#sidebar-splitter,
+#sidebar-launcher-splitter {
+  border-radius: 0 !important;
+}
+
+/* Browser chrome Shadow DOM elements (menu-message, breach-alert-panel, sidebar-main) */
+@-moz-document url-prefix("chrome://browser/content/browser.xhtml") {
+  menu-message {
+    --proton-menu-message: true;
+  }
+
+  @container style(--proton-menu-message: true) {
+    #container {
+      border-radius: var(--border-radius-small, 4px) !important;
+      border: none !important;
+      padding-block: var(--panel-menuitem-padding-block, 4px) !important;
+      padding-inline: var(--panel-menuitem-padding-inline, 8px) !important;
+      padding-block-end: var(--container-padding-block-end, var(--panel-menuitem-padding-block, 4px)) !important;
+      margin-block-start: var(--space-small, 8px) !important;
+    }
+
+    #secondary,
+    #close-button {
+      color: inherit !important;
+    }
+  }
+
+  breach-alert-panel {
+    --proton-breach-alert: true;
+    --card-background-color: var(--background-color-warning) !important;
+    --card-border: none !important;
+  }
+
+  @container style(--proton-breach-alert: true) {
+    .container {
+      --card-background-color: var(--background-color-warning) !important;
+      --card-border: none !important;
+    }
+
+    .card {
+      gap: var(--space-small, 8px) !important;
+    }
+
+    .main {
+      align-items: center !important;
+    }
+
+    .fox-icon-legacy {
+      display: block !important;
+    }
+
+    .shield-icon {
+      display: none !important;
+    }
+
+    .action-buttons {
+      align-self: auto !important;
+    }
+  }
+
+  sidebar-main {
+    --proton-sidebar-main: true;
+  }
+
+  @container style(--proton-sidebar-main: true) {
+    #sidebar-tools-and-extensions-splitter {
+      min-height: 2px !important;
+    }
+
+    .tools-and-extensions[orientation="horizontal"] {
+      gap: var(--space-xxsmall, 2px) !important;
+    }
+
+    @media not -moz-pref("sidebar.verticalTabs") {
+      .actions-list > moz-button:not(.tools-overflow):first-of-type {
+        --button-outer-padding-block-start: var(--space-small, 8px) !important;
+      }
+
+      .actions-list > moz-button:not(.tools-overflow):last-of-type {
+        --button-outer-padding-block-end: var(--space-small, 8px) !important;
+      }
+    }
+  }
+}
+
+/* Open Tabs hover preview popup: inherit 8px row radius instead of Nova 9999px pill */
+sidebar-opentabs-preview {
+  --border-radius-circle: var(--border-radius-medium, 8px) !important;
+}
+
+/* Sidebar HTML, Toolkit Megalist, GenAI & legacy XUL panels (<browser id="sidebar"> has no type="content", so it loads userChrome.css) */
+@-moz-document
+  url-prefix("chrome://browser/content/sidebar/"),
+  url-prefix("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+  url-prefix("chrome://browser/content/places/historySidebar.xhtml"),
+  url-prefix("chrome://browser/content/syncedtabs/sidebar.html"),
+  url-prefix("chrome://global/content/megalist/"),
+  url-prefix("chrome://browser/content/genai/"),
+  url-prefix("chrome://browser/content/webext-panels.xhtml") {
+  :root[lwt-sidebar="light"],
+  :root[lwt-sidebar="light"] body {
+    color-scheme: light !important;
+  }
+
+  :root[lwt-sidebar="dark"],
+  :root[lwt-sidebar="dark"] body {
+    color-scheme: dark !important;
+  }
+
+  /* Universal Proton sidebar geometry (active for all themes including AMO and native Linux) */
+  :root,
+  sidebar-history,
+  sidebar-bookmarks,
+  sidebar-opentabs,
+  sidebar-syncedtabs,
+  sidebar-customize,
+  megalist-alpha,
+  password-card,
+  login-form,
+  login-line,
+  concealed-login-line,
+  notification-message-bar {
+    /* Native Proton search input sizing & 12px icon vs Nova pill & 16px */
+    --input-border-radius: var(--border-radius-medium, 8px) !important;
+    --input-search-border-radius: var(--border-radius-medium, 8px) !important;
+    --input-icon-size: var(--icon-size-xsmall, 12px) !important;
+    --input-search-icon-size: var(--icon-size-xsmall, 12px) !important;
+
+    /* Proton sidebar card geometry */
+    --card-border-radius: var(--border-radius-medium, 8px) !important;
+    --card-box-shadow: none !important;
+
+    /* Neutralize Nova gradient tab outline tokens in sidebar documents */
+    --tab-border-color-accent: none !important;
+    --tab-border-color-selected-leading: transparent !important;
+    --tab-border-color-selected-trailing: transparent !important;
+    --tab-border-color-selected: transparent !important;
+  }
+
+  @media not (forced-colors) {
+    :is(
+      .identity-color-blue,
+      .identity-color-cyan,
+      .identity-color-green,
+      .identity-color-yellow,
+      .identity-color-orange,
+      .identity-color-red,
+      .identity-color-pink,
+      .identity-color-purple,
+      .identity-color-violet,
+      .identity-color-gray
+    ) {
+      --identity-color: var(--identity-icon-color) !important;
+    }
+  }
+
+  /* Neutralize Nova gradient outline/border on active tab rows & pinned tabs in sidebar-opentabs / sidebar-history */
+  sidebar-tab-row[current] {
+    background: var(--tab-background-color-selected) !important;
+
+    @media not ((forced-colors) or (prefers-contrast)) {
+      outline: none !important;
+      border: none !important;
+    }
+  }
+
+  .pinned-tabs moz-button.selected {
+    --proton-sidebar-pinned-selected: true;
+  }
+
+  @container style(--proton-sidebar-pinned-selected: true) {
+    .button-background[part="button"] {
+      background: var(--tab-background-color-selected) !important;
+
+      @media not ((forced-colors) or (prefers-contrast)) {
+        outline: none !important;
+        border: none !important;
+      }
+    }
+  }
+
+  /* Override --border-radius-circle locally on list panel hosts so nested Shadow DOM rows
+     (sidebar-tab-row, sidebar-bookmark-row) use Proton 8px/4px instead of Nova 9999px pill */
+  sidebar-history,
+  sidebar-opentabs,
+  sidebar-syncedtabs {
+    --border-radius-circle: var(--border-radius-medium, 8px) !important;
+  }
+
+  sidebar-bookmarks {
+    --border-radius-circle: var(--border-radius-small, 4px) !important;
+  }
+
+  sidebar-bookmark-row {
+    border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  sidebar-history,
+  sidebar-bookmarks,
+  sidebar-opentabs,
+  sidebar-syncedtabs,
+  sidebar-customize {
+    display: block !important;
+    box-sizing: border-box !important;
+    height: 100% !important;
+    /* Compensate Nova .sidebar-panel padding-block-start: var(--space-small) -> total 16px (--space-large) */
+    padding-block-start: var(--space-small, 0.5rem) !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: var(--sidebar-text-color) !important;
+  }
+
+  /* Guard sidebar palette against forced-colors, -moz-native-theme, and AMO [lwt-sidebar] themes */
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    :root,
+    :root:-moz-window-inactive,
+    body,
+    body:-moz-window-inactive,
+    window.sidebar-panel,
+    window.sidebar-panel:-moz-window-inactive,
+    window#webextpanels-window,
+    window#webextpanels-window:-moz-window-inactive {
+      appearance: none !important;
+      -moz-default-appearance: none !important;
+      background-color: var(--sidebar-background-color) !important;
+      background-image: none !important;
+      color: var(--sidebar-text-color) !important;
+    }
+
+    :root:not([lwt-sidebar]):not([style*="--sidebar-background-color"]),
+    :root[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"] {
+      --sidebar-background-color: light-dark(#ffffff, rgb(28, 27, 34)) !important;
+    }
+
+    :root:not([lwt-sidebar]):not([style*="--sidebar-text-color"]),
+    :root[lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"] {
+      --sidebar-text-color: light-dark(rgb(21, 20, 26), rgb(249, 249, 250)) !important;
+    }
+
+    :root {
+      --sidebar-box-background: light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.05)) !important;
+      --sidebar-box-color: currentColor !important;
+      --sidebar-box-border-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.24)) !important;
+      --sidebar-box-border-width: 0.5px !important;
+      --sidebar-box-border: var(--sidebar-box-border-width) solid var(--sidebar-box-border-color) !important;
+    }
+
+    :root:not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"])),
+    :root:not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"])) :is(
+      sidebar-history,
+      sidebar-bookmarks,
+      sidebar-opentabs,
+      sidebar-syncedtabs,
+      sidebar-customize,
+      megalist-alpha,
+      password-card,
+      login-form,
+      login-line,
+      concealed-login-line,
+      notification-message-bar
+    ) {
+      /* In-content / sidebar standard buttons & neutral Proton borders/status colors */
+      --button-background-color: color-mix(in srgb, currentColor 7%, transparent) !important;
+      --button-background-color-hover: color-mix(in srgb, currentColor 14%, transparent) !important;
+      --button-background-color-active: color-mix(in srgb, currentColor 21%, transparent) !important;
+      --border-color: light-dark(#bfbfc9, #5b5b66) !important;
+      --border-color-interactive: light-dark(#8f8f9d, #bfbfc9) !important;
+      --color-accent-attention: light-dark(#2ac3a2, #54ffbd) !important;
+      --icon-color: light-dark(#5b5b66, #fbfbfe) !important;
+      --icon-color-critical: light-dark(oklch(55% 0.21 15), oklch(83% 0.14 15)) !important;
+      --icon-color-information: light-dark(oklch(55% 0.24 260), oklch(83% 0.17 260)) !important;
+      --icon-color-success: light-dark(oklch(55% 0.21 145), oklch(83% 0.14 145)) !important;
+      --icon-color-warning: light-dark(oklch(58% 0.24 90), oklch(86% 0.14 90)) !important;
+      --background-color-warning: light-dark(oklch(97% 0.05 90), oklch(34% 0.17 90)) !important;
+      --background-color-critical: light-dark(oklch(97% 0.05 15), oklch(34% 0.14 15)) !important;
+      --background-color-information: light-dark(oklch(97% 0.05 260), oklch(34% 0.14 260)) !important;
+      --background-color-success: light-dark(oklch(97% 0.05 145), oklch(34% 0.14 145)) !important;
+      --input-background-color: light-dark(#ffffff, #42414d) !important;
+    }
+  }
+}
+
+/* Restore Proton moz-card border, padding, and backdrop inside sidebar Shadow DOMs
+   (neutralizes Nova border: none / --card-padding: 0 in sidebar.css) */
+@-moz-document url-prefix("chrome://browser/content/sidebar/") {
+  moz-card:not(.nested-card):not(.promo-card) {
+    --card-padding: 8px !important;
+    border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    :root:not(:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"])) {
+      --proton-sidebar-card-bg: var(--background-color-box, light-dark(#ffffff, #23222b)) !important;
+    }
+
+    :root:is([lwt-sidebar], [style*="--sidebar-background-color"]):not([lwt-sidebar="dark"][style*="--sidebar-background-color: rgb(62, 49, 95)"]) {
+      --proton-sidebar-card-bg: var(--sidebar-box-background, light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.05))) !important;
+    }
+
+    moz-card:not(.nested-card):not(.promo-card) {
+      --card-background-color: var(--proton-sidebar-card-bg) !important;
+      background-color: var(--card-background-color) !important;
+      border: var(--sidebar-box-border, 0.5px solid light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.24))) !important;
+    }
+  }
+}
+
+/* Restore Proton boxed groups, spacing, and row dividers in sidebar-customize.html
+   (neutralizes @media not -moz-pref("browser.nova.enabled") guards in sidebar-customize.css) */
+@-moz-document url-prefix("chrome://browser/content/sidebar/sidebar-customize.html") {
+  .medium-top-margin {
+    margin-block-start: var(--space-medium, 12px) !important;
+  }
+
+  .extensions,
+  fieldset > #inputs[part="inputs"] {
+    border-radius: var(--border-radius-medium, 8px) !important;
+  }
+
+  moz-checkbox {
+    padding-block: 8px !important;
+  }
+
+  moz-checkbox > moz-checkbox:last-of-type {
+    padding-block: 0 !important;
+  }
+
+  moz-checkbox:is(#expand-on-hover, #hide-sidebar) {
+    margin-block-start: 0 !important;
+  }
+
+  @media not ((forced-colors) or (-moz-native-theme)) {
+    .extensions,
+    fieldset > #inputs[part="inputs"] {
+      background-color: var(--sidebar-box-background, light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.05))) !important;
+      border: var(--sidebar-box-border, 0.5px solid light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.24))) !important;
+    }
+
+    moz-checkbox:not(:last-of-type) {
+      border-bottom: 0.5px solid var(--panel-separator-color, color-mix(in srgb, currentColor 25%, transparent)) !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. FINDBAR
+   -------------------------------------------------------------------------- */
+findbar {
+  --findbar-container-height: 28px !important;
+}
+
+@media not ((forced-colors) or (-moz-native-theme)) {
+  :root:is([theme-in-app], :not([lwtheme])) findbar {
+    border-top-color: var(--chrome-content-separator-color) !important;
+    background-color: light-dark(-moz-dialog, rgb(43, 42, 51)) !important;
+    color: var(--toolbar-text-color) !important;
+  }
+}
+
+findbar .findbar-textbox {
+  border-radius: var(--border-radius-small, 4px) !important;
+  border: 1px solid var(--input-border-color) !important;
+  min-height: auto !important;
+  padding: 2px 5px !important;
+}
+
+/* Fixed-height row and focused field shadow */
+findbar .findbar-container {
+  height: var(--findbar-container-height) !important;
+}
+
+findbar .findbar-textbox:focus {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.23) !important;
+  border-color: transparent !important;
+  outline-color: var(--toolbar-field-border-color-focus) !important;
+}
+
+findbar .findbar-find-previous,
+findbar .findbar-find-next {
+  border-radius: var(--border-radius-small, 4px) !important;
+  padding: 4px 7px !important;
+}
+
+findbar .findbar-closebutton {
+  border-radius: var(--border-radius-small, 4px) !important;
+  width: 24px !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. PICTURE-IN-PICTURE (PIP) & DOCKED DEVTOOLS
+   -------------------------------------------------------------------------- */
+.pip-wrapper button {
+  border-radius: var(--border-radius-small, 4px) !important;
+}
+
+:root[windowtype="Toolkit:PictureInPicture"] .playback-rate-preset {
+  border-radius: var(--border-radius-small, 4px) !important;
+  min-width: auto !important;
+  min-height: auto !important;
+  padding: var(--space-small, 8px) !important;
+}
+
+@media not (forced-colors) {
+  :root[windowtype="Toolkit:PictureInPicture"] #playback-rate-slider::-moz-range-track {
+    background-color: var(--color-gray-70, #5b5b66) !important;
+  }
+}
+
+.devtools-toolbox-iframe {
+  outline: 0.5px solid var(--sidebar-border-color) !important;
+  border-block-start: none !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. TAB HOVER PREVIEWS (Proton native tab preview tooltip)
+   -------------------------------------------------------------------------- */
+/* Single tab thumbnail preview */
+#tab-preview-panel {
+  --panel-border-radius: var(--popup-border-radius, 8px) !important;
+  --panel-padding: 0 !important;
+  border-radius: var(--popup-border-radius, 8px) !important;
+}
+
+#tab-note-preview-panel {
+  --panel-border-radius: var(--popup-border-radius, 8px) !important;
+  --panel-padding: var(--space-small, 8px) !important;
+  border-radius: var(--popup-border-radius, 8px) !important;
+}
+
+.tab-preview-thumbnail-container > canvas {
+  border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+.tab-preview-container-indicator {
+  border-radius: var(--border-radius-small, 4px) !important;
+}
+
+.tab-preview-container-icon {
+  order: 0 !important;
+  fill: var(--identity-icon-color) !important;
+}
+
+.tab-preview-container-label {
+  order: 0 !important;
+  color: var(--identity-tab-color) !important;
+}
+
+/* Tab Group hover menu (tab list popup when hovering over a group label) */
+#tabgroup-preview-panel {
+  --panel-border-radius: var(--popup-border-radius, 8px) !important;
+  --panel-padding: var(--panel-subview-body-padding-block, 4px) 0 !important;
+  border-radius: var(--popup-border-radius, 8px) !important;
+}
+
+#tabgroup-panel-content {
+  --panel-padding: var(--panel-subview-body-padding-block, 4px) 0 !important;
+}
+
+#tabgroup-panel-content .group-preview-button {
+  margin: var(--panel-menuitem-margin, 0 4px) !important;
+  border-radius: var(--panel-menuitem-border-radius, 4px) !important;
+  border: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. BROWSER CONTENT AREA & SPLIT VIEWS (Proton viewport border, shadow & sidebar corner)
+   -------------------------------------------------------------------------- */
+/* Restore Proton reserved 1px bottom border on #navigator-toolbox so .browserContainer's
+   outer outline does not overlap #PersonalToolbar bookmark bottom margin (content-area.css) */
+@media not -moz-pref("sidebar.verticalTabs") {
+  #navigator-toolbox {
+    border-bottom: 0.01px solid var(--chrome-content-separator-color) !important;
+  }
+
+  @media -moz-pref("sidebar.revamp") {
+    #navigator-toolbox {
+      border-bottom-color: var(--toolbar-background-color) !important;
+    }
+  }
+}
+
+/* No titlebar color fade on window activation (content-area.css) */
+#navigator-toolbox {
+  transition: none !important;
+}
+
+#tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+  --content-area-start-radius: 0px !important;
+  border-radius: 0px !important;
+  border-start-start-radius: 0px !important;
+  border-start-end-radius: 0px !important;
+  border-block-start: none !important;
+  border-inline-start: none !important;
+  border-inline-end: none !important;
+  --content-scrollbar-inset-block: 0px !important;
+  --content-scrollbar-inset-inline-start: 0px !important;
+  --content-scrollbar-inset-inline-end: 0px !important;
+}
+
+#tabbrowser-tabpanels .dialogOverlay[topmost="true"] {
+  border-radius: 0px !important;
+  border-start-start-radius: 0px !important;
+  border-start-end-radius: 0px !important;
+}
+
+@media -moz-pref("sidebar.revamp") {
+  #tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+    outline: 0.01px solid var(--chrome-content-separator-color) !important;
+    box-shadow: var(--content-area-shadow) !important;
+    overflow: clip !important;
+  }
+
+  /* Match native Proton content-area.css: round only the sidebar-adjacent top corner */
+  :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-shown] #tabbrowser-tabpanels > :not(.split-view-panel) .browserContainer {
+    @media -moz-pref("sidebar.position_start") {
+      border-start-start-radius: var(--border-radius-medium, 8px) !important;
+      border-start-end-radius: 0px !important;
+    }
+
+    @media not -moz-pref("sidebar.position_start") {
+      border-start-start-radius: 0px !important;
+      border-start-end-radius: var(--border-radius-medium, 8px) !important;
+    }
+  }
+
+  :root:not([inDOMFullscreen]) #tabbrowser-tabbox[sidebar-shown] .browserSidebarContainer:not(.responsive-mode) .dialogOverlay[topmost="true"] {
+    @media -moz-pref("sidebar.position_start") {
+      border-start-start-radius: var(--border-radius-medium, 8px) !important;
+      border-start-end-radius: 0px !important;
+    }
+
+    @media not -moz-pref("sidebar.position_start") {
+      border-start-start-radius: 0px !important;
+      border-start-end-radius: var(--border-radius-medium, 8px) !important;
+    }
+  }
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer {
+  border: none !important;
+  border-radius: var(--border-radius-medium, 8px) !important;
+}
+
+:root[inDOMFullscreen] #tabbrowser-tabpanels[splitview] > .split-view-panel-active.deck-selected > .browserContainer {
+  border-radius: 0px !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected > .browserContainer {
+  outline-width: var(--focus-outline-width, 2px) !important;
+}
+
+/* Firefox 162+: the selection ring moved to ::after and Nova pulls it over the
+   (removed) container border */
+#tabbrowser-tabpanels[splitview] .split-view-panel.deck-selected::after {
+  outline-offset: 0 !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel:not(.deck-selected) > .browserContainer :is(split-view-footer, address-footer) {
+  inset-block-end: 0 !important;
+  inset-inline-end: 0 !important;
+}
+
+tab-split-view-wrapper {
+  border-radius: var(--tab-border-radius, 8px) !important;
+}
+
+/* Selection action panel & split-view splitter / notification bar Proton restoration (content-area.css) */
+#selection-shortcut-action-panel moz-button {
+  --button-border-radius: 7px !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-splitter {
+  border-radius: 0 !important;
+  margin-inline: 0 !important;
+  transition: none !important;
+  border-color: transparent !important;
+}
+
+@media (-moz-platform: macos) {
+  #tabbrowser-tabpanels[splitview] .split-view-splitter {
+    background-color: transparent !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    min-width: 9px !important;
+    min-height: 9px !important;
+    width: auto !important;
+  }
+}
+
+@media (-moz-platform: windows) or (-moz-platform: linux) {
+  #tabbrowser-tabpanels[splitview] .split-view-splitter {
+    background-color: ThreeDFace !important;
+    border-width: 0 1px !important;
+    border-style: solid !important;
+    border-inline-start-color: ThreeDHighlight !important;
+    border-inline-end-color: ThreeDShadow !important;
+    min-width: 6px !important;
+    min-height: auto !important;
+    width: auto !important;
+  }
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message {
+  margin: 0 var(--info-bar-margin, 4px) var(--info-bar-margin, 4px) !important;
+}
+
+#tabbrowser-tabpanels[splitview] .split-view-panel > .browserContainer > .notificationbox-stack > notification-message:first-of-type {
+  margin-block-start: var(--info-bar-margin, 4px) !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. INFOBARS (radius, shadow & accent stripe)
+   -------------------------------------------------------------------------- */
+notification-message.infobar {
+  --proton-infobar: true;
+  --message-bar-border-radius: var(--border-radius-small, 4px) !important;
+  --message-bar-close-margin-block-start: 0px !important;
+  --message-bar-close-margin-inline-end: 0px !important;
+  --message-bar-container-padding-block: var(--space-small, 8px) !important;
+  --message-bar-container-padding-inline: var(--space-medium, 12px) var(--space-small, 8px) !important;
+  --message-bar-content-padding-block: 0 !important;
+  --message-bar-content-padding-inline: 0 !important;
+  --message-bar-icon-container-align-items: center !important;
+  --message-bar-icon-container-border: none !important;
+  --message-bar-icon-container-border-color: transparent !important;
+  --message-bar-icon-container-border-radius: var(--border-radius-circle, 9999px) !important;
+  --message-bar-icon-container-border-radius-start-start: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-end-start: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-end-end: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-border-radius-start-end: var(--message-bar-icon-container-border-radius) !important;
+  --message-bar-icon-container-height: min-content !important;
+  --message-bar-icon-container-margin-block-start: 0px !important;
+  --message-bar-icon-container-margin-block-start-offset: 2px !important;
+  --message-bar-icon-container-padding: 0px !important;
+  --message-bar-icon-container-padding-block-start: 0px !important;
+  border: var(--message-bar-border-width, 1px) solid var(--message-bar-border-color) !important;
+  border-radius: var(--message-bar-border-radius) !important;
+
+  @media not ((forced-colors) or (prefers-contrast)) {
+    --info-bar-background-color: light-dark(var(--color-white, #ffffff), rgb(66, 65, 77)) !important;
+    --info-bar-box-shadow: 0 1px 2px rgba(58, 57, 68, 0.1) !important;
+  }
+}
+
+notification-message.infobar::before {
+  display: block !important;
+}
+
+@container style(--proton-infobar: true) {
+  .icon-container {
+    align-self: auto !important;
+    margin-block-start: calc(var(--message-bar-icon-container-margin-block-start) + var(--message-bar-icon-container-margin-block-start-offset)) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. SYSTEM THEME (-moz-native-theme header bar colors)
+   -------------------------------------------------------------------------- */
+@media (-moz-native-theme) and (not (forced-colors)) {
+  :root#main-window:not([lwtheme]) {
+    --toolbox-background-color: -moz-headerbar !important;
+    --toolbox-background-color-inactive: -moz-headerbarinactive !important;
+    --tabs-navbar-separator-color: ThreeDShadow !important;
+
+    &[customtitlebar] {
+      --toolbox-background-color: ActiveCaption !important;
+      --toolbox-background-color-inactive: InactiveCaption !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. URLBAR RESULTS & LEGACY SEARCH BAR
+   -------------------------------------------------------------------------- */
+/* Without rich suggestions Proton keeps icons flush (view-nova.css always
+   centers them in a 28px box) */
+@media not -moz-pref("browser.urlbar.richSuggestions.featureGate") {
+  :root,
+  .urlbarView-row {
+    --urlbarview-favicon-margin-start: 0px !important;
+    --urlbarview-favicon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline, 4px)) !important;
+  }
+
+  .urlbarView-row {
+    --urlbarview-icon-margin-start: 0px !important;
+    --urlbarview-icon-margin-end: calc(var(--urlbar-icon-padding) + var(--identity-box-margin-inline, 4px)) !important;
+  }
+}
+
+/* Baseline-aligned rows and 0.4em action icon spacing; rich rows stay centered */
+.urlbarView-row:not([type="rich-search"], [type="tip"], [icon-size], [top-pick-type]) > .urlbarView-row-inner {
+  align-items: baseline !important;
+}
+
+/* Square icons for rich search suggestions and small top picks */
+.urlbarView-row:is([type="rich-search"], [top-pick-type="small"]) {
+  --urlbarview-icon-border-radius: 0px !important;
+}
+
+/* Non-rich rows: favicon and type badge pinned to the title line
+   (badge image, size and colors: Section 6) */
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) {
+  --omni-urlbarview-favicon-offset: max(0px, (1.4em - var(--urlbarview-favicon-size, 16px)) / 2);
+}
+
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) > .urlbarView-row-inner > .urlbarView-favicon {
+  align-self: flex-start !important;
+  margin-block-start: var(--omni-urlbarview-favicon-offset) !important;
+}
+
+.urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [type="search"], [type="switchtab"], [type="remotetab"], [type="clipboard"], [pinned]) > .urlbarView-row-inner > .urlbarView-type-icon {
+  align-self: flex-start !important;
+  margin-top: calc(var(--omni-urlbarview-favicon-offset) + var(--urlbarview-favicon-size, 16px) - 6px) !important;
+}
+
+/* [wrap] mode: URL 2px below the title */
+@media screen and (min-height: 600px) {
+  .urlbarView-results[wrap] > .urlbarView-row:is([type="bookmark"], [type^="bookmark_"], [type="history"], [type^="history_"], [type="adaptive-history"], [type="semantic-history"], [type="url"], [pinned]) > .urlbarView-row-inner > .urlbarView-row-body > .urlbarView-row-body-top > .urlbarView-url {
+    margin-top: 2px !important;
+  }
+}
+
+.urlbarView-action-btn > img {
+  margin-inline-end: 0.4em !important;
+}
+
+.urlbarView-dynamic-calculator-action::before,
+.urlbarView-dynamic-unitConversion-action::before {
+  content: "\2014" !important;
+}
+
+#searchbar {
+  outline: none !important;
+  padding-inline-end: 0 !important;
+  /* Not --urlbar-input-container-border: Section 2a forces it transparent */
+  border: 1px solid var(--toolbar-field-border-color) !important;
+}
+
+#searchbar:focus-within {
+  outline: var(--focus-outline) !important;
+  outline-color: var(--toolbar-field-border-color-focus) !important;
+  border-color: transparent !important;
+}
+
+#TabsToolbar #searchbar:not(:focus-within) {
+  border-color: color-mix(in srgb, currentColor 20%, transparent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   16. TAB GROUP DRAG FEEDBACK & SIDEBAR SPLITTER (tabs.css, sidebar.css)
+   -------------------------------------------------------------------------- */
+.tab-group-label[dragover-groupTarget] {
+  box-shadow: color-mix(in oklab, var(--tab-group-color) 30%, transparent) 0 0 0 var(--tab-group-label-highlight-thickness, 3px) !important;
+}
+
+@media not (forced-colors) {
+  #tabbrowser-tabs[movingtab-group] .tab-background[dragover-groupTarget] {
+    background-color: light-dark(var(--dragover-tab-group-color-pale), var(--dragover-tab-group-color)) !important;
+    color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale)) !important;
+    outline: var(--tab-border) !important;
+    outline-color: light-dark(var(--dragover-tab-group-color), var(--dragover-tab-group-color-pale)) !important;
+  }
+}
+
+/* Proton never overlaps the splitter on Linux (narrow GTK scrollbars) */
+@media (-moz-platform: linux) {
+  #sidebar-launcher-splitter {
+    margin-inline: 0 !important;
+  }
+}
+
+/* Container editor color swatches: Proton circle icons, not Nova dots */
+.container-editor .color-swatches .userContext-icon {
+  background-image: var(--identity-icon) !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  margin: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. LINUX WITHOUT CSD TRANSPARENCY (square popups, kept last)
+   -------------------------------------------------------------------------- */
+@media (-moz-platform: linux) and (not (-moz-gtk-csd-transparency-available)) {
+  menupopup,
+  panel:not(:where(.autoscroller)),
+  panel[type="arrow"],
+  #tab-preview-panel,
+  #tab-note-preview-panel,
+  #tabgroup-preview-panel {
+    --panel-border-radius: 0px !important;
+  }
+
+  #customizationui-widget-panel,
+  #identity-popup,
+  #permission-popup,
+  #protections-popup,
+  .webextension-popup-browser,
+  #tab-preview-panel,
+  #tab-note-preview-panel,
+  #tabgroup-preview-panel {
+    border-radius: 0 !important;
+  }
+}
